@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { OgLogo } from '@/lib/og-logo';
 import { compassOf } from '@/lib/conditions';
 import { windColor } from '@/lib/scene';
 import { getSpot } from '@/lib/spots';
@@ -24,7 +25,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, color: '#fff', textAlign: 'center', background: `linear-gradient(150deg, ${bg} 0%, #0A1E26 100%)` }}>
-        <div style={{ display: 'flex', fontSize: 46 }}>Wind<span style={{ color: '#FF6E3A' }}>View</span></div>
+        <OgLogo size={46} />
         <div style={{ display: 'flex', fontSize: 84, lineHeight: 1 }}>{spot?.name ?? 'WindView'}</div>
         {v ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
