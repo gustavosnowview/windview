@@ -19,6 +19,14 @@ export function Pill({ r, lang }: { r: SpotView; lang: Locale }) {
   );
 }
 
+/** Country flag (SVG in public/flags). Decorative: the country name always sits next to it. */
+export function Flag({ cc, size = 20 }: { cc: string; size?: number }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- tiny static SVGs; next/image adds nothing here
+    <img className="flag" src={`/flags/${cc.toLowerCase()}.svg`} alt="" width={size} height={Math.round((size * 2) / 3)} loading="lazy" decoding="async" />
+  );
+}
+
 export function IconBadge({ r, lang }: { r: Pick<SpotView, 'fame'>; lang: Locale }) {
   if (r.fame !== 1) return null;
   return <span className="icon-badge">★ {getDict(lang).common.icon}</span>;
@@ -84,7 +92,7 @@ export function SpotCard({ r, lang }: { r: SpotView; lang: Locale }) {
       <Scene r={r} lang={lang} />
       <div className="body">
         <div className="row1">
-          <div><h3>{r.name}</h3><div className="ctry">{place(lang, r)}</div><IconBadge r={r} lang={lang} /></div>
+          <div><h3>{r.name}</h3><div className="ctry"><Flag cc={r.cc} />{place(lang, r)}</div><IconBadge r={r} lang={lang} /></div>
           <Pill r={r} lang={lang} />
         </div>
         <div className="stats">
@@ -112,7 +120,7 @@ export function Podium({ list, lang }: { list: SpotView[]; lang: Locale }) {
           <span className="rank">{i + 1}</span>
           <span>
             <div className="n">{r.name}</div>
-            <div className="c">{place(lang, r)}</div>
+            <div className="c"><Flag cc={r.cc} size={16} />{place(lang, r)}</div>
             <div className="why num"><Arrow dir={r.dir} size={12} /> {kn(lang, r.wind)} {dirName(lang, r.dir)} · {t.card.gust.toLowerCase()} {Math.round(r.gust)}</div>
           </span>
           <span className={`pill q-${r.q} num`}>{r.score}</span>

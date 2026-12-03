@@ -61,3 +61,7 @@ Copie `.env.example` para `.env.local` e ajuste:
 - **Maré:** vem do modelo oceânico do Open-Meteo (resolução de ~8 km). É boa para planejar a sessão, mas não substitui a tábua oficial; em lagoas e baías fechadas pode não aparecer.
 - **Vento de modelo:** os valores vêm de modelos de previsão, não de anemômetros no spot. Efeitos locais (térmico, canalização, venturi) podem dar mais vento que o modelo. Fase 2: ler estações ao vivo (por exemplo, WeatherFlow/Tempest, Windguru stations, Holfuy) onde houver licença.
 - **Direções boas e temporada** de cada spot foram preenchidas a partir de conhecimento geral e valem como ponto de partida; vale revisar os spots principais à mão.
+
+## Bandeiras
+
+`public/flags/<cc>.svg`: bandeiras dos países que têm spots, do pacote `country-flag-icons` (MIT), formato 3:2. Ao incluir um país novo, copie o SVG dele de `country-flag-icons/3x2/<CC>.svg`.

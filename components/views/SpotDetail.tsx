@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import FavButton from '@/components/FavButton';
 import Updated from '@/components/Updated';
-import { Arrow, IconBadge, Pill, Scene, Season } from '@/components/bits';
+import { Arrow, Flag, IconBadge, Pill, Scene, Season } from '@/components/bits';
 import { kiteSize } from '@/lib/conditions';
 import { windColor } from '@/lib/scene';
 import { getSpot } from '@/lib/spots';
@@ -70,7 +70,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
     <section className="wrap detail">
       <nav className="crumbs" aria-label={t.detail.crumbsAria}>
         <Link href={contHref}>{t.continents[r.cont]}</Link><span aria-hidden="true">›</span>
-        <Link href={`${contHref}?c=${r.cc.toLowerCase()}`}>{countryName(lang, r)}</Link><span aria-hidden="true">›</span>
+        <Link className="with-flag" href={`${contHref}?c=${r.cc.toLowerCase()}`}><Flag cc={r.cc} size={16} />{countryName(lang, r)}</Link><span aria-hidden="true">›</span>
         <span>{r.name}</span>
       </nav>
       <div className="d-head">
@@ -78,7 +78,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
           <h1>{r.name}</h1>
           <div className="meta">
             <IconBadge r={r} lang={lang} />
-            <span>{place(lang, r)}</span>
+            <span className="with-flag"><Flag cc={r.cc} size={22} />{place(lang, r)}</span>
             <span>{r.sports.map((s) => t.sports[s]).join(' · ')}</span>
             <a className="num" href={osm} target="_blank" rel="noopener">{r.lat.toFixed(3)}°, {r.lon.toFixed(3)}°</a>
             <Season r={r} lang={lang} />

@@ -138,7 +138,12 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .card .row1 { display: flex; justify-content: space-between; align-items: start; gap: 10px }
 .card .row1 > div { min-width: 0 }
 .card h3 { font-size: 21px; font-weight: 700; overflow-wrap: anywhere }
-.card .ctry { font-size: 13px; color: var(--muted) }
+.card .ctry { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 7px; flex-wrap: wrap }
+.flag { flex: none; display: inline-block; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); object-fit: cover; vertical-align: -2px }
+.pod .c { display: flex; align-items: center; gap: 6px }
+.chip { display: inline-flex; align-items: center; gap: 6px }
+.with-flag { display: inline-flex; align-items: center; gap: 7px }
+@media (prefers-color-scheme: dark) { .flag { box-shadow: 0 0 0 1px rgba(255,255,255,.18) } }
 .temp { font-family: var(--f-display); font-stretch: 75%; font-weight: 700; font-size: 30px; line-height: 1; white-space: nowrap }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px }
 .stat .k { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }

@@ -3,7 +3,7 @@
 // (ISO country code, the same in every language) so a filtered list can be linked to.
 import { useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { SpotCard } from './bits';
+import { Flag, SpotCard } from './bits';
 import { useDict, useLang } from './I18n';
 import { sorter, type SortKey } from '@/lib/conditions';
 import { countryName } from '@/lib/i18n/format';
@@ -54,7 +54,7 @@ export default function SpotBrowser({ spots, emptyText }: { spots: SpotView[]; e
             {countries.map(([cc, c], i) =>
               chipsOpen || i < VISIBLE_CHIPS || cc === country ? (
                 <button key={cc} className="chip" aria-pressed={country === cc} onClick={() => pick(cc)}>
-                  {c.name}<span className="ct">{c.n}</span>
+                  <Flag cc={cc} size={18} />{c.name}<span className="ct">{c.n}</span>
                 </button>
               ) : null,
             )}
