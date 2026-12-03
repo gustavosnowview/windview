@@ -68,6 +68,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
   const maxRide = Math.max(1, ...r.days.map((d) => d[5]));
   const osm = `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=14/${r.lat}/${r.lon}`;
   const hasWaves = hours.some((h) => h[7] != null);
+  const hasRain = hours.some((h) => h[9] != null);
 
   return (
     <section className="wrap detail">
@@ -114,6 +115,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
                 <span role="rowheader">{t.detail.hourGust}</span>
                 {hasWaves && <span role="rowheader">{t.detail.hourWave}</span>}
                 {r.tide && <span role="rowheader">{t.detail.hourTide}</span>}
+                {hasRain && <span role="rowheader">{t.detail.hourRain}</span>}
               </div>
               {hours.map((h, i) => (
                 <div className={`hrow ${h[6] ? '' : 'dark'}`} role="row" key={i} style={{ '--c': windColor(h[1]) } as React.CSSProperties}>
@@ -122,10 +124,15 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
                   <span className="num" role="cell">{Math.round(h[2])}</span>
                   {hasWaves && <span className="num" role="cell">{h[7] != null ? num(lang, h[7], 1) : '—'}</span>}
                   {r.tide && <span className="num" role="cell">{h[8] != null ? num(lang, h[8], 1) : '—'}</span>}
+                  {hasRain && (
+                    <span className={`num rain ${(h[9] ?? 0) >= 0.1 ? 'wet' : ''}`} role="cell" style={{ '--rain': (h[10] ?? 0) / 100 } as React.CSSProperties} title={h[10] != null ? t.detail.rainChance(`${h[10]}%`) : undefined}>
+                      {h[9] == null ? '—' : h[9] < 0.1 ? '0' : num(lang, h[9], 1)}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
-            <p className="note" style={{ marginTop: 8 }}>{t.detail.hoursNote} ({t.common.kn}{hasWaves ? ', m' : ''})</p>
+            <p className="note" style={{ marginTop: 8 }}>{t.detail.hoursNote} ({t.common.kn}{hasWaves ? ', m' : ''}{hasRain ? ', mm' : ''})</p>
           </div>
           <div className="panel">
             <h3>{t.detail.daysTitle}</h3>

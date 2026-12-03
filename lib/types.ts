@@ -51,6 +51,10 @@ export type Forecast = {
   tp: number[];
   /** 1 = daylight */
   dy: number[];
+  /** precipitation in the hour, mm (missing in snapshots from before it was collected) */
+  p?: number[];
+  /** chance of precipitation, % */
+  pp?: number[];
   /** significant wave height, m */
   wv: (number | null)[] | null;
   /** wave period, s */
@@ -61,8 +65,8 @@ export type Forecast = {
   sst: number | null;
 };
 
-/** One hour as shown on the spot page: [local "HH", wind kn, gust kn, dir °, code, temp °C, daylight, wave m, sea level m] */
-export type Hour = [string, number, number, number, number, number, number, number | null, number | null];
+/** One hour as shown on the spot page: [local "HH", wind kn, gust kn, dir °, code, temp °C, daylight, wave m, sea level m, rain mm, rain chance %] */
+export type Hour = [string, number, number, number, number, number, number, number | null, number | null, number | null, number | null];
 
 /** One day: [MM-DD, mean daylight wind kn, max gust kn, dir ° at the windiest daylight hour, worst weather code, rideable daylight hours] */
 export type Day = [string, number, number, number, number, number];

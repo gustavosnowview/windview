@@ -68,7 +68,7 @@ const REFRESH_MIN = Math.max(5, Number(process.env.WEATHER_REFRESH_MINUTES) || 1
 // Keep from one hour before now to ~3 days ahead (enough to show the right hour until the next run).
 const KEEP_BEFORE = 1;
 const KEEP_HOURS = 80;
-const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,temperature_2m,is_day';
+const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,temperature_2m,is_day,precipitation,precipitation_probability';
 const MARINE_HOURLY = 'wave_height,wave_period,sea_level_height_msl';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -120,6 +120,7 @@ function toForecast(x, m) {
     t0: h.time[start], off: x.utc_offset_seconds, elev: r0(x.elevation),
     w: pick(h.wind_speed_10m, r0), g: pick(h.wind_gusts_10m, r0), d: pick(h.wind_direction_10m, r0),
     c: pick(h.weather_code, r0), tp: pick(h.temperature_2m, r0), dy: pick(h.is_day, r0),
+    p: pick(h.precipitation, (v) => Math.round((Number(v) || 0) * 10) / 10), pp: pick(h.precipitation_probability, r0),
     wv, wp, sl, sst,
   };
 }

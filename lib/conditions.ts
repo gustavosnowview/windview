@@ -136,7 +136,7 @@ export function hoursFrom(f: Forecast, nowMs: number, n = 48): Hour[] {
   const i = hourIndex(f, nowMs) ?? 0;
   const out: Hour[] = [];
   for (let j = i; j < Math.min(f.w.length, i + n); j++) {
-    out.push([hourLabel(f, j).hh, f.w[j], f.g[j], f.d[j], f.c[j], f.tp[j], f.dy[j], f.wv?.[j] ?? null, f.sl?.[j] ?? null]);
+    out.push([hourLabel(f, j).hh, f.w[j], f.g[j], f.d[j], f.c[j], f.tp[j], f.dy[j], f.wv?.[j] ?? null, f.sl?.[j] ?? null, f.p?.[j] ?? null, f.pp?.[j] ?? null]);
   }
   return out;
 }

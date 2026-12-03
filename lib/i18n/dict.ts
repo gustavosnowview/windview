@@ -44,7 +44,7 @@ export type Dict = {
     kiteSize: string; kiteSizeNote: string;
     tideTitle: string; tideRising: string; tideFalling: string; tideHigh: string; tideLow: string; tideRange: Fn1; tideNote: string; noTide: string;
     scoreTitle: string;
-    hoursTitle: string; hoursNote: string; hourWind: string; hourGust: string; hourWave: string; hourTide: string;
+    hoursTitle: string; hoursNote: string; hourWind: string; hourGust: string; hourWave: string; hourTide: string; hourRain: string; rainChance: Fn1;
     daysTitle: string; daysNote: string; today: string; rideHours: (n: number) => string;
     aboutTitle: string; goodDirs: string; season: string; waterType: string; sports: string; level: string;
     unavailable: string;
@@ -124,7 +124,7 @@ const pt: Dict = {
     noTide: 'Sem maré relevante aqui (lago, rio ou mar fechado).',
     scoreTitle: 'Nota WindView',
     hoursTitle: 'Hora a hora', hoursNote: 'Próximas 48 horas na hora local do spot. Horas de noite aparecem mais claras.',
-    hourWind: 'Vento', hourGust: 'Rajada', hourWave: 'Onda', hourTide: 'Maré',
+    hourWind: 'Vento', hourGust: 'Rajada', hourWave: 'Onda', hourTide: 'Maré', hourRain: 'Chuva', rainChance: (p) => `${p} de chance de chuva`,
     daysTitle: 'Próximos dias', daysNote: 'Média do vento com luz do dia, maior rajada e horas com vento entre 14 e 35 nós.', today: 'hoje',
     rideHours: (n) => (n === 1 ? '1 h com vento' : `${n} h com vento`),
     aboutTitle: 'Sobre o spot', goodDirs: 'Direções boas', season: 'Temporada de vento', waterType: 'Água', sports: 'Esportes', level: 'Nível',
@@ -231,7 +231,7 @@ const en: Dict = {
     noTide: 'No meaningful tide here (lake, river or enclosed sea).',
     scoreTitle: 'WindView score',
     hoursTitle: 'Hour by hour', hoursNote: 'Next 48 hours in the spot’s local time. Night hours are dimmed.',
-    hourWind: 'Wind', hourGust: 'Gust', hourWave: 'Wave', hourTide: 'Tide',
+    hourWind: 'Wind', hourGust: 'Gust', hourWave: 'Wave', hourTide: 'Tide', hourRain: 'Rain', rainChance: (p) => `${p} chance of rain`,
     daysTitle: 'Next few days', daysNote: 'Average daylight wind, strongest gust and hours with 14–35 knots.', today: 'today',
     rideHours: (n) => (n === 1 ? '1 windy hour' : `${n} windy hours`),
     aboutTitle: 'About the spot', goodDirs: 'Good directions', season: 'Windy season', waterType: 'Water', sports: 'Sports', level: 'Level',
@@ -338,7 +338,7 @@ const es: Dict = {
     noTide: 'Sin marea relevante aquí (lago, río o mar cerrado).',
     scoreTitle: 'Nota WindView',
     hoursTitle: 'Hora a hora', hoursNote: 'Próximas 48 horas en la hora local del spot. Las horas nocturnas aparecen atenuadas.',
-    hourWind: 'Viento', hourGust: 'Racha', hourWave: 'Ola', hourTide: 'Marea',
+    hourWind: 'Viento', hourGust: 'Racha', hourWave: 'Ola', hourTide: 'Marea', hourRain: 'Lluvia', rainChance: (p) => `${p} de probabilidad de lluvia`,
     daysTitle: 'Próximos días', daysNote: 'Viento medio con luz del día, racha máxima y horas con viento entre 14 y 35 nudos.', today: 'hoy',
     rideHours: (n) => (n === 1 ? '1 h con viento' : `${n} h con viento`),
     aboutTitle: 'Sobre el spot', goodDirs: 'Direcciones buenas', season: 'Temporada de viento', waterType: 'Agua', sports: 'Deportes', level: 'Nivel',
@@ -445,7 +445,7 @@ const fr: Dict = {
     noTide: 'Pas de marée significative ici (lac, rivière ou mer fermée).',
     scoreTitle: 'Note WindView',
     hoursTitle: 'Heure par heure', hoursNote: 'Les 48 prochaines heures, à l’heure locale du spot. Les heures de nuit sont atténuées.',
-    hourWind: 'Vent', hourGust: 'Rafale', hourWave: 'Vague', hourTide: 'Marée',
+    hourWind: 'Vent', hourGust: 'Rafale', hourWave: 'Vague', hourTide: 'Marée', hourRain: 'Pluie', rainChance: (p) => `${p} de risque de pluie`,
     daysTitle: 'Prochains jours', daysNote: 'Vent moyen en journée, plus forte rafale et heures avec 14 à 35 nœuds.', today: 'aujourd’hui',
     rideHours: (n) => (n === 1 ? '1 h ventée' : `${n} h ventées`),
     aboutTitle: 'À propos du spot', goodDirs: 'Bonnes orientations', season: 'Saison du vent', waterType: 'Eau', sports: 'Sports', level: 'Niveau',
@@ -552,7 +552,7 @@ const de: Dict = {
     noTide: 'Hier gibt es keine nennenswerten Gezeiten (See, Fluss oder Binnenmeer).',
     scoreTitle: 'WindView-Score',
     hoursTitle: 'Stündlich', hoursNote: 'Die nächsten 48 Stunden in Ortszeit des Spots. Nachtstunden sind abgedunkelt.',
-    hourWind: 'Wind', hourGust: 'Böe', hourWave: 'Welle', hourTide: 'Tide',
+    hourWind: 'Wind', hourGust: 'Böe', hourWave: 'Welle', hourTide: 'Tide', hourRain: 'Regen', rainChance: (p) => `Regenwahrscheinlichkeit ${p}`,
     daysTitle: 'Nächste Tage', daysNote: 'Durchschnittlicher Wind bei Tageslicht, stärkste Böe und Stunden mit 14–35 Knoten.', today: 'heute',
     rideHours: (n) => (n === 1 ? '1 Windstunde' : `${n} Windstunden`),
     aboutTitle: 'Über den Spot', goodDirs: 'Gute Richtungen', season: 'Windsaison', waterType: 'Wasser', sports: 'Sportarten', level: 'Level',
@@ -659,7 +659,7 @@ const it: Dict = {
     noTide: 'Nessuna marea significativa qui (lago, fiume o mare chiuso).',
     scoreTitle: 'Punteggio WindView',
     hoursTitle: 'Ora per ora', hoursNote: 'Prossime 48 ore nell’ora locale dello spot. Le ore notturne sono attenuate.',
-    hourWind: 'Vento', hourGust: 'Raffica', hourWave: 'Onda', hourTide: 'Marea',
+    hourWind: 'Vento', hourGust: 'Raffica', hourWave: 'Onda', hourTide: 'Marea', hourRain: 'Pioggia', rainChance: (p) => `${p} di probabilità di pioggia`,
     daysTitle: 'Prossimi giorni', daysNote: 'Vento medio nelle ore di luce, raffica più forte e ore con vento tra 14 e 35 nodi.', today: 'oggi',
     rideHours: (n) => (n === 1 ? '1 h di vento' : `${n} h di vento`),
     aboutTitle: 'Informazioni sullo spot', goodDirs: 'Direzioni buone', season: 'Stagione del vento', waterType: 'Acqua', sports: 'Sport', level: 'Livello',
@@ -766,7 +766,7 @@ const ja: Dict = {
     noTide: 'ここでは目立った潮の満ち引きはありません（湖、川、または閉鎖海域）。',
     scoreTitle: 'WindViewスコア',
     hoursTitle: '1時間ごと', hoursNote: 'スポットの現地時間で今後48時間。夜間は薄く表示されます。',
-    hourWind: '風', hourGust: '突風', hourWave: '波', hourTide: '潮',
+    hourWind: '風', hourGust: '突風', hourWave: '波', hourTide: '潮', hourRain: '雨', rainChance: (p) => `降水確率 ${p}`,
     daysTitle: '今後数日', daysNote: '日中の平均風速、最大突風、14〜35ノットの風が吹く時間。', today: '今日',
     rideHours: (n) => `風あり ${n}時間`,
     aboutTitle: 'スポットについて', goodDirs: '良い風向', season: '風のシーズン', waterType: '水域', sports: 'スポーツ', level: 'レベル',
