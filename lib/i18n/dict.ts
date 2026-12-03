@@ -25,7 +25,8 @@ export type Dict = {
   };
   home: {
     eyebrow: (n: string, c: number) => string; title: string; lede: string;
-    windyNow: (n: number) => string; upTo: Fn1; bestNow: string; score: (n: number) => string; noneNow: string;
+    /** windyNow(count, "12"): spots with at least that many knots right now */
+    windyNow: (n: number, kn: string) => string; upTo: Fn1; bestNow: string; windiestNow: string; score: (n: number) => string; noneNow: string;
     rankingEyebrow: string; rankingTitle: string; rankingNote: string;
   };
   continent: { eyebrow: string; lede: (n: number, countries: string) => string; bestNow: string };
@@ -100,7 +101,7 @@ const pt: Dict = {
     eyebrow: (n, c) => `${n} spots · ${c} países`,
     title: 'Onde está ventando agora',
     lede: 'Escolha um continente para ver o vento de cada spot, filtrar por país e comparar rajadas, direção, ondas e maré.',
-    windyNow: (n) => `${n} com vento agora`, upTo: (x) => `até ${x}`, bestNow: 'Melhor agora', score: (n) => `nota ${n}`,
+    windyNow: (n, k) => `${n} ${n === 1 ? 'spot' : 'spots'} com ${k}+ nós agora`, upTo: (x) => `até ${x}`, bestNow: 'Melhor agora', windiestNow: 'Mais vento agora', score: (n) => `nota ${n}`,
     noneNow: 'Nenhum spot com condição boa neste momento.',
     rankingEyebrow: 'Ranking mundial', rankingTitle: 'Melhores condições agora',
     rankingNote: 'Nota de 0 a 100 que soma força do vento (ideal entre 16 e 25 nós), direção certa para o spot, rajadas e tempo. Só spots com luz do dia.',
@@ -207,7 +208,7 @@ const en: Dict = {
     eyebrow: (n, c) => `${n} spots · ${c} countries`,
     title: 'Where it’s windy right now',
     lede: 'Pick a continent to see the wind at every spot, filter by country and compare gusts, direction, waves and tide.',
-    windyNow: (n) => `${n} windy now`, upTo: (x) => `up to ${x}`, bestNow: 'Best right now', score: (n) => `score ${n}`,
+    windyNow: (n, k) => `${n} ${n === 1 ? 'spot' : 'spots'} with ${k}+ knots now`, upTo: (x) => `up to ${x}`, bestNow: 'Best right now', windiestNow: 'Windiest right now', score: (n) => `score ${n}`,
     noneNow: 'No spot has good conditions at the moment.',
     rankingEyebrow: 'World ranking', rankingTitle: 'Best conditions right now',
     rankingNote: 'A 0–100 score combining wind strength (ideal 16–25 knots), the right direction for the spot, gusts and weather. Daylight spots only.',
@@ -314,7 +315,7 @@ const es: Dict = {
     eyebrow: (n, c) => `${n} spots · ${c} países`,
     title: 'Dónde hay viento ahora',
     lede: 'Elige un continente para ver el viento en cada spot, filtrar por país y comparar rachas, dirección, olas y marea.',
-    windyNow: (n) => `${n} con viento ahora`, upTo: (x) => `hasta ${x}`, bestNow: 'El mejor ahora', score: (n) => `nota ${n}`,
+    windyNow: (n, k) => `${n} ${n === 1 ? 'spot' : 'spots'} con ${k}+ nudos ahora`, upTo: (x) => `hasta ${x}`, bestNow: 'El mejor ahora', windiestNow: 'Más viento ahora', score: (n) => `nota ${n}`,
     noneNow: 'Ningún spot tiene buenas condiciones en este momento.',
     rankingEyebrow: 'Ranking mundial', rankingTitle: 'Mejores condiciones ahora',
     rankingNote: 'Nota de 0 a 100 que combina la fuerza del viento (ideal entre 16 y 25 nudos), la dirección adecuada para el spot, las rachas y el tiempo. Solo spots con luz del día.',
@@ -421,7 +422,7 @@ const fr: Dict = {
     eyebrow: (n, c) => `${n} spots · ${c} pays`,
     title: 'Où ça souffle en ce moment',
     lede: 'Choisissez un continent pour voir le vent sur chaque spot, filtrer par pays et comparer rafales, direction, vagues et marée.',
-    windyNow: (n) => `${n} avec du vent en ce moment`, upTo: (x) => `jusqu’à ${x}`, bestNow: 'Le meilleur en ce moment', score: (n) => `note ${n}`,
+    windyNow: (n, k) => `${n} ${n === 1 ? 'spot' : 'spots'} à ${k} nœuds ou plus`, upTo: (x) => `jusqu’à ${x}`, bestNow: 'Le meilleur en ce moment', windiestNow: 'Le plus venté en ce moment', score: (n) => `note ${n}`,
     noneNow: 'Aucun spot n’offre de bonnes conditions pour le moment.',
     rankingEyebrow: 'Classement mondial', rankingTitle: 'Meilleures conditions du moment',
     rankingNote: 'Une note de 0 à 100 qui combine la force du vent (idéal entre 16 et 25 nœuds), la bonne orientation pour le spot, les rafales et la météo. Uniquement les spots où il fait jour.',
@@ -528,7 +529,7 @@ const de: Dict = {
     eyebrow: (n, c) => `${n} Spots · ${c} Länder`,
     title: 'Wo es gerade bläst',
     lede: 'Wähle einen Kontinent, um den Wind an jedem Spot zu sehen, nach Land zu filtern und Böen, Richtung, Wellen und Gezeiten zu vergleichen.',
-    windyNow: (n) => `${n} gerade mit Wind`, upTo: (x) => `bis ${x}`, bestNow: 'Jetzt am besten', score: (n) => `Score ${n}`,
+    windyNow: (n, k) => `${n} ${n === 1 ? 'Spot' : 'Spots'} mit ${k}+ Knoten gerade`, upTo: (x) => `bis ${x}`, bestNow: 'Jetzt am besten', windiestNow: 'Gerade am meisten Wind', score: (n) => `Score ${n}`,
     noneNow: 'Gerade hat kein Spot gute Bedingungen.',
     rankingEyebrow: 'Weltranking', rankingTitle: 'Die besten Bedingungen jetzt',
     rankingNote: 'Ein Score von 0 bis 100 aus Windstärke (ideal 16–25 Knoten), passender Richtung für den Spot, Böen und Wetter. Nur Spots bei Tageslicht.',
@@ -635,7 +636,7 @@ const it: Dict = {
     eyebrow: (n, c) => `${n} spot · ${c} paesi`,
     title: 'Dove soffia adesso',
     lede: 'Scegli un continente per vedere il vento in ogni spot, filtrare per paese e confrontare raffiche, direzione, onde e marea.',
-    windyNow: (n) => `${n} con vento adesso`, upTo: (x) => `fino a ${x}`, bestNow: 'Il migliore adesso', score: (n) => `punteggio ${n}`,
+    windyNow: (n, k) => `${n} spot con ${k}+ nodi adesso`, upTo: (x) => `fino a ${x}`, bestNow: 'Il migliore adesso', windiestNow: 'Più vento adesso', score: (n) => `punteggio ${n}`,
     noneNow: 'Nessuno spot ha buone condizioni in questo momento.',
     rankingEyebrow: 'Classifica mondiale', rankingTitle: 'Le migliori condizioni adesso',
     rankingNote: 'Un punteggio da 0 a 100 che combina intensità del vento (ideale tra 16 e 25 nodi), direzione giusta per lo spot, raffiche e meteo. Solo spot con luce diurna.',
@@ -742,7 +743,7 @@ const ja: Dict = {
     eyebrow: (n, c) => `${n}スポット・${c}か国`,
     title: '今、風が吹いている場所',
     lede: '大陸を選ぶと各スポットの風を確認でき、国で絞り込んで突風・風向・波・潮を比較できます。',
-    windyNow: (n) => `現在${n}か所で風あり`, upTo: (x) => `最大${x}`, bestNow: '今いちばん', score: (n) => `スコア ${n}`,
+    windyNow: (n, k) => `現在${k}ノット以上：${n}か所`, upTo: (x) => `最大${x}`, bestNow: '今いちばん', windiestNow: '今いちばん風が強い', score: (n) => `スコア ${n}`,
     noneNow: '現在、コンディションの良いスポットはありません。',
     rankingEyebrow: '世界ランキング', rankingTitle: '今いちばん良いコンディション',
     rankingNote: '風の強さ（理想は16〜25ノット）、スポットに合った風向、突風、天気を組み合わせた0〜100のスコア。日中のスポットのみ。',

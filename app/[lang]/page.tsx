@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { Podium } from '@/components/bits';
 import Updated from '@/components/Updated';
-import { best, rideable } from '@/lib/conditions';
+import { best } from '@/lib/conditions';
 import { CONTINENTS, SITE_URL } from '@/lib/spots';
 import { ShareWhatsApp } from '@/components/Share';
 import { getDict } from '@/lib/i18n/dict';
@@ -10,6 +10,9 @@ import { kn, num } from '@/lib/i18n/format';
 import { href, type Locale } from '@/lib/i18n/locales';
 import { getLang } from '@/lib/i18n/server';
 import { getViews } from '@/lib/weather';
+
+/** Start of the "moderate" band in the wind legend: enough for a wing, a foil or a big kite. */
+const WINDY_KN = 12;
 
 const Swell = () => (
   <svg className="ridge" width="150" height="80" viewBox="0 0 150 80" aria-hidden="true">
@@ -46,14 +49,17 @@ async function Overview({ lang }: { lang: Locale }) {
           {CONTINENTS.map((c) => {
             const list = views.filter((r) => r.cont === c.id);
             const n = new Set(list.map((r) => r.cc)).size;
-            const windy = list.filter((r) => r.isDay && rideable(r.wind, r.gust, r.code)).length;
+            // Any hour, day or night: "with 12+ knots" is a fact, not a judgement of the conditions.
+            const windy = list.filter((r) => r.wind >= WINDY_KN).length;
             const top = best(list, 1)[0];
+            // At night best() is empty (nobody rides in the dark), so show where it blows hardest.
+            const windiest = top ? null : list.reduce<(typeof list)[number] | null>((m, r) => (!m || r.wind > m.wind ? r : m), null);
             const max = list.reduce((m, r) => Math.max(m, r.wind), 0);
             return (
               <Link className="cont" href={href(lang, { kind: 'continent', id: c.id })} key={c.id}>
                 <Swell />
                 <div>
-                  <div className={`hemi ${windy ? 'on' : 'off'}`}>{windy ? '● ' : '○ '}{t.home.windyNow(windy)}</div>
+                  <div className={`hemi ${windy ? 'on' : 'off'}`}>{windy ? '● ' : '○ '}{t.home.windyNow(windy, String(WINDY_KN))}</div>
                   <h3>{t.continents[c.id]}</h3>
                 </div>
                 <div className="meta">
@@ -62,7 +68,8 @@ async function Overview({ lang }: { lang: Locale }) {
                   <span>{t.home.upTo(kn(lang, max))}</span>
                 </div>
                 <div className="best">
-                  {top ? (<>{t.home.bestNow}<strong>{top.name}</strong><span>{kn(lang, top.wind)} · {t.home.score(top.score)}</span></>) : t.home.noneNow}
+                  {top ? (<>{t.home.bestNow}<strong>{top.name}</strong><span>{kn(lang, top.wind)} · {t.home.score(top.score)}</span></>)
+                    : windiest ? (<>{t.home.windiestNow}<strong>{windiest.name}</strong><span>{kn(lang, windiest.wind)}</span></>) : t.home.noneNow}
                 </div>
               </Link>
             );
