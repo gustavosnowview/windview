@@ -1,0 +1,64 @@
+import type { Metadata, Viewport } from 'next';
+import { Archivo, JetBrains_Mono, Noto_Sans_JP } from 'next/font/google';
+import { Suspense } from 'react';
+import SiteHeader from '@/components/SiteHeader';
+import { LangProvider } from '@/components/I18n';
+import { SPOTS, SITE_URL } from '@/lib/spots';
+import { getDict } from '@/lib/i18n/dict';
+import { LOCALE_TAG, LOCALES, OG_LOCALE } from '@/lib/i18n/locales';
+import { alternates, getLang } from '@/lib/i18n/server';
+import '../globals.css';
+
+const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin', 'latin-ext'], axes: ['wdth'] });
+const mono = JetBrains_Mono({ variable: '--font-mono', subsets: ['latin'], weight: ['400', '600'] });
+// Japanese text falls back to Noto Sans JP; preload: false keeps it off other languages' critical path.
+const jp = Noto_Sans_JP({ variable: '--font-jp', weight: ['400', '700', '800'], preload: false });
+
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLang();
+  const t = getDict(lang).meta;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { default: t.siteTitle, template: '%s · KiteView' },
+    description: t.siteDescription,
+    alternates: alternates(lang, { kind: 'home' }),
+    openGraph: { type: 'website', locale: OG_LOCALE[lang], siteName: 'KiteView' },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#0C1E26' },
+  ],
+};
+
+const counts: Record<string, number> = {};
+SPOTS.forEach((r) => { counts[r.cont] = (counts[r.cont] || 0) + 1; });
+
+export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
+  const lang = await getLang();
+  const t = getDict(lang).footer;
+  return (
+    <html lang={LOCALE_TAG[lang]} className={`${archivo.variable} ${mono.variable} ${jp.variable}`}>
+      <body>
+        <LangProvider lang={lang}>
+          <Suspense fallback={<header className="top"><div className="wrap"><div className="bar" style={{ minHeight: 98 }} /></div></header>}>
+            <SiteHeader counts={counts} />
+          </Suspense>
+          <main>{children}</main>
+          <footer>
+            <div className="wrap">
+              <span>{t.data}</span>
+              <span>{t.safety}</span>
+            </div>
+          </footer>
+        </LangProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,37 @@
+# Updates the forecast snapshot (wind, waves, tide) in Supabase every 3 hours (and on demand from the Actions tab).
+# Needs repository secrets SUPABASE_URL and SUPABASE_SECRET_KEY
+# (GitHub → Settings → Secrets and variables → Actions). OPEN_METEO_API_KEY is optional.
+name: Atualizar previsão
+
+on:
+  schedule:
+    - cron: '17 */3 * * *' # minute 17 of every 3rd hour, UTC
+  workflow_dispatch: {}
+
+concurrency:
+  group: forecast
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Buscar vento, ondas e maré e gravar no Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::Faltam os segredos SUPABASE_URL e SUPABASE_SECRET_KEY no repositório."
+            exit 1
+          fi
+          node scripts/update-weather.mjs

@@ -1,0 +1,79 @@
+import Link from 'next/link';
+import { Suspense } from 'react';
+import { Podium } from '@/components/bits';
+import Updated from '@/components/Updated';
+import { best, rideable } from '@/lib/conditions';
+import { CONTINENTS } from '@/lib/spots';
+import { getDict } from '@/lib/i18n/dict';
+import { kn, num } from '@/lib/i18n/format';
+import { href, type Locale } from '@/lib/i18n/locales';
+import { getLang } from '@/lib/i18n/server';
+import { getViews } from '@/lib/weather';
+
+const Swell = () => (
+  <svg className="ridge" width="150" height="80" viewBox="0 0 150 80" aria-hidden="true">
+    <path d="M0 50q19-22 37 0t38 0 37 0 38 0V80H0z" fill="currentColor" />
+    <path d="M96 6c12-4 30-2 44 6-12-1-24 2-32 10z" fill="currentColor" />
+  </svg>
+);
+
+export default async function Home() {
+  const lang = await getLang();
+  return (
+    <Suspense fallback={<div className="wrap loading">{getDict(lang).common.loadingSpots}</div>}>
+      <Overview lang={lang} />
+    </Suspense>
+  );
+}
+
+async function Overview({ lang }: { lang: Locale }) {
+  const t = getDict(lang);
+  const { fetchedAt, views } = await getViews();
+  const countries = new Set(views.map((r) => r.cc)).size;
+
+  return (
+    <>
+      <section className="wrap block">
+        <div>
+          <div className="eyebrow">{t.home.eyebrow(num(lang, views.length), countries)}</div>
+          <h1>{t.home.title}</h1>
+          <p className="lede">{t.home.lede}</p>
+          <p className="note" style={{ marginTop: 6 }}><Updated at={fetchedAt} lang={lang} /></p>
+        </div>
+        <div className="conts">
+          {CONTINENTS.map((c) => {
+            const list = views.filter((r) => r.cont === c.id);
+            const n = new Set(list.map((r) => r.cc)).size;
+            const windy = list.filter((r) => r.isDay && rideable(r.wind, r.gust, r.code)).length;
+            const top = best(list, 1)[0];
+            const max = list.reduce((m, r) => Math.max(m, r.wind), 0);
+            return (
+              <Link className="cont" href={href(lang, { kind: 'continent', id: c.id })} key={c.id}>
+                <Swell />
+                <div>
+                  <div className={`hemi ${windy ? 'on' : 'off'}`}>{windy ? '● ' : '○ '}{t.home.windyNow(windy)}</div>
+                  <h3>{t.continents[c.id]}</h3>
+                </div>
+                <div className="meta">
+                  <span><b>{list.length}</b> {t.common.spots(list.length)}</span>
+                  <span><b>{n}</b> {t.common.countries(n)}</span>
+                  <span>{t.home.upTo(kn(lang, max))}</span>
+                </div>
+                <div className="best">
+                  {top ? (<>{t.home.bestNow}<strong>{top.name}</strong><span>{kn(lang, top.wind)} · {t.home.score(top.score)}</span></>) : t.home.noneNow}
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+      <section className="wrap block" style={{ paddingBottom: 48 }}>
+        <div className="head">
+          <div><div className="eyebrow">{t.home.rankingEyebrow}</div><h2>{t.home.rankingTitle}</h2></div>
+          <p>{t.home.rankingNote}</p>
+        </div>
+        <Podium list={best(views, 3)} lang={lang} />
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,284 @@
+# id|name|cc|area|cont|lat|lon|water(o/l/k/r)|sports(k=kite,w=wind,i=wing)|dirs|season|level(b/i/a)
+# ---------- SOUTH AMERICA ----------
+jericoacoara|Jericoacoara|BR|Ceará|sul|-2.7935|-40.5122|o|kwi|E NE SE|7-1|i
+lagoa-do-paraiso|Lagoa do Paraíso (Jijoca)|BR|Ceará|sul|-2.8540|-40.4700|k|ki|E NE SE|7-1|b
+prea|Preá|BR|Ceará|sul|-2.8150|-40.4140|o|kwi|E NE SE|7-1|i
+guriu|Guriú|BR|Ceará|sul|-2.8340|-40.5666|o|ki|E NE|7-1|i
+tatajuba|Tatajuba|BR|Ceará|sul|-2.8500|-40.6950|o|ki|E NE|7-1|i
+camocim|Camocim|BR|Ceará|sul|-2.8930|-40.8420|o|ki|E NE|7-1|i
+ilha-do-guajiru|Ilha do Guajiru|BR|Ceará|sul|-2.9870|-39.7350|l|ki|E NE SE|7-1|b
+icarai-de-amontada|Icaraí de Amontada|BR|Ceará|sul|-3.0110|-39.6380|o|kwi|E NE SE|7-1|i
+flecheiras|Flecheiras|BR|Ceará|sul|-3.2195|-39.2680|o|ki|E NE SE|7-1|i
+lagoinha|Lagoinha|BR|Ceará|sul|-3.3300|-39.1150|o|ki|E SE|7-1|i
+paracuru|Paracuru|BR|Ceará|sul|-3.4040|-39.0270|o|kwi|E SE|7-1|i
+taiba|Taíba|BR|Ceará|sul|-3.4860|-38.9220|o|kwi|E SE|7-1|i
+lagoa-do-cauipe|Lagoa do Cauípe|BR|Ceará|sul|-3.6430|-38.8350|k|ki|E SE|7-1|b
+cumbuco|Cumbuco|BR|Ceará|sul|-3.6260|-38.7290|o|kwi|E SE|7-1|i
+canoa-quebrada|Canoa Quebrada|BR|Ceará|sul|-4.5245|-37.7025|o|kwi|E SE|7-1|i
+barra-grande-pi|Barra Grande|BR|Piauí|sul|-2.9050|-41.4080|o|kwi|E NE|7-1|b
+macapa-luis-correia|Macapá (Luís Correia)|BR|Piauí|sul|-2.8920|-41.4950|o|ki|E NE|7-1|i
+atins|Atins (Lençóis Maranhenses)|BR|Maranhão|sul|-2.5700|-42.7430|o|ki|E NE|7-1|i
+sao-luis-calhau|São Luís – Praia do Calhau|BR|Maranhão|sul|-2.4870|-44.2310|o|ki|E NE|7-12|i
+sao-miguel-do-gostoso|São Miguel do Gostoso|BR|Rio Grande do Norte|sul|-5.1200|-35.6350|o|kwi|E SE|7-1|i
+galinhos|Galinhos|BR|Rio Grande do Norte|sul|-5.0900|-36.2740|o|ki|E NE|7-1|i
+pititinga|Pititinga|BR|Rio Grande do Norte|sul|-5.4600|-35.2560|o|ki|E SE|7-1|i
+rio-do-fogo|Rio do Fogo|BR|Rio Grande do Norte|sul|-5.2720|-35.3830|o|ki|E SE|7-1|i
+guarajuba|Guarajuba|BR|Bahia|sul|-12.6500|-38.0600|o|ki|E NE SE|9-3|i
+cumuruxatiba|Cumuruxatiba|BR|Bahia|sul|-17.0990|-39.1830|o|kwi|E NE|9-3|i
+vitoria-camburi|Vitória – Praia de Camburi|BR|Espírito Santo|sul|-20.2700|-40.2850|o|kwi|NE E|9-3|b
+buzios-rasa|Búzios – Praia Rasa|BR|Rio de Janeiro|sul|-22.7516|-41.9470|o|kwi|NE E|9-3|b
+cabo-frio-pero|Cabo Frio – Praia do Peró|BR|Rio de Janeiro|sul|-22.8480|-41.9860|o|kwi|NE E|9-3|i
+lagoa-de-araruama|Lagoa de Araruama|BR|Rio de Janeiro|sul|-22.9300|-42.3200|l|kwi|NE E|9-3|b
+rio-barra-pepe|Rio – Barra da Tijuca (Pepê)|BR|Rio de Janeiro|sul|-23.0120|-43.3300|o|kwi|SE S E|9-3|i
+ilhabela|Ilhabela|BR|São Paulo|sul|-23.7800|-45.3600|o|kwi|NE E SW|9-3|i
+represa-guarapiranga|Represa de Guarapiranga|BR|São Paulo|sul|-23.7100|-46.7300|k|kwi|SE S|9-3|b
+lagoa-da-conceicao|Lagoa da Conceição|BR|Santa Catarina|sul|-27.6060|-48.4600|l|kwi|NE N S|9-3|b
+ibiraquera|Lagoa de Ibiraquera|BR|Santa Catarina|sul|-28.1350|-48.6650|l|kwi|NE S|9-3|b
+lagoa-dos-barros|Lagoa dos Barros|BR|Rio Grande do Sul|sul|-29.9000|-50.3800|k|kwi|NE E|9-3|b
+tramandai|Tramandaí / Imbé|BR|Rio Grande do Sul|sul|-29.9800|-50.1200|o|kwi|NE E|9-3|i
+cassino|Cassino|BR|Rio Grande do Sul|sul|-32.1950|-52.1580|o|ki|NE E|9-3|i
+guaiba-ipanema|Porto Alegre – Guaíba (Ipanema)|BR|Rio Grande do Sul|sul|-30.1350|-51.2300|k|kwi|SE S|9-3|b
+lago-paranoa|Lago Paranoá|BR|Distrito Federal|sul|-15.7930|-47.8270|k|kwi|E SE|6-9|b
+el-yaque|El Yaque|VE|Isla Margarita|sul|10.9020|-63.9620|o|kwi|E NE|1-9|b
+los-roques|Los Roques – Gran Roque|VE|Los Roques|sul|11.9480|-66.6740|o|ki|E NE|1-8|i
+adicora|Adícora|VE|Paraguaná|sul|11.9400|-69.8020|o|kwi|E NE|1-9|i
+cabo-de-la-vela|Cabo de la Vela|CO|La Guajira|sul|12.2060|-72.1500|o|kwi|E NE|12-8|i
+salinas-del-rey|Salinas del Rey|CO|Atlántico|sul|10.8250|-75.0800|o|ki|NE N|12-4|i
+puerto-velero|Puerto Velero|CO|Atlántico|sul|10.9502|-75.0324|o|kwi|NE N|12-4|i
+lago-calima|Lago Calima|CO|Valle del Cauca|sul|3.8900|-76.5000|k|kwi|W NW|6-9|i
+mancora|Máncora|PE|Piura|sul|-4.1080|-81.0560|o|kwi|S SW|4-11|i
+lobitos|Lobitos|PE|Piura|sul|-4.4560|-81.2830|o|kw|S SW|4-11|a
+paracas|Paracas|PE|Ica|sul|-13.8350|-76.2580|o|kwi|S SW|3-11|b
+matanzas|Matanzas|CL|O'Higgins|sul|-33.9600|-71.8750|o|kw|SW S|10-3|a
+puclaro|Embalse Puclaro|CL|Coquimbo|sul|-30.0050|-70.8350|k|kwi|W SW|10-4|i
+cuesta-del-viento|Dique Cuesta del Viento|AR|San Juan|sul|-30.1650|-69.0730|k|kwi|S SE|10-4|i
+las-grutas|Las Grutas|AR|Río Negro|sul|-40.8100|-65.0800|o|ki|S SE E|10-3|i
+puerto-madryn|Puerto Madryn|AR|Chubut|sul|-42.7800|-65.0100|o|kwi|W SW S|10-3|i
+laguna-garzon|Laguna Garzón|UY|Maldonado|sul|-34.8015|-54.5735|l|ki|E S SW|9-3|b
+montevideo-malvin|Montevideo – Playa Malvín|UY|Montevideo|sul|-34.8880|-56.1050|o|kwi|S SE SW|9-3|i
+santa-marianita|Santa Marianita|EC|Manabí|sul|-1.0100|-80.8200|o|ki|SW W|6-12|i
+# ---------- NORTH / CENTRAL AMERICA / CARIBBEAN ----------
+hood-river-event-site|Hood River – Event Site|US|Oregon|norte|45.7110|-121.5150|r|kwi|W|5-9|i
+hood-river-the-hook|Hood River – The Hook|US|Oregon|norte|45.7135|-121.5230|r|kwi|W|5-9|b
+crissy-field|Crissy Field|US|California|norte|37.8066|-122.4515|o|kwi|W SW|4-9|a
+sherman-island|Sherman Island|US|California|norte|38.0578|-121.7876|r|kwi|W SW|4-9|i
+waddell-creek|Waddell Creek|US|California|norte|37.0950|-122.2770|o|kw|NW W|3-9|a
+cabrillo-beach|Cabrillo Beach|US|California|norte|33.7110|-118.2830|o|kw|W SW|3-9|b
+jetty-island|Jetty Island|US|Washington|norte|48.0050|-122.2350|o|ki|SW W|4-9|b
+pistol-river|Pistol River|US|Oregon|norte|42.2700|-124.4050|o|kw|N NW|5-9|a
+floras-lake|Floras Lake|US|Oregon|norte|42.8920|-124.5100|k|kwi|N NW|5-9|b
+canadian-hole|Canadian Hole (Avon/Buxton)|US|North Carolina|norte|35.3070|-75.5150|l|kwi|SW NE N|4-11|b
+rodanthe-waves|Rodanthe / Waves Soundside|US|North Carolina|norte|35.5480|-75.4730|l|kwi|SW NE|4-11|b
+kitty-hawk-soundside|Kitty Hawk – Jockey's Ridge Soundside|US|North Carolina|norte|35.9640|-75.6300|l|kw|SW NE|4-11|b
+cape-point-hatteras|Cape Point (Hatteras)|US|North Carolina|norte|35.2240|-75.5310|o|kw|NE SW|9-11|a
+kalmus-beach|Kalmus Beach (Hyannis)|US|Massachusetts|norte|41.6380|-70.2800|o|kwi|SW S|5-9|i
+crandon-park|Crandon Park (Key Biscayne)|US|Florida|norte|25.7070|-80.1540|o|kwi|E SE NE|11-4|b
+sebastian-inlet|Sebastian Inlet|US|Florida|norte|27.8570|-80.4460|o|kw|NE E SE|10-4|i
+ben-t-davis|Ben T. Davis Beach (Tampa)|US|Florida|norte|27.9690|-82.5780|o|kwi|N NE S|10-4|b
+south-padre-island|South Padre Island – Laguna Madre|US|Texas|norte|26.1440|-97.1780|l|kwi|SE S|3-9|b
+bird-island-basin|Bird Island Basin|US|Texas|norte|27.4710|-97.3080|l|kwi|SE S|3-9|b
+kanaha|Kanaha Beach Park|US|Hawaii|norte|20.8970|-156.4400|o|kwi|NE E|4-9|i
+hookipa|Ho'okipa|US|Hawaii|norte|20.9340|-156.3580|o|kw|NE E|4-9|a
+kailua-beach|Kailua Beach|US|Hawaii|norte|21.3970|-157.7280|o|kwi|NE E|4-9|i
+squamish-spit|Squamish Spit|CA|British Columbia|norte|49.7020|-123.1580|o|kwi|S|5-9|i
+jericho-beach|Jericho Beach|CA|British Columbia|norte|49.2730|-123.1960|o|kw|W NW SE|4-9|b
+nitinat-lake|Nitinat Lake|CA|British Columbia|norte|48.8030|-124.6753|l|kw|W NW|6-9|i
+iles-de-la-madeleine|Îles de la Madeleine – Havre-Aubert|CA|Québec|norte|47.3100|-61.9700|l|kwi|SW W NW|5-10|i
+la-ventana|La Ventana|MX|Baja California Sur|norte|24.0500|-109.9870|o|kwi|N NE|11-3|i
+los-barriles|Los Barriles|MX|Baja California Sur|norte|23.6800|-109.6980|o|kwi|N NE|11-3|i
+holbox|Holbox|MX|Quintana Roo|norte|21.5230|-87.3900|o|kwi|E NE N|10-4|b
+isla-blanca|Isla Blanca|MX|Quintana Roo|norte|21.3800|-86.7950|l|kwi|E SE NE|11-4|b
+progreso|Progreso|MX|Yucatán|norte|21.2850|-89.6650|o|kwi|NE E N|11-5|b
+caye-caulker|Caye Caulker|BZ|Belize District|norte|17.7470|-88.0250|o|ki|E NE SE|11-6|i
+ometepe|Isla de Ometepe – Santo Domingo|NI|Rivas|norte|11.5330|-85.5770|k|ki|NE E|12-4|i
+bahia-salinas|Bahía Salinas (Playa Copal)|CR|Guanacaste|norte|11.0350|-85.7150|o|kwi|NE E|11-4|i
+lake-arenal|Lake Arenal|CR|Guanacaste|norte|10.5150|-84.9550|k|kw|E NE|11-4|a
+punta-chame|Punta Chame|PA|Panamá Oeste|norte|8.6500|-79.7000|o|kwi|N NE|12-4|i
+cabarete-bay|Cabarete Bay|DO|Puerto Plata|norte|19.7590|-70.4100|o|kwi|E NE|5-9|i
+cabarete-kite-beach|Kite Beach Cabarete|DO|Puerto Plata|norte|19.7565|-70.4190|o|ki|E NE|5-9|i
+buen-hombre|Buen Hombre|DO|Montecristi|norte|19.8550|-71.3900|o|kwi|E NE|1-9|b
+aruba-fishermans-huts|Fisherman's Huts (Hadicurari)|AW|Aruba|norte|12.5810|-70.0450|o|kwi|E NE|1-8|b
+aruba-boca-grandi|Boca Grandi|AW|Aruba|norte|12.4380|-69.8830|o|ki|E NE|1-8|a
+bonaire-lac-bay|Lac Bay (Sorobon)|BQ|Bonaire|norte|12.0920|-68.2350|l|wi|E NE|1-8|b
+bonaire-atlantis|Atlantis Kite Beach|BQ|Bonaire|norte|12.0442|-68.2664|o|ki|E NE|1-8|i
+turks-long-bay|Long Bay Beach (Providenciales)|TC|Providenciales|norte|21.7670|-72.1830|o|kwi|E SE|11-4|b
+ocean-park|Ocean Park (San Juan)|PR|San Juan|norte|18.4560|-66.0620|o|ki|E NE|12-7|i
+silver-sands|Silver Sands|BB|Christ Church|norte|13.0440|-59.5220|o|kwi|E NE SE|12-6|i
+jabberwock-beach|Jabberwock Beach|AG|Antigua|norte|17.1530|-61.7930|o|ki|E NE|12-7|i
+anse-de-sables|Anse de Sables (Vieux Fort)|LC|Vieux Fort|norte|13.7300|-60.9470|o|ki|E NE|12-6|i
+pointe-faula|Pointe Faula (Le Vauclin)|MQ|Martinique|norte|14.5400|-60.8300|o|kwi|E NE|12-6|b
+union-island|Union Island – Clifton|VC|Grenadines|norte|12.5960|-61.4120|o|ki|E NE|12-6|i
+cayo-guillermo|Cayo Guillermo|CU|Ciego de Ávila|norte|22.5823|-78.6487|o|ki|E NE|11-4|b
+varadero|Varadero|CU|Matanzas|norte|23.1934|-81.1210|o|kwi|NE E|11-4|i
+# ---------- EUROPE ----------
+tarifa-balneario|Tarifa – Balneario|ES|Andalusia|europa|36.0120|-5.6080|o|kwi|E W|4-10|i
+tarifa-los-lances|Tarifa – Los Lances|ES|Andalusia|europa|36.0280|-5.6280|o|kwi|E W|4-10|i
+tarifa-valdevaqueros|Tarifa – Valdevaqueros|ES|Andalusia|europa|36.0680|-5.6930|o|kwi|E W|4-10|i
+tarifa-punta-paloma|Tarifa – Punta Paloma|ES|Andalusia|europa|36.0700|-5.7150|o|kw|W|4-10|i
+sant-pere-pescador|Sant Pere Pescador|ES|Catalonia|europa|42.1900|3.1100|o|kwi|N SE|4-10|i
+ebro-trabucador|Delta de l'Ebre – El Trabucador|ES|Catalonia|europa|40.6370|0.7720|l|kwi|NW E|4-10|b
+mar-menor|Mar Menor – Los Narejos|ES|Murcia|europa|37.7630|-0.8250|l|kwi|E NE|4-10|b
+sotavento|Sotavento|ES|Fuerteventura|europa|28.1358|-14.2448|l|kwi|N NE|5-9|i
+corralejo-flag-beach|Flag Beach (Corralejo)|ES|Fuerteventura|europa|28.7270|-13.8580|o|kwi|NE E|4-9|i
+el-cotillo|El Cotillo – Lagoons|ES|Fuerteventura|europa|28.6900|-14.0100|o|kwi|N NE|4-9|b
+famara|Famara|ES|Lanzarote|europa|29.1193|-13.5472|o|kw|N NE|4-9|a
+costa-teguise|Costa Teguise|ES|Lanzarote|europa|28.9970|-13.4950|o|kwi|NE N|4-9|i
+pozo-izquierdo|Pozo Izquierdo|ES|Gran Canaria|europa|27.8160|-15.4230|o|kw|NE|5-9|a
+vargas|Vargas|ES|Gran Canaria|europa|27.8900|-15.3880|o|kw|NE|5-9|a
+el-medano|El Médano|ES|Tenerife|europa|28.0450|-16.5370|o|kwi|NE E|5-9|i
+el-cabezo|El Cabezo|ES|Tenerife|europa|28.0530|-16.5320|o|w|NE|5-9|a
+leucate-la-franqui|Leucate – La Franqui|FR|Occitanie|europa|42.9310|3.0390|o|kwi|NW W|4-10|i
+gruissan|Gruissan – Étang|FR|Occitanie|europa|43.1000|3.1100|l|kwi|NW W|4-10|b
+beauduc|Beauduc|FR|Camargue|europa|43.3700|4.6000|o|kwi|NW SE|4-10|i
+almanarre|L'Almanarre (Hyères)|FR|Provence|europa|43.0590|6.1290|o|kwi|W NW E|3-10|i
+la-torche|La Torche|FR|Brittany|europa|47.8370|-4.3480|o|kw|W NW SW|9-4|a
+penthievre|Penthièvre (Quiberon)|FR|Brittany|europa|47.5380|-3.1350|o|kw|W SW|9-4|i
+wissant|Wissant|FR|Hauts-de-France|europa|50.8870|1.6600|o|kw|SW W NE|9-4|i
+torbole|Torbole (Lake Garda)|IT|Trentino|europa|45.8700|10.8770|k|kwi|N S|4-10|i
+malcesine|Malcesine (Lake Garda)|IT|Veneto|europa|45.8044|10.8431|k|kwi|N S|4-10|i
+campione-del-garda|Campione del Garda|IT|Lombardy|europa|45.7550|10.7490|k|kwi|N S|4-10|i
+colico|Colico (Lake Como)|IT|Lombardy|europa|46.1350|9.3730|k|kwi|S N|4-10|i
+porto-pollo|Porto Pollo|IT|Sardinia|europa|41.1932|9.3254|o|kwi|W NW E|4-10|i
+lo-stagnone|Lo Stagnone|IT|Sicily|europa|37.8650|12.4700|l|kwi|N NW S|4-10|b
+gizzeria|Gizzeria (Hang Loose Beach)|IT|Calabria|europa|38.9580|16.1550|o|kwi|E SE|4-10|i
+naxos-mikri-vigla|Mikri Vigla|GR|Naxos|europa|37.0300|25.3750|o|kwi|N NE|5-9|i
+naxos-agios-georgios|Agios Georgios (Naxos Town)|GR|Naxos|europa|37.0931|25.3734|o|wi|N NE|5-9|b
+paros-pounda|Pounda|GR|Paros|europa|37.0300|25.0960|o|kwi|N NE|5-9|i
+prasonisi|Prasonisi|GR|Rhodes|europa|35.8830|27.7690|o|kwi|NW W|5-9|i
+rhodes-ialysos|Ialysos|GR|Rhodes|europa|36.4200|28.1650|o|kw|W NW|5-9|i
+lemnos-keros|Keros|GR|Lemnos|europa|39.9080|25.3573|o|kwi|N NE|5-9|b
+kos-marmari|Marmari|GR|Kos|europa|36.8862|27.1619|o|kwi|NW W|5-9|i
+karpathos-afiartis|Afiartis (Gun Bay)|GR|Karpathos|europa|35.4300|27.1420|o|kw|NW|5-9|a
+kouremenos|Kouremenos|GR|Crete|europa|35.2240|26.2680|o|kw|NW W|5-9|a
+vassiliki|Vassiliki|GR|Lefkada|europa|38.6250|20.6100|o|kwi|W NW|5-9|i
+viana-do-castelo|Viana do Castelo – Cabedelo|PT|Minho|europa|41.6820|-8.8350|o|kwi|N NW|5-9|i
+guincho|Guincho|PT|Lisbon|europa|38.7310|-9.4730|o|kw|N NW|5-9|a
+fonte-da-telha|Fonte da Telha|PT|Setúbal|europa|38.5720|-9.1968|o|kwi|N NW|5-9|i
+lagoa-de-albufeira|Lagoa de Albufeira|PT|Setúbal|europa|38.5100|-9.1700|l|kwi|N NW|5-9|b
+lagoa-de-obidos|Lagoa de Óbidos|PT|Centro|europa|39.4020|-9.2150|l|kwi|N NW|5-9|b
+alvor|Alvor|PT|Algarve|europa|37.1230|-8.5950|o|kwi|W SW|5-9|i
+fuseta|Fuseta (Ria Formosa)|PT|Algarve|europa|37.0500|-7.7440|l|kwi|W SW|5-9|b
+brouwersdam|Brouwersdam|NL|Zeeland|europa|51.7650|3.8650|o|kwi|SW W NW|3-10|i
+scheveningen|Scheveningen|NL|South Holland|europa|52.1021|4.2680|o|kwi|SW W NW|3-10|i
+ijmuiden|IJmuiden|NL|North Holland|europa|52.4600|4.5600|o|kwi|SW W N|3-10|i
+workum|Workum|NL|Friesland|europa|52.9808|5.4442|k|kwi|SW W N|3-10|b
+fehmarn-gold|Fehmarn – Gold|DE|Schleswig-Holstein|europa|54.4255|11.1260|o|kwi|W SW E|3-10|i
+heiligenhafen|Heiligenhafen|DE|Schleswig-Holstein|europa|54.3800|10.9600|o|kwi|W E|3-10|b
+st-peter-ording|St. Peter-Ording|DE|Schleswig-Holstein|europa|54.3270|8.5850|o|kwi|W SW NW|3-10|i
+sylt-westerland|Sylt – Westerland|DE|Schleswig-Holstein|europa|54.9100|8.3010|o|kw|W SW NW|3-10|a
+ruegen-dranske|Rügen – Dranske (Wieker Bodden)|DE|Mecklenburg-Vorpommern|europa|54.6280|13.2200|l|kwi|W SW|3-10|b
+klitmoller|Klitmøller|DK|North Jutland|europa|57.0420|8.4900|o|kw|W SW|3-10|a
+hvide-sande|Hvide Sande (Ringkøbing Fjord)|DK|Central Jutland|europa|55.9854|8.1379|l|kwi|W SW|3-10|b
+romo-lakolk|Rømø – Lakolk|DK|South Denmark|europa|55.1450|8.4900|o|kwi|W SW|3-10|b
+sonderby|Sønderby|DK|Funen|europa|55.2340|9.8680|o|kwi|W SW E|3-10|i
+chalupy|Chałupy|PL|Pomerania|europa|54.7640|18.5150|l|kwi|W SW E|4-10|b
+jastarnia|Jastarnia|PL|Pomerania|europa|54.6990|18.6740|l|kwi|W SW E|4-10|b
+viganj|Viganj|HR|Pelješac|europa|42.9850|17.1100|o|kwi|W NW|5-9|i
+bol-zlatni-rat|Bol – Zlatni Rat|HR|Brač|europa|43.2560|16.6340|o|kw|W|5-9|i
+nin|Nin – Kraljičina plaža|HR|Zadar|europa|44.2350|15.1700|l|kwi|NE SE|4-10|b
+alacati|Alaçatı|TR|İzmir|europa|38.2530|26.3790|o|kwi|N|5-10|b
+gokceada-aydincik|Gökçeada – Aydıncık|TR|Çanakkale|europa|40.1350|25.9600|o|kwi|N NE|5-10|i
+akyaka|Akyaka|TR|Muğla|europa|37.0400|28.3250|o|kwi|W SW|5-10|i
+rhosneigr|Rhosneigr|GB|Anglesey|europa|53.2310|-4.5170|o|kw|SW W|9-4|a
+camber-sands|Camber Sands|GB|East Sussex|europa|50.9340|0.7950|o|kwi|SW W|9-4|i
+hayling-island|Hayling Island|GB|Hampshire|europa|50.7820|-0.9860|o|kwi|SW W|9-4|i
+poole-harbour|Poole Harbour – Sandbanks|GB|Dorset|europa|50.6830|-1.9450|l|kwi|SW W|9-4|b
+gwithian|Gwithian|GB|Cornwall|europa|50.2300|-5.4000|o|kw|SW W|9-4|a
+tiree-balevullin|Tiree – Balevullin|GB|Scotland|europa|56.5250|-6.9350|o|kw|SW W NW|9-4|a
+brandon-bay|Brandon Bay (Castlegregory)|IE|Kerry|europa|52.2670|-10.0200|o|kw|W NW|9-4|a
+dollymount|Dollymount Strand|IE|Dublin|europa|53.3680|-6.1650|o|kwi|SW S E|9-4|i
+silvaplana|Silvaplana|CH|Graubünden|europa|46.4520|9.7970|k|kwi|SW|5-9|i
+urnersee|Urnersee (Flüelen)|CH|Uri|europa|46.9030|8.6200|k|kwi|S|3-10|a
+podersdorf|Podersdorf am See|AT|Burgenland|europa|47.8484|16.8185|k|kwi|NW N|3-10|b
+neusiedl-am-see|Neusiedl am See|AT|Burgenland|europa|47.9390|16.8180|k|kwi|NW SE|3-10|b
+ladys-mile|Lady's Mile|CY|Limassol|europa|34.6042|33.0061|o|kwi|W SW|5-9|b
+kiti-pervolia|Kiti / Pervolia|CY|Larnaca|europa|34.8174|33.5483|o|kwi|W SW|5-9|i
+ada-bojana|Ada Bojana|ME|Ulcinj|europa|41.8680|19.3450|o|kwi|W SW|5-9|b
+apelviken|Apelviken (Varberg)|SE|Halland|europa|57.0860|12.2500|o|kw|SW W|3-10|a
+# ---------- AFRICA ----------
+blouberg-kite-beach|Kite Beach (Bloubergstrand)|ZA|Western Cape|africa|-33.8080|18.4620|o|kw|SE S|11-3|i
+blouberg-sunset-beach|Sunset Beach|ZA|Western Cape|africa|-33.8550|18.4900|o|kw|SE S|11-3|i
+big-bay|Big Bay|ZA|Western Cape|africa|-33.7940|18.4570|o|kw|SE S|11-3|a
+langebaan|Langebaan Lagoon (Shark Bay)|ZA|Western Cape|africa|-33.1000|18.0310|l|kwi|S SW|10-3|b
+witsand|Witsand|ZA|Western Cape|africa|-34.3950|20.8450|o|kw|E SE W|10-3|i
+dakhla-lagoon|Dakhla Lagoon|MA|Dakhla-Oued Ed-Dahab|africa|23.8650|-15.7880|l|kwi|N NE|3-10|b
+dakhla-speed-spot|Dakhla – Speed Spot|MA|Dakhla-Oued Ed-Dahab|africa|23.9010|-15.7500|l|kw|N NE|3-10|i
+essaouira|Essaouira|MA|Marrakesh-Safi|africa|31.5050|-9.7660|o|kwi|N NE|4-9|i
+sidi-kaouki|Sidi Kaouki|MA|Marrakesh-Safi|africa|31.3550|-9.7980|o|kw|N NE|4-9|a
+moulay-bouzerktoune|Moulay Bouzerktoune|MA|Marrakesh-Safi|africa|31.6430|-9.6720|o|kw|N NE|3-10|a
+el-gouna|El Gouna|EG|Red Sea|africa|27.4350|33.6700|o|kwi|N NW|4-10|b
+hurghada|Hurghada|EG|Red Sea|africa|27.3131|33.7202|o|kwi|N NW|4-10|i
+soma-bay|Soma Bay|EG|Red Sea|africa|26.8550|33.9850|o|kwi|N NW|4-10|i
+safaga|Safaga|EG|Red Sea|africa|26.7700|33.9450|o|kwi|N NW|4-10|i
+ras-sudr|Ras Sudr|EG|South Sinai|africa|29.4525|32.7515|o|kwi|N NW|4-10|b
+dahab-lagoon|Dahab Lagoon|EG|South Sinai|africa|28.4680|34.5120|l|kwi|N NE|3-10|b
+paje|Paje|TZ|Zanzibar|africa|-6.2650|39.5420|o|kwi|E SE S|6-9,12-2|b
+diani|Diani Beach|KE|Kwale|africa|-4.3450|39.5770|o|ki|SE NE|6-9,12-3|i
+watamu|Watamu|KE|Kilifi|africa|-3.3550|40.0200|o|ki|SE NE|6-9,12-3|i
+le-morne|Le Morne|MU|Mauritius|africa|-20.4550|57.3130|o|kwi|SE E|5-10|i
+anse-la-raie|Anse La Raie|MU|Mauritius|africa|-19.9903|57.6328|o|kwi|E SE|5-10|b
+pointe-desny|Pointe d'Esny|MU|Mauritius|africa|-20.4250|57.7270|o|kwi|SE E|5-10|i
+rodrigues-anse-mourouk|Anse Mourouk|MU|Rodrigues|africa|-19.7401|63.4665|l|kwi|E SE|4-11|i
+diego-emerald-sea|Emerald Sea (Mer d'Émeraude)|MG|Diana|africa|-12.2050|49.3700|o|ki|SE E|4-11|i
+sakalava-bay|Sakalava Bay|MG|Diana|africa|-12.2780|49.3930|o|kwi|SE E|4-11|i
+sal-santa-maria|Santa Maria|CV|Sal|africa|16.5914|-22.9147|o|kwi|NE E|11-5|i
+sal-kite-beach|Kite Beach (Sal)|CV|Sal|africa|16.6254|-22.8998|o|kwi|NE E|11-5|i
+sal-ponta-preta|Ponta Preta|CV|Sal|africa|16.5900|-22.9300|o|kw|NE|11-5|a
+boa-vista-sal-rei|Sal Rei|CV|Boa Vista|africa|16.1623|-22.9112|o|kwi|NE|11-5|i
+vilankulo|Vilankulo|MZ|Inhambane|africa|-22.0050|35.3200|o|ki|SE S|8-12|i
+bilene|Bilene Lagoon|MZ|Gaza|africa|-25.2800|33.2400|l|kwi|SE NE|8-12|b
+somone|Somone Lagoon|SN|Thiès|africa|14.4900|-17.0800|l|ki|N NW|11-5|b
+djerba-sidi-mahrez|Djerba – Sidi Mahrez / La Seguia|TN|Medenine|africa|33.8733|10.9100|o|kwi|E NE N|4-10|b
+walvis-bay|Walvis Bay Lagoon|NA|Erongo|africa|-22.9800|14.4800|l|kw|SW S|9-3|i
+# ---------- ASIA / MIDDLE EAST ----------
+mui-ne|Mui Ne|VN|Bình Thuận|asia|10.9480|108.2550|o|kwi|NE E|11-4|i
+phan-rang-my-hoa|Phan Rang – My Hoa Lagoon|VN|Ninh Thuận|asia|11.6700|109.1500|l|kwi|NE|11-4|b
+vung-tau|Vũng Tàu – Back Beach|VN|Bà Rịa–Vũng Tàu|asia|10.3500|107.0900|o|ki|E NE|11-3|i
+boracay-bulabog|Bulabog Beach (Boracay)|PH|Aklan|asia|11.9600|121.9370|o|kwi|NE E|11-4|i
+pagudpud|Pagudpud – Saud Beach|PH|Ilocos Norte|asia|18.6160|120.8350|o|kw|NE E|11-3|i
+kalpitiya|Kalpitiya Lagoon|LK|North Western|asia|8.2378|79.7458|l|kwi|SW N NE|5-9,12-2|b
+rameswaram|Rameswaram|IN|Tamil Nadu|asia|9.2550|79.3500|o|ki|SW NE|4-9|i
+hua-hin|Hua Hin|TH|Prachuap Khiri Khan|asia|12.5550|99.9620|o|kwi|NE E SE|11-4|i
+pranburi|Pak Nam Pran (Pranburi)|TH|Prachuap Khiri Khan|asia|12.3800|99.9950|o|kwi|NE E SE|11-4|i
+phuket-chalong|Chalong Bay|TH|Phuket|asia|7.7985|98.3363|o|kwi|NE E|11-3|b
+phuket-nai-yang|Nai Yang|TH|Phuket|asia|8.0900|98.2950|o|kwi|SW W|5-10|i
+sanur|Sanur|ID|Bali|asia|-8.6850|115.2650|o|kwi|SE E|6-9|i
+masirah|Masirah Island|OM|Al Wusta|asia|20.4600|58.8200|o|kwi|SW S|5-9|i
+ras-al-hadd|Ras al Hadd|OM|Ash Sharqiyah South|asia|22.5300|59.8000|o|kwi|SW S|5-9|i
+al-sawadi|Al Sawadi|OM|Al Batinah South|asia|23.7800|57.7900|o|ki|NE N|11-5|i
+dubai-kite-beach|Kite Beach Dubai|AE|Dubai|asia|25.1620|55.2030|o|kwi|NW W N|11-5|i
+fuwairit|Fuwairit|QA|Al Shamal|asia|26.0300|51.3700|o|kwi|NW N|11-6|b
+sdot-yam|Sdot Yam|IL|Haifa District|asia|32.4900|34.8900|o|kwi|W NW|4-10|i
+bat-galim|Bat Galim (Haifa)|IL|Haifa District|asia|32.8350|34.9800|o|kwi|W NW|4-10|i
+eilat|Eilat – North Beach|IL|Southern District|asia|29.5400|34.9550|o|kwi|N|3-11|b
+aqaba|Aqaba – South Beach|JO|Aqaba|asia|29.4100|34.9750|o|kwi|N|3-11|i
+kugenuma|Kugenuma (Shonan)|JP|Kanagawa|asia|35.3140|139.4700|o|kwi|S SW|3-10|i
+hamamatsu|Hamamatsu – Nakatajima|JP|Shizuoka|asia|34.6650|137.7700|o|kw|W|10-3|a
+pingtan|Pingtan – Longfengtou|CN|Fujian|asia|25.5100|119.8100|o|kwi|NE|10-4|i
+penghu|Penghu|TW|Penghu|asia|23.5850|119.5700|o|kwi|NE N|10-3|i
+# ---------- OCEANIA ----------
+perth-pinnaroo|Pinnaroo Point (Perth)|AU|Western Australia|oceania|-31.8030|115.7300|o|kwi|SW S|11-3|i
+perth-leighton|Leighton Beach (Perth)|AU|Western Australia|oceania|-32.0270|115.7510|o|kwi|SW S|11-3|i
+woodman-point|Woodman Point|AU|Western Australia|oceania|-32.1350|115.7580|o|kwi|SW S|11-3|b
+safety-bay|Safety Bay|AU|Western Australia|oceania|-32.3060|115.7230|o|kwi|SW S|11-3|b
+lancelin|Lancelin|AU|Western Australia|oceania|-31.0200|115.3270|o|kwi|S SW|11-3|i
+geraldton-coronation|Coronation Beach (Geraldton)|AU|Western Australia|oceania|-28.5550|114.5700|o|kw|S SW|10-3|a
+gnaraloo|Gnaraloo|AU|Western Australia|oceania|-23.8250|113.5300|o|kw|S SW|10-2|a
+coral-bay|Coral Bay|AU|Western Australia|oceania|-23.1450|113.7750|o|ki|S SW|9-3|i
+exmouth|Exmouth|AU|Western Australia|oceania|-21.9300|114.1300|o|ki|S SE|9-12|i
+esperance|Esperance – Twilight Beach|AU|Western Australia|oceania|-33.8780|121.8270|o|kwi|SE S|11-3|i
+st-kilda|St Kilda|AU|Victoria|oceania|-37.8680|144.9740|o|kwi|S SW|10-3|i
+altona|Altona|AU|Victoria|oceania|-37.8720|144.8300|o|kwi|S SW|10-3|b
+port-douglas|Port Douglas – Four Mile Beach|AU|Queensland|oceania|-16.4950|145.4650|o|kwi|SE|4-10|i
+gold-coast-broadwater|Gold Coast – Broadwater (The Spit)|AU|Queensland|oceania|-27.9520|153.4180|l|kwi|NE N|9-3|b
+botany-bay-kurnell|Botany Bay – Kurnell|AU|New South Wales|oceania|-34.0030|151.2000|o|kwi|NE S|10-3|i
+lake-illawarra|Lake Illawarra|AU|New South Wales|oceania|-34.5200|150.8500|l|kwi|NE|9-3|b
+adelaide-semaphore|Semaphore (Adelaide)|AU|South Australia|oceania|-34.8380|138.4780|o|kwi|SW W|10-3|i
+point-chevalier|Point Chevalier|NZ|Auckland|oceania|-36.8640|174.7080|o|kwi|SW NE|10-3|b
+orewa|Orewa|NZ|Auckland|oceania|-36.5850|174.7000|o|kwi|NE E|10-3|i
+napier-westshore|Napier – Westshore|NZ|Hawke's Bay|oceania|-39.4750|176.8800|o|kwi|NE E|10-3|i
+christchurch-new-brighton|Christchurch – Waimairi/New Brighton|NZ|Canterbury|oceania|-43.5000|172.7300|o|kwi|NE E|9-3|i
+oakura|Oakura (Taranaki)|NZ|Taranaki|oceania|-39.1150|173.9550|o|kw|SW W|10-3|a
+anse-vata|Anse Vata (Nouméa)|NC|South Province|oceania|-22.3020|166.4460|o|kwi|SE E|9-3|i
+fiji-nadi|Nadi – Wailoaloa Beach|FJ|Viti Levu|oceania|-17.7720|177.4150|o|ki|SE E|5-10|i
+rangiroa|Rangiroa – Avatoru|PF|Tuamotu|oceania|-14.9600|-147.6900|l|ki|E SE|5-10|i
