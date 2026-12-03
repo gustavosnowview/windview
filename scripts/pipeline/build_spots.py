@@ -101,7 +101,7 @@ def marine_check(spots):
             "current": "wave_height",
         })
         url = "https://marine-api.open-meteo.com/v1/marine?" + q
-        req = urllib.request.Request(url, headers={"User-Agent": "kiteview-spot-pipeline/1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "windview-spot-pipeline/1.0"})
         with urllib.request.urlopen(req, timeout=60) as r:
             data = json.load(r)
         if isinstance(data, dict):

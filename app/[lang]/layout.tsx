@@ -23,10 +23,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = getDict(lang).meta;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: t.siteTitle, template: '%s · KiteView' },
+    title: { default: t.siteTitle, template: '%s · WindView' },
     description: t.siteDescription,
     alternates: alternates(lang, { kind: 'home' }),
-    openGraph: { type: 'website', locale: OG_LOCALE[lang], siteName: 'KiteView' },
+    openGraph: { type: 'website', locale: OG_LOCALE[lang], siteName: 'WindView' },
   };
 }
 

@@ -108,4 +108,4 @@ export function pickLocale(opts: { cookie?: string | null; acceptLanguage?: stri
   return byCountry || DEFAULT_LOCALE;
 }
 
-export const LANG_COOKIE = 'kv-lang';
+export const LANG_COOKIE = 'wv-lang';

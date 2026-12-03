@@ -1,4 +1,4 @@
--- KiteView: run once in Supabase → SQL Editor → New query → Run.
+-- WindView: run once in Supabase → SQL Editor → New query → Run.
 -- One row holds the latest hourly forecast (wind, waves, tide) for every spot, written every few
 -- hours by the GitHub Action and read by the site.
 

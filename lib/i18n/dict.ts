@@ -64,7 +64,7 @@ export type Dict = {
 
 const pt: Dict = {
   meta: {
-    siteTitle: 'KiteView: vento, ondas e maré nos spots de kitesurf do mundo',
+    siteTitle: 'WindView: vento, ondas e maré nos spots de kitesurf do mundo',
     siteDescription: 'Vento agora, rajadas, direção, ondas e maré em centenas de spots de kitesurf, windsurf e wingfoil. Previsão hora a hora e ranking dos melhores spots do momento.',
     continentTitle: (c) => `Spots de kitesurf: ${c}, vento agora`,
     continentDescription: (c) => `Vento, rajadas, ondas e maré nos spots de kitesurf, windsurf e wingfoil (${c}), por país, com previsão hora a hora.`,
@@ -73,7 +73,7 @@ const pt: Dict = {
     favoritesTitle: 'Favoritos', searchTitle: 'Busca', notFoundTitle: 'Página não encontrada',
   },
   continents: { sul: 'América do Sul', norte: 'América do Norte e Caribe', europa: 'Europa', asia: 'Ásia', oceania: 'Oceania', africa: 'África' },
-  nav: { home: 'KiteView, início', overview: 'Visão geral', favorites: 'Favoritos', searchPlaceholder: 'Buscar spot ou país', continentsAria: 'Continentes', language: 'Idioma' },
+  nav: { home: 'WindView, início', overview: 'Visão geral', favorites: 'Favoritos', searchPlaceholder: 'Buscar spot ou país', continentsAria: 'Continentes', language: 'Idioma' },
   common: {
     inSeason: 'Temporada de vento', offSeason: 'Fora da temporada',
     spots: (n) => (n === 1 ? 'spot' : 'spots'), countries: (n) => (n === 1 ? 'país' : 'países'),
@@ -106,7 +106,7 @@ const pt: Dict = {
     tideTitle: 'Maré', tideRising: 'Enchendo', tideFalling: 'Vazando', tideHigh: 'Preamar', tideLow: 'Baixa-mar', tideRange: (x) => `amplitude de ${x} nas próximas 24 h`,
     tideNote: 'Maré do modelo oceânico (Open-Meteo, resolução de ~8 km). Serve para planejar, não para navegação: confira a tábua oficial do porto mais próximo.',
     noTide: 'Sem maré relevante aqui (lago, rio ou mar fechado).',
-    scoreTitle: 'Nota KiteView',
+    scoreTitle: 'Nota WindView',
     hoursTitle: 'Hora a hora', hoursNote: 'Próximas 48 horas na hora local do spot. Horas de noite aparecem mais claras.',
     hourWind: 'Vento', hourGust: 'Rajada', hourWave: 'Onda', hourTide: 'Maré',
     daysTitle: 'Próximos dias', daysNote: 'Média do vento com luz do dia, maior rajada e horas com vento entre 14 e 35 nós.', today: 'hoje',
@@ -146,7 +146,7 @@ const pt: Dict = {
 
 const en: Dict = {
   meta: {
-    siteTitle: 'KiteView: wind, waves and tide at the world’s kitesurf spots',
+    siteTitle: 'WindView: wind, waves and tide at the world’s kitesurf spots',
     siteDescription: 'Live wind, gusts, direction, waves and tide at hundreds of kitesurf, windsurf and wingfoil spots. Hour-by-hour forecast and a ranking of the best spots right now.',
     continentTitle: (c) => `Kitesurf spots in ${c}: wind right now`,
     continentDescription: (c) => `Wind, gusts, waves and tide at kitesurf, windsurf and wingfoil spots in ${c}, by country, with an hour-by-hour forecast.`,
@@ -155,7 +155,7 @@ const en: Dict = {
     favoritesTitle: 'Favorites', searchTitle: 'Search', notFoundTitle: 'Page not found',
   },
   continents: { sul: 'South America', norte: 'North America & Caribbean', europa: 'Europe', asia: 'Asia', oceania: 'Oceania', africa: 'Africa' },
-  nav: { home: 'KiteView, home', overview: 'Overview', favorites: 'Favorites', searchPlaceholder: 'Search spot or country', continentsAria: 'Continents', language: 'Language' },
+  nav: { home: 'WindView, home', overview: 'Overview', favorites: 'Favorites', searchPlaceholder: 'Search spot or country', continentsAria: 'Continents', language: 'Language' },
   common: {
     inSeason: 'Windy season', offSeason: 'Off season',
     spots: (n) => (n === 1 ? 'spot' : 'spots'), countries: (n) => (n === 1 ? 'country' : 'countries'),
@@ -188,7 +188,7 @@ const en: Dict = {
     tideTitle: 'Tide', tideRising: 'Rising', tideFalling: 'Falling', tideHigh: 'High', tideLow: 'Low', tideRange: (x) => `${x} range over the next 24 h`,
     tideNote: 'Tide from the ocean model (Open-Meteo, ~8 km resolution). Good for planning, not for navigation: check the official tide table for the nearest port.',
     noTide: 'No meaningful tide here (lake, river or enclosed sea).',
-    scoreTitle: 'KiteView score',
+    scoreTitle: 'WindView score',
     hoursTitle: 'Hour by hour', hoursNote: 'Next 48 hours in the spot’s local time. Night hours are dimmed.',
     hourWind: 'Wind', hourGust: 'Gust', hourWave: 'Wave', hourTide: 'Tide',
     daysTitle: 'Next days', daysNote: 'Average daylight wind, strongest gust and hours with 14–35 knots.', today: 'today',
@@ -228,7 +228,7 @@ const en: Dict = {
 
 const es: Dict = {
   meta: {
-    siteTitle: 'KiteView: viento, olas y marea en los spots de kitesurf del mundo',
+    siteTitle: 'WindView: viento, olas y marea en los spots de kitesurf del mundo',
     siteDescription: 'Viento en directo, rachas, dirección, olas y marea en cientos de spots de kitesurf, windsurf y wingfoil. Previsión hora a hora y ranking de los mejores spots del momento.',
     continentTitle: (c) => `Spots de kitesurf en ${c}: viento ahora`,
     continentDescription: (c) => `Viento, rachas, olas y marea en los spots de kitesurf, windsurf y wingfoil de ${c}, por país, con previsión hora a hora.`,
@@ -237,7 +237,7 @@ const es: Dict = {
     favoritesTitle: 'Favoritos', searchTitle: 'Búsqueda', notFoundTitle: 'Página no encontrada',
   },
   continents: { sul: 'Sudamérica', norte: 'Norteamérica y Caribe', europa: 'Europa', asia: 'Asia', oceania: 'Oceanía', africa: 'África' },
-  nav: { home: 'KiteView, inicio', overview: 'Vista general', favorites: 'Favoritos', searchPlaceholder: 'Buscar spot o país', continentsAria: 'Continentes', language: 'Idioma' },
+  nav: { home: 'WindView, inicio', overview: 'Vista general', favorites: 'Favoritos', searchPlaceholder: 'Buscar spot o país', continentsAria: 'Continentes', language: 'Idioma' },
   common: {
     inSeason: 'Temporada de viento', offSeason: 'Fuera de temporada',
     spots: (n) => (n === 1 ? 'spot' : 'spots'), countries: (n) => (n === 1 ? 'país' : 'países'),
@@ -270,7 +270,7 @@ const es: Dict = {
     tideTitle: 'Marea', tideRising: 'Subiendo', tideFalling: 'Bajando', tideHigh: 'Pleamar', tideLow: 'Bajamar', tideRange: (x) => `amplitud de ${x} en las próximas 24 h`,
     tideNote: 'Marea del modelo oceánico (Open-Meteo, resolución de ~8 km). Sirve para planificar, no para navegar: consulta la tabla de mareas oficial del puerto más cercano.',
     noTide: 'Sin marea relevante aquí (lago, río o mar cerrado).',
-    scoreTitle: 'Nota KiteView',
+    scoreTitle: 'Nota WindView',
     hoursTitle: 'Hora a hora', hoursNote: 'Próximas 48 horas en la hora local del spot. Las horas nocturnas aparecen atenuadas.',
     hourWind: 'Viento', hourGust: 'Racha', hourWave: 'Ola', hourTide: 'Marea',
     daysTitle: 'Próximos días', daysNote: 'Viento medio con luz de día, racha máxima y horas con viento entre 14 y 35 nudos.', today: 'hoy',
@@ -310,7 +310,7 @@ const es: Dict = {
 
 const fr: Dict = {
   meta: {
-    siteTitle: 'KiteView : vent, vagues et marée sur les spots de kitesurf du monde',
+    siteTitle: 'WindView : vent, vagues et marée sur les spots de kitesurf du monde',
     siteDescription: 'Vent en direct, rafales, direction, vagues et marée sur des centaines de spots de kitesurf, windsurf et wingfoil. Prévisions heure par heure et classement des meilleurs spots du moment.',
     continentTitle: (c) => `Spots de kitesurf, ${c} : le vent en ce moment`,
     continentDescription: (c) => `Vent, rafales, vagues et marée sur les spots de kitesurf, windsurf et wingfoil (${c}), par pays, avec prévisions heure par heure.`,
@@ -319,7 +319,7 @@ const fr: Dict = {
     favoritesTitle: 'Favoris', searchTitle: 'Recherche', notFoundTitle: 'Page introuvable',
   },
   continents: { sul: 'Amérique du Sud', norte: 'Amérique du Nord et Caraïbes', europa: 'Europe', asia: 'Asie', oceania: 'Océanie', africa: 'Afrique' },
-  nav: { home: 'KiteView, accueil', overview: 'Vue d’ensemble', favorites: 'Favoris', searchPlaceholder: 'Chercher un spot ou un pays', continentsAria: 'Continents', language: 'Langue' },
+  nav: { home: 'WindView, accueil', overview: 'Vue d’ensemble', favorites: 'Favoris', searchPlaceholder: 'Chercher un spot ou un pays', continentsAria: 'Continents', language: 'Langue' },
   common: {
     inSeason: 'Saison du vent', offSeason: 'Hors saison',
     spots: (n) => (n === 1 ? 'spot' : 'spots'), countries: (n) => (n === 1 ? 'pays' : 'pays'),
@@ -352,7 +352,7 @@ const fr: Dict = {
     tideTitle: 'Marée', tideRising: 'Montante', tideFalling: 'Descendante', tideHigh: 'Pleine mer', tideLow: 'Basse mer', tideRange: (x) => `marnage de ${x} sur les prochaines 24 h`,
     tideNote: 'Marée issue du modèle océanique (Open-Meteo, résolution ~8 km). Utile pour planifier, pas pour naviguer : consultez l’annuaire officiel des marées du port le plus proche.',
     noTide: 'Pas de marée significative ici (lac, rivière ou mer fermée).',
-    scoreTitle: 'Note KiteView',
+    scoreTitle: 'Note WindView',
     hoursTitle: 'Heure par heure', hoursNote: 'Les 48 prochaines heures, à l’heure locale du spot. Les heures de nuit sont atténuées.',
     hourWind: 'Vent', hourGust: 'Rafale', hourWave: 'Vague', hourTide: 'Marée',
     daysTitle: 'Prochains jours', daysNote: 'Vent moyen en journée, plus forte rafale et heures avec 14 à 35 nœuds.', today: 'aujourd’hui',
@@ -392,7 +392,7 @@ const fr: Dict = {
 
 const de: Dict = {
   meta: {
-    siteTitle: 'KiteView: Wind, Wellen und Gezeiten an den Kitesurf-Spots der Welt',
+    siteTitle: 'WindView: Wind, Wellen und Gezeiten an den Kitesurf-Spots der Welt',
     siteDescription: 'Live-Wind, Böen, Richtung, Wellen und Gezeiten an Hunderten Kitesurf-, Windsurf- und Wingfoil-Spots. Stündliche Vorhersage und ein Ranking der aktuell besten Spots.',
     continentTitle: (c) => `Kitesurf-Spots in ${c}: Wind jetzt`,
     continentDescription: (c) => `Wind, Böen, Wellen und Gezeiten an Kitesurf-, Windsurf- und Wingfoil-Spots in ${c}, nach Ländern, mit stündlicher Vorhersage.`,
@@ -401,7 +401,7 @@ const de: Dict = {
     favoritesTitle: 'Favoriten', searchTitle: 'Suche', notFoundTitle: 'Seite nicht gefunden',
   },
   continents: { sul: 'Südamerika', norte: 'Nordamerika & Karibik', europa: 'Europa', asia: 'Asien', oceania: 'Ozeanien', africa: 'Afrika' },
-  nav: { home: 'KiteView, Startseite', overview: 'Übersicht', favorites: 'Favoriten', searchPlaceholder: 'Spot oder Land suchen', continentsAria: 'Kontinente', language: 'Sprache' },
+  nav: { home: 'WindView, Startseite', overview: 'Übersicht', favorites: 'Favoriten', searchPlaceholder: 'Spot oder Land suchen', continentsAria: 'Kontinente', language: 'Sprache' },
   common: {
     inSeason: 'Windsaison', offSeason: 'Nebensaison',
     spots: (n) => (n === 1 ? 'Spot' : 'Spots'), countries: (n) => (n === 1 ? 'Land' : 'Länder'),
@@ -434,7 +434,7 @@ const de: Dict = {
     tideTitle: 'Gezeiten', tideRising: 'Steigend', tideFalling: 'Fallend', tideHigh: 'Hochwasser', tideLow: 'Niedrigwasser', tideRange: (x) => `Tidenhub ${x} in den nächsten 24 h`,
     tideNote: 'Gezeiten aus dem Ozeanmodell (Open-Meteo, ~8 km Auflösung). Zur Planung, nicht zur Navigation: Prüfe die offizielle Gezeitentafel des nächsten Hafens.',
     noTide: 'Hier gibt es keine nennenswerten Gezeiten (See, Fluss oder Binnenmeer).',
-    scoreTitle: 'KiteView-Score',
+    scoreTitle: 'WindView-Score',
     hoursTitle: 'Stündlich', hoursNote: 'Die nächsten 48 Stunden in Ortszeit des Spots. Nachtstunden sind abgedunkelt.',
     hourWind: 'Wind', hourGust: 'Böe', hourWave: 'Welle', hourTide: 'Tide',
     daysTitle: 'Nächste Tage', daysNote: 'Durchschnittlicher Wind bei Tageslicht, stärkste Böe und Stunden mit 14–35 Knoten.', today: 'heute',
@@ -474,7 +474,7 @@ const de: Dict = {
 
 const it: Dict = {
   meta: {
-    siteTitle: 'KiteView: vento, onde e marea negli spot di kitesurf del mondo',
+    siteTitle: 'WindView: vento, onde e marea negli spot di kitesurf del mondo',
     siteDescription: 'Vento in tempo reale, raffiche, direzione, onde e marea in centinaia di spot di kitesurf, windsurf e wingfoil. Previsioni ora per ora e classifica dei migliori spot del momento.',
     continentTitle: (c) => `Spot di kitesurf in ${c}: il vento adesso`,
     continentDescription: (c) => `Vento, raffiche, onde e marea negli spot di kitesurf, windsurf e wingfoil in ${c}, per paese, con previsioni ora per ora.`,
@@ -483,7 +483,7 @@ const it: Dict = {
     favoritesTitle: 'Preferiti', searchTitle: 'Ricerca', notFoundTitle: 'Pagina non trovata',
   },
   continents: { sul: 'Sud America', norte: 'Nord America e Caraibi', europa: 'Europa', asia: 'Asia', oceania: 'Oceania', africa: 'Africa' },
-  nav: { home: 'KiteView, home', overview: 'Panoramica', favorites: 'Preferiti', searchPlaceholder: 'Cerca spot o paese', continentsAria: 'Continenti', language: 'Lingua' },
+  nav: { home: 'WindView, home', overview: 'Panoramica', favorites: 'Preferiti', searchPlaceholder: 'Cerca spot o paese', continentsAria: 'Continenti', language: 'Lingua' },
   common: {
     inSeason: 'Stagione del vento', offSeason: 'Fuori stagione',
     spots: (n) => (n === 1 ? 'spot' : 'spot'), countries: (n) => (n === 1 ? 'paese' : 'paesi'),
@@ -516,7 +516,7 @@ const it: Dict = {
     tideTitle: 'Marea', tideRising: 'Crescente', tideFalling: 'Calante', tideHigh: 'Alta marea', tideLow: 'Bassa marea', tideRange: (x) => `escursione di ${x} nelle prossime 24 h`,
     tideNote: 'Marea dal modello oceanico (Open-Meteo, risoluzione ~8 km). Utile per pianificare, non per navigare: consulta la tavola di marea ufficiale del porto più vicino.',
     noTide: 'Nessuna marea significativa qui (lago, fiume o mare chiuso).',
-    scoreTitle: 'Voto KiteView',
+    scoreTitle: 'Voto WindView',
     hoursTitle: 'Ora per ora', hoursNote: 'Prossime 48 ore nell’ora locale dello spot. Le ore notturne sono attenuate.',
     hourWind: 'Vento', hourGust: 'Raffica', hourWave: 'Onda', hourTide: 'Marea',
     daysTitle: 'Prossimi giorni', daysNote: 'Vento medio nelle ore di luce, raffica più forte e ore con vento tra 14 e 35 nodi.', today: 'oggi',
@@ -556,7 +556,7 @@ const it: Dict = {
 
 const ja: Dict = {
   meta: {
-    siteTitle: 'KiteView：世界のカイトサーフィンスポットの風・波・潮',
+    siteTitle: 'WindView：世界のカイトサーフィンスポットの風・波・潮',
     siteDescription: '数百のカイトサーフィン、ウインドサーフィン、ウイングフォイルのスポットで、現在の風・突風・風向・波・潮をチェック。1時間ごとの予報と、今いちばん良いスポットのランキング。',
     continentTitle: (c) => `${c}のカイトサーフィンスポット：現在の風`,
     continentDescription: (c) => `${c}のカイトサーフィン、ウインドサーフィン、ウイングフォイルのスポットの風・突風・波・潮を国別に表示。1時間ごとの予報付き。`,
@@ -565,7 +565,7 @@ const ja: Dict = {
     favoritesTitle: 'お気に入り', searchTitle: '検索', notFoundTitle: 'ページが見つかりません',
   },
   continents: { sul: '南アメリカ', norte: '北アメリカ・カリブ海', europa: 'ヨーロッパ', asia: 'アジア', oceania: 'オセアニア', africa: 'アフリカ' },
-  nav: { home: 'KiteView ホーム', overview: '概要', favorites: 'お気に入り', searchPlaceholder: 'スポットや国を検索', continentsAria: '大陸', language: '言語' },
+  nav: { home: 'WindView ホーム', overview: '概要', favorites: 'お気に入り', searchPlaceholder: 'スポットや国を検索', continentsAria: '大陸', language: '言語' },
   common: {
     inSeason: '風のシーズン', offSeason: 'シーズンオフ',
     spots: () => 'スポット', countries: () => 'か国',
@@ -598,7 +598,7 @@ const ja: Dict = {
     tideTitle: '潮', tideRising: '上げ潮', tideFalling: '下げ潮', tideHigh: '満潮', tideLow: '干潮', tideRange: (x) => `今後24時間の潮位差 ${x}`,
     tideNote: '海洋モデル（Open-Meteo、解像度約8km）による潮位。計画用であり航海用ではありません。最寄りの港の公式潮汐表を確認してください。',
     noTide: 'ここでは目立った潮の満ち引きはありません（湖、川、または閉鎖海域）。',
-    scoreTitle: 'KiteViewスコア',
+    scoreTitle: 'WindViewスコア',
     hoursTitle: '1時間ごと', hoursNote: 'スポットの現地時間で今後48時間。夜間は薄く表示されます。',
     hourWind: '風', hourGust: '突風', hourWave: '波', hourTide: '潮',
     daysTitle: '今後の日々', daysNote: '日中の平均風速、最大突風、14〜35ノットの風が吹く時間。', today: '今日',

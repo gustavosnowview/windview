@@ -1,4 +1,4 @@
-# KiteView
+# WindView
 
 Vento, ondas e maré agora nos spots de kitesurf, windsurf e wingfoil do mundo, organizados por continente e país. Irmão do SnowView: mesma base (Next.js 16, sete idiomas, Supabase, GitHub Action).
 
@@ -37,13 +37,13 @@ Endereços inexistentes devolvem 404 (`proxy.ts`), e o site gera `sitemap.xml` e
 
 ## Publicar (Supabase + Vercel + GitHub Action)
 
-O KiteView usa **um projeto Supabase próprio**, separado do SnowView.
+O WindView usa **um projeto Supabase próprio**, separado do SnowView.
 
-1. Projeto Supabase `kiteview` (organização Snowview), com a tabela criada por `supabase/schema.sql`. A URL e a chave pública (só leitura) ficam no código, em `lib/weather.ts`.
+1. Projeto Supabase `windview` (organização Snowview), com a tabela criada por `supabase/schema.sql`. A URL e a chave pública (só leitura) ficam no código, em `lib/weather.ts`.
 2. No GitHub, em Settings → Secrets and variables → Actions, o segredo `SUPABASE_SECRET_KEY`. A Action `.github/workflows/weather.yml` atualiza a previsão a cada 3 horas.
 3. Na Vercel, basta importar o repositório; nenhuma variável é obrigatória.
 
-Para desenvolver lendo `data/forecast.json` em vez do Supabase, rode com `KITEVIEW_LOCAL=1`.
+Para desenvolver lendo `data/forecast.json` em vez do Supabase, rode com `WINDVIEW_LOCAL=1`.
 
 ## Configuração
 
@@ -51,7 +51,7 @@ Copie `.env.example` para `.env.local` e ajuste:
 
 - `NEXT_PUBLIC_SITE_URL`: endereço público do site (links canônicos e sitemap).
 - `SUPABASE_SECRET_KEY`: só para gravar a previsão no Supabase pelo `npm run weather`; sem ela o script grava em `data/forecast.json`.
-- `KITEVIEW_LOCAL=1`: o site lê `data/forecast.json` em vez do Supabase.
+- `WINDVIEW_LOCAL=1`: o site lê `data/forecast.json` em vez do Supabase.
 - `WEATHER_REFRESH_MINUTES`: intervalo do `weather:watch` (padrão 180).
 - `OPEN_METEO_API_KEY`: chave do plano comercial do Open-Meteo.
 

@@ -1,4 +1,4 @@
-/* KiteView — sticky bar + continent rail; continent pages = podium, country chips, paged spot grid; spot pages = wind scene + hourly forecast + tide. */
+/* WindView — sticky bar + continent rail; continent pages = podium, country chips, paged spot grid; spot pages = wind scene + hourly forecast + tide. */
 :root {
   --bg: #EAF2F4; --surface: #FFFFFF; --surface-2: #F3F8F9; --ink: #0A1E26; --muted: #52707A; --line: #CFDDE2;
   --accent: #EE5A24; --accent-ink: #FFFFFF;
@@ -119,8 +119,8 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 @keyframes sv-drift { from { transform: translateX(-6%) } to { transform: translateX(6%) } }
 @keyframes sv-twinkle { from { opacity: .45 } to { opacity: 1 } }
 /* wind streaks: oversized layer rotated to where the wind blows, streaks sliding along it */
-.lp .streaks { position: absolute; inset: -60%; z-index: 1; pointer-events: none; transform: rotate(var(--blow)); background-image: linear-gradient(90deg, transparent 0 40%, rgba(255,255,255,.55) 50%, transparent 60% 100%), linear-gradient(90deg, transparent 0 30%, rgba(255,255,255,.35) 45%, transparent 60% 100%); background-size: 140px 23px, 220px 37px; background-position: 0 0, 60px 11px; mask-image: repeating-linear-gradient(0deg, #000 0 1.5px, transparent 1.5px 23px); animation: kv-blow var(--streak) linear infinite }
-@keyframes kv-blow { to { background-position: 140px 0, 280px 11px } }
+.lp .streaks { position: absolute; inset: -60%; z-index: 1; pointer-events: none; transform: rotate(var(--blow)); background-image: linear-gradient(90deg, transparent 0 40%, rgba(255,255,255,.55) 50%, transparent 60% 100%), linear-gradient(90deg, transparent 0 30%, rgba(255,255,255,.35) 45%, transparent 60% 100%); background-size: 140px 23px, 220px 37px; background-position: 0 0, 60px 11px; mask-image: repeating-linear-gradient(0deg, #000 0 1.5px, transparent 1.5px 23px); animation: wv-blow var(--streak) linear infinite }
+@keyframes wv-blow { to { background-position: 140px 0, 280px 11px } }
 .lp .sea { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 22%; z-index: 1; fill: rgba(255,255,255,.16) }
 .lp .dial { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); width: 34%; aspect-ratio: 1; border-radius: 50%; z-index: 2; display: grid; place-items: center; align-content: center; background: rgba(0,0,0,.18); border: 1.5px solid rgba(255,255,255,.6); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.15) }
 .lp.big .dial { width: 26% }

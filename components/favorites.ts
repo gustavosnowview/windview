@@ -2,8 +2,8 @@
 // Favourites live in this browser only (localStorage). Accounts that sync them come in phase 2.
 import { useSyncExternalStore } from 'react';
 
-const KEY = 'kv-favs';
-const EVT = 'kv-favs';
+const KEY = 'wv-favs';
+const EVT = 'wv-favs';
 const EMPTY: string[] = [];
 let cache: { raw: string | null; list: string[] } = { raw: null, list: EMPTY };
 

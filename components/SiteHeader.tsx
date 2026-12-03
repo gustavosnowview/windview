@@ -24,7 +24,7 @@ export default function SiteHeader({ counts }: { counts: Record<string, number> 
               <path d="M14 16 22 29" stroke="var(--ink)" strokeWidth="1.4" fill="none" />
               <path d="M2 27q4-3 8 0t8 0 8 0 6 0" stroke="var(--ink)" strokeWidth="2.2" fill="none" strokeLinecap="round" />
             </svg>
-            <b>Kite<span>View</span></b>
+            <b>Wind<span>View</span></b>
           </Link>
           <SearchBox />
           <LanguagePicker />

@@ -17,12 +17,12 @@ import type { Forecast, Hour, SpotView } from './types';
  * "now" at the spot, so conditions move forward between updates.
  */
 const FILE = path.join(process.cwd(), 'data/forecast.json');
-// Production project (KiteView's own, separate from SnowView). The publishable key is read-only and
+// Production project (WindView's own, separate from SnowView). The publishable key is read-only and
 // meant to be public (row level security allows only reading the snapshot), so it can live in the
-// code; env vars override both. Set KITEVIEW_LOCAL=1 to read data/forecast.json instead.
+// code; env vars override both. Set WINDVIEW_LOCAL=1 to read data/forecast.json instead.
 const DEFAULT_SB_URL = 'https://sgucsmncjevvtesnvolc.supabase.co';
 const DEFAULT_SB_KEY = 'sb_publishable_ds_zOvK4AtvDBiSLKKXwHA_cT7uySt_';
-const LOCAL = process.env.KITEVIEW_LOCAL === '1';
+const LOCAL = process.env.WINDVIEW_LOCAL === '1';
 const SB_URL = LOCAL ? '' : (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || DEFAULT_SB_URL).replace(/\/$/, '');
 const SB_KEY = LOCAL ? '' : process.env.SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || DEFAULT_SB_KEY;
 const MEMO_MS = 60_000;
