@@ -237,7 +237,10 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .partner.featured { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) }
 .partner.advertise { grid-template-columns: 1fr; border-style: dashed; background: transparent }
 .partner.advertise:hover { border-color: var(--accent) }
-.p-logo, .p-photo { width: 64px; height: 64px; border-radius: 14px; object-fit: cover }
+.p-logo { width: 64px; height: 64px; border-radius: 14px }
+.partner.has-photo { grid-template-columns: 1fr; padding: 0; overflow: hidden }
+.partner.has-photo .p-body { padding: 4px 16px 16px }
+.p-photo { display: block; width: 100%; height: auto; aspect-ratio: 600/315; object-fit: cover }
 .p-logo { display: grid; place-items: center; background: var(--sea); color: #fff; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: 24px }
 .p-body { display: grid; gap: 5px; min-width: 0; align-content: start }
 .p-top { display: flex; gap: 8px; justify-content: space-between; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }

@@ -17,10 +17,10 @@ export default function LocalPartners({ spotName, spotId, lang }: { spotName: st
       {list.length > 0 && <div className="head"><h2>{t.partners.title(spotName)}</h2></div>}
       <div className="partner-grid">
         {list.map((p) => (
-          <article key={p.id} className={`partner ${p.featured ? 'featured' : ''}`}>
+          <article key={p.id} className={`partner ${p.featured ? 'featured' : ''} ${p.photo ? 'has-photo' : ''}`}>
             {p.photo
               // eslint-disable-next-line @next/next/no-img-element -- small partner photo, already sized
-              ? <img className="p-photo" src={p.photo} alt="" width={96} height={96} loading="lazy" />
+              ? <img className="p-photo" src={p.photo} alt={p.name} width={600} height={315} loading="lazy" />
               : <span className="p-logo" aria-hidden="true">{initials(p.name)}</span>}
             <div className="p-body">
               <span className="p-top"><span>{t.partners.kinds[p.kind]}</span><span className="p-label">{t.partners.label}</span></span>
