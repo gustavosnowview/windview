@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import FavButton from '@/components/FavButton';
+import LocalPartners from '@/components/Partners';
+import { ShareWhatsApp } from '@/components/Share';
 import Updated from '@/components/Updated';
 import { Arrow, Flag, IconBadge, Pill, Scene, Season, WindLegend } from '@/components/bits';
 import { compassOf } from '@/lib/conditions';
 import { kiteSize } from '@/lib/conditions';
 import { windColor } from '@/lib/scene';
-import { getSpot } from '@/lib/spots';
+import { getSpot, SITE_URL } from '@/lib/spots';
 import { getDict } from '@/lib/i18n/dict';
 import { countryName, dayName, deg, explain, kn, metres, num, place, seasonLabel } from '@/lib/i18n/format';
 import { href, type Locale } from '@/lib/i18n/locales';
@@ -85,7 +87,10 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
             <Season r={r} lang={lang} />
           </div>
         </div>
-        <FavButton id={r.id} name={r.name} variant="label" />
+        <div className="d-actions">
+          <ShareWhatsApp label={t.share.button} text={t.share.spot(r.name, `${kn(lang, r.wind)} · ${t.scene.windFrom(t.compassFull[compassOf(r.dir)])}`, `${SITE_URL}${href(lang, { kind: 'spot', id: r.id })}`)} />
+          <FavButton id={r.id} name={r.name} variant="label" />
+        </div>
       </div>
       <div className="d-grid">
         <div className="col">
@@ -199,6 +204,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
           </div>
         </div>
       </div>
+      <LocalPartners spotId={r.id} spotName={r.name} lang={lang} />
     </section>
   );
 }

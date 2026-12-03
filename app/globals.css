@@ -229,6 +229,37 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .links li span { color: var(--muted); font-family: var(--f-data); font-size: 12px; overflow-wrap: anywhere; min-width: 0 }
 .check { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--good); font-weight: 600 }
 
+/* local partners and the advertise page */
+.partners { display: grid; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line) }
+.partners .head h2 { font-size: 26px }
+.partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px }
+.partner { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none }
+.partner.featured { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) }
+.partner.advertise { grid-template-columns: 1fr; border-style: dashed; background: transparent }
+.partner.advertise:hover { border-color: var(--accent) }
+.p-logo, .p-photo { width: 64px; height: 64px; border-radius: 14px; object-fit: cover }
+.p-logo { display: grid; place-items: center; background: var(--sea); color: #fff; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: 24px }
+.p-body { display: grid; gap: 5px; min-width: 0; align-content: start }
+.p-top { display: flex; gap: 8px; justify-content: space-between; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.p-label { color: var(--accent); font-weight: 700 }
+.p-name { font-family: var(--f-display); font-stretch: 75%; font-size: 21px; line-height: 1.1 }
+.p-blurb { font-size: 14px; color: var(--muted) }
+.p-offer { justify-self: start; font-size: 12.5px; font-weight: 700; color: var(--good); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px }
+.p-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px }
+.p-actions .btn { padding: 7px 13px; font-size: 14px }
+.p-more { font-weight: 700; color: var(--accent); margin-top: 4px }
+.btn.wa { background: #1FAF55; color: #fff }
+.btn.wa.big { padding: 13px 22px; font-size: 17px }
+.d-actions { display: flex; gap: 10px; flex-wrap: wrap }
+.adv-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 8px 0 0; padding: 0; list-style: none }
+.adv-points li { display: grid; gap: 4px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r) }
+.adv-points b { font-family: var(--f-display); font-stretch: 75%; font-size: 20px }
+.adv-points span { color: var(--muted); font-size: 14px }
+.adv-sample { display: grid; gap: 8px; max-width: 460px }
+.adv-cta { display: grid; gap: 12px; justify-items: start; padding-bottom: 48px }
+footer a { color: var(--ink) }
+@media (max-width: 900px) { .adv-points { grid-template-columns: 1fr } }
+
 footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var(--muted); font-size: 12.5px }
 footer .wrap { display: grid; gap: 6px }
 

@@ -19,23 +19,23 @@ export const OG_LOCALE: Record<Locale, string> = {
   pt: 'pt_BR', en: 'en_US', es: 'es_ES', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', ja: 'ja_JP',
 };
 
-type Words = { spot: string; search: string; favorites: string; continents: Record<ContinentId, string> };
+type Words = { spot: string; search: string; favorites: string; advertise: string; continents: Record<ContinentId, string> };
 
 /** Localized URL words. The app/[lang]/[section] routes match these directly. */
 export const WORDS: Record<Locale, Words> = {
-  pt: { spot: 'spot', search: 'busca', favorites: 'favoritas',
+  pt: { spot: 'spot', search: 'busca', favorites: 'favoritas', advertise: 'anuncie',
     continents: { sul: 'america-do-sul', norte: 'america-do-norte', europa: 'europa', asia: 'asia', oceania: 'oceania', africa: 'africa' } },
-  en: { spot: 'spot', search: 'search', favorites: 'favorites',
+  en: { spot: 'spot', search: 'search', favorites: 'favorites', advertise: 'advertise',
     continents: { sul: 'south-america', norte: 'north-america', europa: 'europe', asia: 'asia', oceania: 'oceania', africa: 'africa' } },
-  es: { spot: 'spot', search: 'buscar', favorites: 'favoritas',
+  es: { spot: 'spot', search: 'buscar', favorites: 'favoritas', advertise: 'anunciate',
     continents: { sul: 'america-del-sur', norte: 'america-del-norte', europa: 'europa', asia: 'asia', oceania: 'oceania', africa: 'africa' } },
-  fr: { spot: 'spot', search: 'recherche', favorites: 'favoris',
+  fr: { spot: 'spot', search: 'recherche', favorites: 'favoris', advertise: 'publicite',
     continents: { sul: 'amerique-du-sud', norte: 'amerique-du-nord', europa: 'europe', asia: 'asie', oceania: 'oceanie', africa: 'afrique' } },
-  de: { spot: 'spot', search: 'suche', favorites: 'favoriten',
+  de: { spot: 'spot', search: 'suche', favorites: 'favoriten', advertise: 'werben',
     continents: { sul: 'suedamerika', norte: 'nordamerika', europa: 'europa', asia: 'asien', oceania: 'ozeanien', africa: 'afrika' } },
-  it: { spot: 'spot', search: 'cerca', favorites: 'preferiti',
+  it: { spot: 'spot', search: 'cerca', favorites: 'preferiti', advertise: 'pubblicita',
     continents: { sul: 'america-del-sud', norte: 'america-del-nord', europa: 'europa', asia: 'asia', oceania: 'oceania', africa: 'africa' } },
-  ja: { spot: 'spot', search: 'search', favorites: 'favorites',
+  ja: { spot: 'spot', search: 'search', favorites: 'favorites', advertise: 'advertise',
     continents: { sul: 'south-america', norte: 'north-america', europa: 'europe', asia: 'asia', oceania: 'oceania', africa: 'africa' } },
 };
 
@@ -47,7 +47,8 @@ export type PageRef =
   | { kind: 'continent'; id: ContinentId }
   | { kind: 'spot'; id: string }
   | { kind: 'search' }
-  | { kind: 'favorites' };
+  | { kind: 'favorites' }
+  | { kind: 'advertise' };
 
 /** Public (localized) URL path for a page. */
 export function href(lang: Locale, page: PageRef): string {
@@ -58,6 +59,7 @@ export function href(lang: Locale, page: PageRef): string {
     case 'spot': return `/${lang}/${w.spot}/${page.id}`;
     case 'search': return `/${lang}/${w.search}`;
     case 'favorites': return `/${lang}/${w.favorites}`;
+    case 'advertise': return `/${lang}/${w.advertise}`;
   }
 }
 
@@ -74,6 +76,7 @@ export function parsePublic(pathname: string, spotExists?: (id: string) => boole
   if (!b) {
     if (a === w.search) return { lang: l, page: { kind: 'search' } };
     if (a === w.favorites) return { lang: l, page: { kind: 'favorites' } };
+    if (a === w.advertise) return { lang: l, page: { kind: 'advertise' } };
     const id = CONTINENT_IDS.find((c) => w.continents[c] === a);
     return id ? { lang: l, page: { kind: 'continent', id } } : null;
   }

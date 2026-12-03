@@ -3,7 +3,8 @@ import { Suspense } from 'react';
 import { Podium } from '@/components/bits';
 import Updated from '@/components/Updated';
 import { best, rideable } from '@/lib/conditions';
-import { CONTINENTS } from '@/lib/spots';
+import { CONTINENTS, SITE_URL } from '@/lib/spots';
+import { ShareWhatsApp } from '@/components/Share';
 import { getDict } from '@/lib/i18n/dict';
 import { kn, num } from '@/lib/i18n/format';
 import { href, type Locale } from '@/lib/i18n/locales';
@@ -39,6 +40,7 @@ async function Overview({ lang }: { lang: Locale }) {
           <h1>{t.home.title}</h1>
           <p className="lede">{t.home.lede}</p>
           <p className="note" style={{ marginTop: 6 }}><Updated at={fetchedAt} lang={lang} /></p>
+          <div style={{ marginTop: 14 }}><ShareWhatsApp label={t.share.button} text={t.share.home(`${SITE_URL}${href(lang, { kind: 'home' })}`)} /></div>
         </div>
         <div className="conts">
           {CONTINENTS.map((c) => {

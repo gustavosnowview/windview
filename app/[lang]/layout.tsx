@@ -5,7 +5,8 @@ import SiteHeader from '@/components/SiteHeader';
 import { LangProvider } from '@/components/I18n';
 import { SPOTS, SITE_URL } from '@/lib/spots';
 import { getDict } from '@/lib/i18n/dict';
-import { LOCALE_TAG, LOCALES, OG_LOCALE } from '@/lib/i18n/locales';
+import { href, LOCALE_TAG, LOCALES, OG_LOCALE } from '@/lib/i18n/locales';
+import Link from 'next/link';
 import { alternates, getLang } from '@/lib/i18n/server';
 import '../globals.css';
 
@@ -55,6 +56,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
             <div className="wrap">
               <span>{t.data}</span>
               <span>{t.safety}</span>
+              <span><Link href={href(lang, { kind: 'advertise' })}>{getDict(lang).advertise.footerLink}</Link></span>
             </div>
           </footer>
         </LangProvider>

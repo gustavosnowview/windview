@@ -21,6 +21,9 @@ function visitorLocale(request: NextRequest): Locale {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (parsePublic(pathname, exists)) return NextResponse.next();
+  // Link-preview images of a valid page (app/[lang]/…/opengraph-image.tsx).
+  const og = pathname.match(/^(.*)\/opengraph-image$/);
+  if (og && (og[1] === '' || parsePublic(og[1], exists))) return NextResponse.next();
 
   const parts = pathname.split('/').filter(Boolean);
   const hasLocale = Boolean(parts[0] && isLocale(parts[0]));

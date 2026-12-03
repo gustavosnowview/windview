@@ -2,6 +2,7 @@
 import type { Compass, ContinentId, Level, QualityKey, Sport, SpotView, Water } from '../types';
 import type { Locale } from './locales';
 import type { WindBand } from '../scene';
+import type { PartnerKind } from '../partners';
 
 type Fn1 = (a: string) => string;
 type Fn2 = (a: string, b: string) => string;
@@ -57,6 +58,14 @@ export type Dict = {
     night: string; offSeason: Fn1; calm: string; light: Fn1; ideal: Fn1; strong: Fn1; storm: string;
     gusty: string; dirGood: string; dirBad: string; rain: string; fog: string; fcst: (n: number) => string;
   };
+  advertise: {
+    metaTitle: string; metaDescription: string; eyebrow: string; title: string; lede: string;
+    points: [string, string][]; sampleLabel: string; sampleKind: string; sampleName: string; sampleText: string; sampleOffer: string;
+    launch: string; cta: string; noContact: string; waMessage: (spot?: string) => string;
+    spotCardTitle: Fn1; spotCardText: string; spotCardCta: string; footerLink: string;
+  };
+  partners: { label: string; title: Fn1; kinds: Record<PartnerKind, string>; whatsapp: string; site: string };
+  share: { button: string; home: Fn1; spot: (name: string, wind: string, url: string) => string };
   updated: Fn1;
   search: { eyebrow: string; results: (n: number, q: string) => string; empty: string };
   favorites: { eyebrow: string; title: string; lede: string; empty: string };
@@ -132,6 +141,28 @@ const pt: Dict = {
     storm: 'Trovoada ou vento extremo: não entre na água.',
     gusty: 'Vento com muita rajada.', dirGood: 'A direção é a que funciona neste spot.', dirBad: 'A direção não é boa para este spot (pode estar terral ou bloqueada).',
     rain: 'Chuva no momento.', fog: 'Neblina reduz a visibilidade.', fcst: (n) => `${n} h de vento bom previstas nos próximos 3 dias.`,
+  },
+  advertise: {
+    metaTitle: 'Anuncie no WindView', metaDescription: 'Escolas de kite, pousadas, restaurantes e lojas: apareçam para quem consulta o vento do seu spot.',
+    eyebrow: 'Para escolas, pousadas, restaurantes e lojas', title: 'Anuncie no WindView',
+    lede: 'Quem abre o WindView está decidindo onde e quando velejar. Apareça para essas pessoas na página do seu spot.',
+    points: [
+      ['Na página do seu spot', 'Seu negócio aparece para quem consulta o vento, a maré e a previsão daquele lugar.'],
+      ['O público certo', 'Kitesurfistas, windsurfistas e praticantes de wingfoil, do Brasil e de fora, em 7 idiomas.'],
+      ['Simples de começar', 'Um cartão com nome, descrição, oferta e link para reserva ou WhatsApp. A gente monta para você.'],
+    ],
+    sampleLabel: 'Exemplo de cartão', sampleKind: 'Escola', sampleName: 'Sua escola de kite', sampleText: 'Aulas para iniciantes, downwinders e aluguel de equipamento.', sampleOffer: '10% off para quem vem do WindView',
+    launch: 'Estamos começando agora: condições especiais para os primeiros parceiros.',
+    cta: 'Falar no WhatsApp', noContact: 'Em breve você poderá falar com a gente por aqui.',
+    waMessage: (spot) => `Olá! Vi o WindView e quero anunciar meu negócio${spot ? ` em ${spot}` : ''}.`,
+    spotCardTitle: (n) => `Tem uma escola, pousada ou restaurante em ${n}?`, spotCardText: 'Apareça aqui para quem está olhando o vento deste spot.', spotCardCta: 'Quero anunciar',
+    footerLink: 'Anuncie no WindView',
+  },
+  partners: { label: 'Parceiro', title: (n) => `Onde ficar, comer e aprender em ${n}`, kinds: { school: 'Escola', stay: 'Hospedagem', food: 'Restaurante', rental: 'Aluguel' }, whatsapp: 'WhatsApp', site: 'Site' },
+  share: {
+    button: 'Compartilhar no WhatsApp',
+    home: (url) => `Vento, ondas e maré agora nos spots de kite do mundo: ${url}`,
+    spot: (n, w, url) => `${n} agora: ${w}. Previsão hora a hora e maré no WindView: ${url}`,
   },
   updated: (d) => `Previsão atualizada em ${d}`,
   search: { eyebrow: 'Busca', results: (n, q) => `${n} ${n === 1 ? 'resultado' : 'resultados'} para “${q}”`, empty: 'Nenhum spot encontrado. Tente o nome do país, da região ou parte do nome do spot.' },
@@ -217,6 +248,28 @@ const en: Dict = {
     gusty: 'Very gusty wind.', dirGood: 'The wind direction works for this spot.', dirBad: 'The direction is poor for this spot (it may be offshore or blocked).',
     rain: 'Raining right now.', fog: 'Fog reduces visibility.', fcst: (n) => `${n} h of good wind forecast over the next 3 days.`,
   },
+  advertise: {
+    metaTitle: 'Advertise on WindView', metaDescription: 'Kite schools, hotels, restaurants and shops: reach riders checking the wind at your spot.',
+    eyebrow: 'For schools, hotels, restaurants and shops', title: 'Advertise on WindView',
+    lede: 'People who open WindView are deciding where and when to ride. Reach them on your spot’s page.',
+    points: [
+      ['On your spot’s page', 'Your business shows up for riders checking the wind, tide and forecast at that spot.'],
+      ['The right audience', 'Kitesurfers, windsurfers and wingfoilers from around the world, in 7 languages.'],
+      ['Easy to start', 'A card with your name, description, offer and a booking or WhatsApp link. We set it up for you.'],
+    ],
+    sampleLabel: 'Sample card', sampleKind: 'School', sampleName: 'Your kite school', sampleText: 'Beginner lessons, downwinders and gear rental.', sampleOffer: '10% off for WindView riders',
+    launch: 'We’re just getting started: special terms for our first partners.',
+    cta: 'Message us on WhatsApp', noContact: 'Soon you’ll be able to contact us here.',
+    waMessage: (spot) => `Hi! I found WindView and I’d like to advertise my business${spot ? ` in ${spot}` : ''}.`,
+    spotCardTitle: (n) => `Do you run a school, hotel or restaurant in ${n}?`, spotCardText: 'Show up here for riders checking the wind at this spot.', spotCardCta: 'Advertise here',
+    footerLink: 'Advertise on WindView',
+  },
+  partners: { label: 'Partner', title: (n) => `Where to stay, eat and learn in ${n}`, kinds: { school: 'School', stay: 'Stay', food: 'Restaurant', rental: 'Rental' }, whatsapp: 'WhatsApp', site: 'Website' },
+  share: {
+    button: 'Share on WhatsApp',
+    home: (url) => `Live wind, waves and tide at kite spots worldwide: ${url}`,
+    spot: (n, w, url) => `${n} right now: ${w}. Hourly forecast and tide on WindView: ${url}`,
+  },
   updated: (d) => `Forecast updated ${d}`,
   search: { eyebrow: 'Search', results: (n, q) => `${n} ${n === 1 ? 'result' : 'results'} for “${q}”`, empty: 'No spots found. Try a country, a region or part of the spot name.' },
   favorites: { eyebrow: 'Your spots', title: 'Favorites', lede: 'The spots you starred. For now they are saved in this browser only.', empty: 'No favorites yet. Tap the star on a spot to keep it here.' },
@@ -300,6 +353,28 @@ const es: Dict = {
     storm: 'Tormenta o viento extremo: no entres al agua.',
     gusty: 'Viento muy racheado.', dirGood: 'La dirección es la que funciona en este spot.', dirBad: 'La dirección no es buena para este spot (puede ser terral o estar bloqueada).',
     rain: 'Está lloviendo ahora.', fog: 'La niebla reduce la visibilidad.', fcst: (n) => `${n} h de buen viento previstas en los próximos 3 días.`,
+  },
+  advertise: {
+    metaTitle: 'Anúnciate en WindView', metaDescription: 'Escuelas de kite, alojamientos, restaurantes y tiendas: llega a quienes miran el viento de tu spot.',
+    eyebrow: 'Para escuelas, alojamientos, restaurantes y tiendas', title: 'Anúnciate en WindView',
+    lede: 'Quien abre WindView está decidiendo dónde y cuándo navegar. Llega a esas personas en la página de tu spot.',
+    points: [
+      ['En la página de tu spot', 'Tu negocio aparece ante quienes consultan el viento, la marea y el pronóstico de ese lugar.'],
+      ['El público adecuado', 'Kitesurfistas, windsurfistas y practicantes de wingfoil de todo el mundo, en 7 idiomas.'],
+      ['Fácil de empezar', 'Una tarjeta con nombre, descripción, oferta y enlace de reserva o WhatsApp. Nosotros la preparamos.'],
+    ],
+    sampleLabel: 'Tarjeta de ejemplo', sampleKind: 'Escuela', sampleName: 'Tu escuela de kite', sampleText: 'Clases para principiantes, downwinds y alquiler de equipo.', sampleOffer: '10% de descuento si vienes de WindView',
+    launch: 'Estamos empezando: condiciones especiales para los primeros socios.',
+    cta: 'Escríbenos por WhatsApp', noContact: 'Pronto podrás contactarnos por aquí.',
+    waMessage: (spot) => `¡Hola! Vi WindView y quiero anunciar mi negocio${spot ? ` en ${spot}` : ''}.`,
+    spotCardTitle: (n) => `¿Tienes una escuela, alojamiento o restaurante en ${n}?`, spotCardText: 'Aparece aquí ante quienes miran el viento de este spot.', spotCardCta: 'Quiero anunciarme',
+    footerLink: 'Anúnciate en WindView',
+  },
+  partners: { label: 'Socio', title: (n) => `Dónde alojarse, comer y aprender en ${n}`, kinds: { school: 'Escuela', stay: 'Alojamiento', food: 'Restaurante', rental: 'Alquiler' }, whatsapp: 'WhatsApp', site: 'Web' },
+  share: {
+    button: 'Compartir por WhatsApp',
+    home: (url) => `Viento, olas y marea en directo en los spots de kite del mundo: ${url}`,
+    spot: (n, w, url) => `${n} ahora: ${w}. Pronóstico por horas y marea en WindView: ${url}`,
   },
   updated: (d) => `Previsión actualizada el ${d}`,
   search: { eyebrow: 'Búsqueda', results: (n, q) => `${n} ${n === 1 ? 'resultado' : 'resultados'} para «${q}»`, empty: 'No se encontraron spots. Prueba con un país, una región o parte del nombre del spot.' },
@@ -385,6 +460,28 @@ const fr: Dict = {
     gusty: 'Vent très rafaleux.', dirGood: 'C’est la direction qui fonctionne sur ce spot.', dirBad: 'La direction n’est pas bonne pour ce spot (vent de terre ou déventé).',
     rain: 'Il pleut en ce moment.', fog: 'Le brouillard réduit la visibilité.', fcst: (n) => `${n} h de bon vent prévues sur les 3 prochains jours.`,
   },
+  advertise: {
+    metaTitle: 'Faites de la publicité sur WindView', metaDescription: 'Écoles de kite, hébergements, restaurants et boutiques : touchez ceux qui consultent le vent de votre spot.',
+    eyebrow: 'Pour les écoles, hébergements, restaurants et boutiques', title: 'Faites de la publicité sur WindView',
+    lede: 'Ceux qui ouvrent WindView choisissent où et quand naviguer. Touchez-les sur la page de votre spot.',
+    points: [
+      ['Sur la page de votre spot', 'Votre établissement apparaît pour ceux qui consultent le vent, la marée et les prévisions de ce spot.'],
+      ['Le bon public', 'Kitesurfeurs, véliplanchistes et adeptes du wingfoil du monde entier, en 7 langues.'],
+      ['Simple pour commencer', 'Une carte avec nom, description, offre et lien de réservation ou WhatsApp. Nous la préparons pour vous.'],
+    ],
+    sampleLabel: 'Exemple de carte', sampleKind: 'École', sampleName: 'Votre école de kite', sampleText: 'Cours débutants, downwinds et location de matériel.', sampleOffer: '−10 % pour les riders WindView',
+    launch: 'Nous démarrons : conditions spéciales pour nos premiers partenaires.',
+    cta: 'Nous écrire sur WhatsApp', noContact: 'Bientôt, vous pourrez nous contacter ici.',
+    waMessage: (spot) => `Bonjour ! J’ai découvert WindView et je souhaite faire de la publicité pour mon établissement${spot ? ` à ${spot}` : ''}.`,
+    spotCardTitle: (n) => `Vous avez une école, un hébergement ou un restaurant à ${n} ?`, spotCardText: 'Soyez visible auprès de ceux qui consultent le vent de ce spot.', spotCardCta: 'Je veux apparaître ici',
+    footerLink: 'Publicité sur WindView',
+  },
+  partners: { label: 'Partenaire', title: (n) => `Où dormir, manger et apprendre à ${n}`, kinds: { school: 'École', stay: 'Hébergement', food: 'Restaurant', rental: 'Location' }, whatsapp: 'WhatsApp', site: 'Site web' },
+  share: {
+    button: 'Partager sur WhatsApp',
+    home: (url) => `Vent, vagues et marée en direct sur les spots de kite du monde entier : ${url}`,
+    spot: (n, w, url) => `${n} en ce moment : ${w}. Prévisions heure par heure et marée sur WindView : ${url}`,
+  },
   updated: (d) => `Prévisions mises à jour le ${d}`,
   search: { eyebrow: 'Recherche', results: (n, q) => `${n} ${n === 1 ? 'résultat' : 'résultats'} pour « ${q} »`, empty: 'Aucun spot trouvé. Essayez un pays, une région ou une partie du nom du spot.' },
   favorites: { eyebrow: 'Vos spots', title: 'Favoris', lede: 'Les spots que vous avez marqués d’une étoile. Pour l’instant, ils ne sont enregistrés que dans ce navigateur.', empty: 'Pas encore de favoris. Touchez l’étoile d’un spot pour le retrouver ici.' },
@@ -468,6 +565,28 @@ const de: Dict = {
     storm: 'Gewitter oder extremer Wind: Bleib aus dem Wasser.',
     gusty: 'Sehr böiger Wind.', dirGood: 'Die Windrichtung passt zu diesem Spot.', dirBad: 'Die Richtung passt nicht zu diesem Spot (evtl. ablandig oder abgedeckt).',
     rain: 'Es regnet gerade.', fog: 'Nebel schränkt die Sicht ein.', fcst: (n) => `${n} h guter Wind in den nächsten 3 Tagen vorhergesagt.`,
+  },
+  advertise: {
+    metaTitle: 'Werben auf WindView', metaDescription: 'Kiteschulen, Unterkünfte, Restaurants und Shops: Erreiche alle, die den Wind an deinem Spot checken.',
+    eyebrow: 'Für Schulen, Unterkünfte, Restaurants und Shops', title: 'Werben auf WindView',
+    lede: 'Wer WindView öffnet, entscheidet gerade, wo und wann er aufs Wasser geht. Erreiche diese Leute auf der Seite deines Spots.',
+    points: [
+      ['Auf der Seite deines Spots', 'Dein Betrieb erscheint bei allen, die Wind, Gezeiten und Vorhersage an diesem Spot checken.'],
+      ['Die richtige Zielgruppe', 'Kitesurfer, Windsurfer und Wingfoiler aus aller Welt, in 7 Sprachen.'],
+      ['Einfacher Start', 'Eine Karte mit Name, Beschreibung, Angebot und Buchungs- oder WhatsApp-Link. Wir richten sie für dich ein.'],
+    ],
+    sampleLabel: 'Beispielkarte', sampleKind: 'Schule', sampleName: 'Deine Kiteschule', sampleText: 'Anfängerkurse, Downwinder und Materialverleih.', sampleOffer: '10 % Rabatt für WindView-Rider',
+    launch: 'Wir fangen gerade an: Sonderkonditionen für unsere ersten Partner.',
+    cta: 'Per WhatsApp schreiben', noContact: 'Bald kannst du uns hier kontaktieren.',
+    waMessage: (spot) => `Hallo! Ich habe WindView gefunden und möchte für meinen Betrieb${spot ? ` in ${spot}` : ''} werben.`,
+    spotCardTitle: (n) => `Du hast eine Schule, Unterkunft oder ein Restaurant in ${n}?`, spotCardText: 'Erscheine hier bei allen, die den Wind an diesem Spot checken.', spotCardCta: 'Hier werben',
+    footerLink: 'Werben auf WindView',
+  },
+  partners: { label: 'Partner', title: (n) => `Übernachten, essen und lernen in ${n}`, kinds: { school: 'Schule', stay: 'Unterkunft', food: 'Restaurant', rental: 'Verleih' }, whatsapp: 'WhatsApp', site: 'Website' },
+  share: {
+    button: 'Per WhatsApp teilen',
+    home: (url) => `Wind, Wellen und Gezeiten live an Kitespots weltweit: ${url}`,
+    spot: (n, w, url) => `${n} gerade: ${w}. Stündliche Vorhersage und Gezeiten auf WindView: ${url}`,
   },
   updated: (d) => `Vorhersage aktualisiert: ${d}`,
   search: { eyebrow: 'Suche', results: (n, q) => `${n} ${n === 1 ? 'Ergebnis' : 'Ergebnisse'} für „${q}“`, empty: 'Keine Spots gefunden. Versuch es mit einem Land, einer Region oder einem Teil des Spotnamens.' },
@@ -553,6 +672,28 @@ const it: Dict = {
     gusty: 'Vento molto rafficato.', dirGood: 'È la direzione che funziona in questo spot.', dirBad: 'La direzione non è buona per questo spot (vento da terra o schermato).',
     rain: 'Sta piovendo adesso.', fog: 'La nebbia riduce la visibilità.', fcst: (n) => `${n} h di buon vento previste nei prossimi 3 giorni.`,
   },
+  advertise: {
+    metaTitle: 'Fai pubblicità su WindView', metaDescription: 'Scuole di kite, alloggi, ristoranti e negozi: raggiungi chi controlla il vento del tuo spot.',
+    eyebrow: 'Per scuole, alloggi, ristoranti e negozi', title: 'Fai pubblicità su WindView',
+    lede: 'Chi apre WindView sta decidendo dove e quando uscire in acqua. Raggiungilo sulla pagina del tuo spot.',
+    points: [
+      ['Sulla pagina del tuo spot', 'La tua attività appare a chi controlla vento, marea e previsioni di quello spot.'],
+      ['Il pubblico giusto', 'Kitesurfisti, windsurfisti e appassionati di wingfoil da tutto il mondo, in 7 lingue.'],
+      ['Facile iniziare', 'Una scheda con nome, descrizione, offerta e link per prenotare o per WhatsApp. La prepariamo noi.'],
+    ],
+    sampleLabel: 'Scheda di esempio', sampleKind: 'Scuola', sampleName: 'La tua scuola di kite', sampleText: 'Corsi per principianti, downwind e noleggio attrezzatura.', sampleOffer: '10% di sconto per chi arriva da WindView',
+    launch: 'Stiamo partendo ora: condizioni speciali per i primi partner.',
+    cta: 'Scrivici su WhatsApp', noContact: 'Presto potrai contattarci da qui.',
+    waMessage: (spot) => `Ciao! Ho visto WindView e vorrei pubblicizzare la mia attività${spot ? ` a ${spot}` : ''}.`,
+    spotCardTitle: (n) => `Hai una scuola, un alloggio o un ristorante a ${n}?`, spotCardText: 'Fatti vedere da chi controlla il vento di questo spot.', spotCardCta: 'Voglio apparire qui',
+    footerLink: 'Pubblicità su WindView',
+  },
+  partners: { label: 'Partner', title: (n) => `Dove dormire, mangiare e imparare a ${n}`, kinds: { school: 'Scuola', stay: 'Alloggio', food: 'Ristorante', rental: 'Noleggio' }, whatsapp: 'WhatsApp', site: 'Sito web' },
+  share: {
+    button: 'Condividi su WhatsApp',
+    home: (url) => `Vento, onde e marea in diretta negli spot di kite di tutto il mondo: ${url}`,
+    spot: (n, w, url) => `${n} adesso: ${w}. Previsioni ora per ora e marea su WindView: ${url}`,
+  },
   updated: (d) => `Previsioni aggiornate il ${d}`,
   search: { eyebrow: 'Ricerca', results: (n, q) => `${n} ${n === 1 ? 'risultato' : 'risultati'} per «${q}»`, empty: 'Nessuno spot trovato. Prova con un paese, una regione o parte del nome dello spot.' },
   favorites: { eyebrow: 'I tuoi spot', title: 'Preferiti', lede: 'Gli spot che hai segnato con la stella. Per ora vengono salvati solo in questo browser.', empty: 'Ancora nessun preferito. Tocca la stella di uno spot per salvarlo qui.' },
@@ -636,6 +777,28 @@ const ja: Dict = {
     storm: '雷雨または猛烈な風：水に入らないでください。',
     gusty: '風の息がとても強い（ガスティ）。', dirGood: 'このスポットに合った風向です。', dirBad: 'このスポットには向かない風向です（オフショアか、風が遮られている可能性）。',
     rain: '現在雨が降っています。', fog: '霧で視界が悪くなっています。', fcst: (n) => `今後3日間で良い風が${n}時間予報されています。`,
+  },
+  advertise: {
+    metaTitle: 'WindViewに広告を掲載', metaDescription: 'カイトスクール・宿・レストラン・ショップの皆さまへ。あなたのスポットの風をチェックする人に届けましょう。',
+    eyebrow: 'スクール・宿・レストラン・ショップの皆さまへ', title: 'WindViewに広告を掲載',
+    lede: 'WindViewを開く人は、どこで・いつ乗るかを決めようとしています。スポットのページでその人たちに届けましょう。',
+    points: [
+      ['スポットのページに表示', 'そのスポットの風・潮・予報を見ている人に、あなたのお店が表示されます。'],
+      ['ぴったりの利用者', '世界中のカイトサーファー、ウインドサーファー、ウイングフォイラー。7言語に対応。'],
+      ['かんたんに始められる', '名前・紹介文・特典・予約やWhatsAppへのリンクを載せたカード。作成はこちらで行います。'],
+    ],
+    sampleLabel: 'カードの例', sampleKind: 'スクール', sampleName: 'あなたのカイトスクール', sampleText: '初心者レッスン、ダウンウインド、ギアレンタル。', sampleOffer: 'WindViewからの方は10%オフ',
+    launch: 'サービス開始直後につき、最初のパートナーには特別条件をご用意しています。',
+    cta: 'WhatsAppで問い合わせる', noContact: 'まもなくこちらからお問い合わせいただけます。',
+    waMessage: (spot) => `こんにちは。WindViewを見て、${spot ? `${spot}で` : ''}広告の掲載に興味があります。`,
+    spotCardTitle: (n) => `${n}でスクール・宿・レストランを運営していますか？`, spotCardText: 'このスポットの風をチェックしている人に表示されます。', spotCardCta: '広告を掲載する',
+    footerLink: 'WindViewに広告を掲載',
+  },
+  partners: { label: 'パートナー', title: (n) => `${n}の宿・食事・スクール`, kinds: { school: 'スクール', stay: '宿泊', food: 'レストラン', rental: 'レンタル' }, whatsapp: 'WhatsApp', site: 'ウェブサイト' },
+  share: {
+    button: 'WhatsAppで共有',
+    home: (url) => `世界のカイトスポットの風・波・潮をリアルタイムで：${url}`,
+    spot: (n, w, url) => `${n}の現在の風：${w}。1時間ごとの予報と潮はWindViewで：${url}`,
   },
   updated: (d) => `予報更新：${d}`,
   search: { eyebrow: '検索', results: (n, q) => `「${q}」の検索結果 ${n}件`, empty: 'スポットが見つかりません。国名、地域名、またはスポット名の一部で試してください。' },
