@@ -1,11 +1,13 @@
-# Updates the forecast snapshot (wind, waves, tide) in Supabase every 3 hours (and on demand from the Actions tab).
+# Updates the forecast snapshot (wind, gusts, rain, waves, tide) in Supabase every 3 hours (and on demand from the
+# Actions tab). If scheduled runs stop (it happened after the repository was renamed), editing and pushing this file
+# makes GitHub register the schedule again.
 # Needs the repository secret SUPABASE_SECRET_KEY (the project URL is in the script)
 # (GitHub → Settings → Secrets and variables → Actions). OPEN_METEO_API_KEY is optional.
 name: Atualizar previsão
 
 on:
   schedule:
-    - cron: '17 */3 * * *' # minute 17 of every 3rd hour, UTC
+    - cron: '23 */3 * * *' # minute 23 of every 3rd hour, UTC (00:23, 03:23 … 21:23)
   workflow_dispatch: {}
 
 concurrency:
