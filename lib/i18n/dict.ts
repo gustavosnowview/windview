@@ -1,6 +1,7 @@
 // All interface text, per language. Country names come from Intl.DisplayNames, not from here.
 import type { Compass, ContinentId, Level, QualityKey, Sport, SpotView, Water } from '../types';
 import type { Locale } from './locales';
+import type { WindBand } from '../scene';
 
 type Fn1 = (a: string) => string;
 type Fn2 = (a: string, b: string) => string;
@@ -49,6 +50,9 @@ export type Dict = {
   sports: Record<Sport, string>;
   level: Record<Level, string>;
   compass: Record<Compass, string>;
+  /** full names, for "from the East" */
+  compassFull: Record<Compass, string>;
+  scale: { title: string } & Record<WindBand, string>;
   explain: {
     night: string; offSeason: Fn1; calm: string; light: Fn1; ideal: Fn1; strong: Fn1; storm: string;
     gusty: string; dirGood: string; dirBad: string; rain: string; fog: string; fcst: (n: number) => string;
@@ -58,7 +62,8 @@ export type Dict = {
   favorites: { eyebrow: string; title: string; lede: string; empty: string };
   notFound: { eyebrow: string; title: string; lede: string; cta: string };
   footer: { data: string; safety: string };
-  scene: { local: string };
+  /** windFrom(compassFull[x]): "Vento leste", "East wind", "Ostwind"… (the direction it blows FROM) */
+  scene: { local: string; windFrom: Fn1 };
   wmo: Record<number, string>;
 };
 
@@ -118,6 +123,8 @@ const pt: Dict = {
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
   level: { beginner: 'Iniciante', intermediate: 'Intermediário', advanced: 'Avançado' },
   compass: { N: 'N', NE: 'NE', E: 'L', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
+  compassFull: { N: 'Norte', NE: 'Nordeste', E: 'Leste', SE: 'Sudeste', S: 'Sul', SW: 'Sudoeste', W: 'Oeste', NW: 'Noroeste' },
+  scale: { title: 'Força do vento (nós)', calm: 'Calmo', light: 'Fraco', moderate: 'Moderado', good: 'Bom', strong: 'Forte', veryStrong: 'Muito forte', extreme: 'Extremo' },
   explain: {
     night: 'É noite no spot agora.', offSeason: (s) => `Fora da temporada de vento (${s}).`,
     calm: 'Pouco vento para velejar.', light: (x) => `Vento fraco (${x}): dá para wing ou foil, kite só com pipa grande.`,
@@ -134,7 +141,7 @@ const pt: Dict = {
     data: 'Vento: Open-Meteo. Ondas, temperatura da água e maré: Open-Meteo Marine. Os valores vêm de modelos de previsão, não de estações no spot.',
     safety: 'Kitesurf, windsurf e wingfoil têm riscos. Confira as condições no local, respeite as regras do spot e nunca veleje sozinho com vento terral.',
   },
-  scene: { local: 'LOCAL' },
+  scene: { local: 'LOCAL', windFrom: (d) => `Vento ${d.toLowerCase()}` },
   wmo: {
     0: 'Céu limpo', 1: 'Quase limpo', 2: 'Parcialmente nublado', 3: 'Encoberto', 45: 'Neblina', 48: 'Neblina com geada',
     51: 'Garoa fraca', 53: 'Garoa', 55: 'Garoa forte', 56: 'Garoa congelante', 57: 'Garoa congelante',
@@ -200,6 +207,8 @@ const en: Dict = {
   sports: { kite: 'Kitesurfing', wind: 'Windsurfing', wing: 'Wingfoiling' },
   level: { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' },
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SW', W: 'W', NW: 'NW' },
+  compassFull: { N: 'North', NE: 'Northeast', E: 'East', SE: 'Southeast', S: 'South', SW: 'Southwest', W: 'West', NW: 'Northwest' },
+  scale: { title: 'Wind strength (knots)', calm: 'Calm', light: 'Light', moderate: 'Moderate', good: 'Good', strong: 'Strong', veryStrong: 'Very strong', extreme: 'Extreme' },
   explain: {
     night: 'It’s nighttime at the spot.', offSeason: (s) => `Outside the windy season (${s}).`,
     calm: 'Not enough wind to ride.', light: (x) => `Light wind (${x}): fine for wing or foil; kiting needs a big kite.`,
@@ -216,7 +225,7 @@ const en: Dict = {
     data: 'Wind: Open-Meteo. Waves, water temperature and tide: Open-Meteo Marine. Values come from forecast models, not from stations at the spot.',
     safety: 'Kitesurfing, windsurfing and wingfoiling are risky. Check conditions on site, follow local rules and never ride alone in offshore wind.',
   },
-  scene: { local: 'LOCAL' },
+  scene: { local: 'LOCAL', windFrom: (d) => `${d} wind` },
   wmo: {
     0: 'Clear sky', 1: 'Mostly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Freezing fog',
     51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 56: 'Freezing drizzle', 57: 'Freezing drizzle',
@@ -282,6 +291,8 @@ const es: Dict = {
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
   level: { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzado' },
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
+  compassFull: { N: 'Norte', NE: 'Noreste', E: 'Este', SE: 'Sureste', S: 'Sur', SW: 'Suroeste', W: 'Oeste', NW: 'Noroeste' },
+  scale: { title: 'Fuerza del viento (nudos)', calm: 'Calma', light: 'Flojo', moderate: 'Moderado', good: 'Bueno', strong: 'Fuerte', veryStrong: 'Muy fuerte', extreme: 'Extremo' },
   explain: {
     night: 'Ahora es de noche en el spot.', offSeason: (s) => `Fuera de la temporada de viento (${s}).`,
     calm: 'Poco viento para navegar.', light: (x) => `Viento flojo (${x}): vale para wing o foil; con kite, solo con uno grande.`,
@@ -298,7 +309,7 @@ const es: Dict = {
     data: 'Viento: Open-Meteo. Olas, temperatura del agua y marea: Open-Meteo Marine. Los valores proceden de modelos de previsión, no de estaciones en el spot.',
     safety: 'El kitesurf, el windsurf y el wingfoil tienen riesgos. Comprueba las condiciones in situ, respeta las normas locales y nunca navegues solo con viento terral.',
   },
-  scene: { local: 'LOCAL' },
+  scene: { local: 'LOCAL', windFrom: (d) => `Viento del ${d.toLowerCase()}` },
   wmo: {
     0: 'Despejado', 1: 'Casi despejado', 2: 'Parcialmente nublado', 3: 'Cubierto', 45: 'Niebla', 48: 'Niebla helada',
     51: 'Llovizna débil', 53: 'Llovizna', 55: 'Llovizna intensa', 56: 'Llovizna helada', 57: 'Llovizna helada',
@@ -364,6 +375,8 @@ const fr: Dict = {
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
   level: { beginner: 'Débutant', intermediate: 'Intermédiaire', advanced: 'Confirmé' },
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
+  compassFull: { N: 'Nord', NE: 'Nord-Est', E: 'Est', SE: 'Sud-Est', S: 'Sud', SW: 'Sud-Ouest', W: 'Ouest', NW: 'Nord-Ouest' },
+  scale: { title: 'Force du vent (nœuds)', calm: 'Calme', light: 'Faible', moderate: 'Modéré', good: 'Bon', strong: 'Fort', veryStrong: 'Très fort', extreme: 'Extrême' },
   explain: {
     night: 'Il fait nuit sur le spot.', offSeason: (s) => `Hors de la saison du vent (${s}).`,
     calm: 'Pas assez de vent pour naviguer.', light: (x) => `Vent faible (${x}) : bon pour le wing ou le foil, en kite il faut une grande aile.`,
@@ -380,7 +393,7 @@ const fr: Dict = {
     data: 'Vent : Open-Meteo. Vagues, température de l’eau et marée : Open-Meteo Marine. Les valeurs proviennent de modèles de prévision, pas de stations sur le spot.',
     safety: 'Le kitesurf, le windsurf et le wingfoil comportent des risques. Vérifiez les conditions sur place, respectez les règles locales et ne naviguez jamais seul par vent de terre.',
   },
-  scene: { local: 'LOCAL' },
+  scene: { local: 'LOCAL', windFrom: (d) => (/^[EO]/.test(d) ? `Vent d’${d.toLowerCase()}` : d.includes('-') ? `Vent de ${d.toLowerCase()}` : `Vent du ${d.toLowerCase()}`) },
   wmo: {
     0: 'Ciel dégagé', 1: 'Peu nuageux', 2: 'Partiellement nuageux', 3: 'Couvert', 45: 'Brouillard', 48: 'Brouillard givrant',
     51: 'Bruine faible', 53: 'Bruine', 55: 'Bruine forte', 56: 'Bruine verglaçante', 57: 'Bruine verglaçante',
@@ -446,6 +459,8 @@ const de: Dict = {
   sports: { kite: 'Kitesurfen', wind: 'Windsurfen', wing: 'Wingfoilen' },
   level: { beginner: 'Anfänger', intermediate: 'Fortgeschrittene', advanced: 'Experten' },
   compass: { N: 'N', NE: 'NO', E: 'O', SE: 'SO', S: 'S', SW: 'SW', W: 'W', NW: 'NW' },
+  compassFull: { N: 'Nord', NE: 'Nordost', E: 'Ost', SE: 'Südost', S: 'Süd', SW: 'Südwest', W: 'West', NW: 'Nordwest' },
+  scale: { title: 'Windstärke (Knoten)', calm: 'Flaute', light: 'Schwach', moderate: 'Mäßig', good: 'Gut', strong: 'Stark', veryStrong: 'Sehr stark', extreme: 'Extrem' },
   explain: {
     night: 'Am Spot ist es gerade Nacht.', offSeason: (s) => `Außerhalb der Windsaison (${s}).`,
     calm: 'Zu wenig Wind zum Fahren.', light: (x) => `Leichter Wind (${x}): gut für Wing oder Foil, beim Kiten nur mit großem Schirm.`,
@@ -462,7 +477,7 @@ const de: Dict = {
     data: 'Wind: Open-Meteo. Wellen, Wassertemperatur und Gezeiten: Open-Meteo Marine. Die Werte stammen aus Vorhersagemodellen, nicht von Messstationen am Spot.',
     safety: 'Kitesurfen, Windsurfen und Wingfoilen sind mit Risiken verbunden. Prüfe die Bedingungen vor Ort, halte dich an die lokalen Regeln und fahr nie allein bei ablandigem Wind.',
   },
-  scene: { local: 'ORTSZEIT' },
+  scene: { local: 'ORTSZEIT', windFrom: (d) => `${d}wind` },
   wmo: {
     0: 'Klar', 1: 'Überwiegend klar', 2: 'Teilweise bewölkt', 3: 'Bedeckt', 45: 'Nebel', 48: 'Gefrierender Nebel',
     51: 'Leichter Nieselregen', 53: 'Nieselregen', 55: 'Starker Nieselregen', 56: 'Gefrierender Nieselregen', 57: 'Gefrierender Nieselregen',
@@ -528,6 +543,8 @@ const it: Dict = {
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
   level: { beginner: 'Principiante', intermediate: 'Intermedio', advanced: 'Avanzato' },
   compass: { N: 'N', NE: 'NE', E: 'E', SE: 'SE', S: 'S', SW: 'SO', W: 'O', NW: 'NO' },
+  compassFull: { N: 'Nord', NE: 'Nord-est', E: 'Est', SE: 'Sud-est', S: 'Sud', SW: 'Sud-ovest', W: 'Ovest', NW: 'Nord-ovest' },
+  scale: { title: 'Forza del vento (nodi)', calm: 'Calma', light: 'Debole', moderate: 'Moderato', good: 'Buono', strong: 'Forte', veryStrong: 'Molto forte', extreme: 'Estremo' },
   explain: {
     night: 'Allo spot adesso è notte.', offSeason: (s) => `Fuori dalla stagione del vento (${s}).`,
     calm: 'Troppo poco vento per uscire.', light: (x) => `Vento leggero (${x}): va bene per wing o foil, con il kite serve una vela grande.`,
@@ -544,7 +561,7 @@ const it: Dict = {
     data: 'Vento: Open-Meteo. Onde, temperatura dell’acqua e marea: Open-Meteo Marine. I valori provengono da modelli di previsione, non da stazioni sullo spot.',
     safety: 'Kitesurf, windsurf e wingfoil comportano rischi. Verifica le condizioni sul posto, rispetta le regole locali e non uscire mai da solo con vento da terra.',
   },
-  scene: { local: 'LOCALE' },
+  scene: { local: 'LOCALE', windFrom: (d) => `Vento da ${d.toLowerCase()}` },
   wmo: {
     0: 'Sereno', 1: 'Quasi sereno', 2: 'Parzialmente nuvoloso', 3: 'Coperto', 45: 'Nebbia', 48: 'Nebbia gelata',
     51: 'Pioviggine debole', 53: 'Pioviggine', 55: 'Pioviggine forte', 56: 'Pioviggine gelata', 57: 'Pioviggine gelata',
@@ -610,6 +627,8 @@ const ja: Dict = {
   sports: { kite: 'カイトサーフィン', wind: 'ウインドサーフィン', wing: 'ウイングフォイル' },
   level: { beginner: '初級', intermediate: '中級', advanced: '上級' },
   compass: { N: '北', NE: '北東', E: '東', SE: '南東', S: '南', SW: '南西', W: '西', NW: '北西' },
+  compassFull: { N: '北', NE: '北東', E: '東', SE: '南東', S: '南', SW: '南西', W: '西', NW: '北西' },
+  scale: { title: '風の強さ（ノット）', calm: '無風', light: '弱い', moderate: 'やや弱い', good: 'ちょうどいい', strong: '強い', veryStrong: 'とても強い', extreme: '危険' },
   explain: {
     night: 'スポットは現在夜です。', offSeason: (s) => `風のシーズン外です（${s}）。`,
     calm: '乗るには風が弱すぎます。', light: (x) => `微風（${x}）：ウイングやフォイル向き。カイトなら大きいサイズが必要です。`,
@@ -626,7 +645,7 @@ const ja: Dict = {
     data: '風：Open-Meteo。波、水温、潮：Open-Meteo Marine。数値は予報モデルによるもので、スポットの観測所のデータではありません。',
     safety: 'カイトサーフィン、ウインドサーフィン、ウイングフォイルには危険が伴います。現地でコンディションを確認し、ローカルルールを守り、オフショアの風のときは決して一人で乗らないでください。',
   },
-  scene: { local: '現地' },
+  scene: { local: '現地', windFrom: (d) => `${d}の風` },
   wmo: {
     0: '快晴', 1: 'ほぼ晴れ', 2: '晴れ時々曇り', 3: '曇り', 45: '霧', 48: '着氷性の霧',
     51: '弱い霧雨', 53: '霧雨', 55: '強い霧雨', 56: '着氷性の霧雨', 57: '着氷性の霧雨',

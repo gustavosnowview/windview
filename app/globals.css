@@ -90,48 +90,45 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .card:hover { border-color: var(--accent); transform: translateY(-2px) }
 .card .stretch { position: absolute; inset: 0; z-index: 3 }
 .card .stretch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
-/* scene panel: sea colored by wind strength, streaks in the wind's direction, a dial with the knots */
-.lp { position: relative; aspect-ratio: 16/9; max-width: 100%; background: linear-gradient(160deg, color-mix(in srgb, var(--panel) 82%, #fff) 0%, var(--panel) 55%, color-mix(in srgb, var(--panel) 70%, #000) 100%); overflow: hidden; isolation: isolate }
-.card.off .lp { filter: saturate(.55) brightness(.9) }
-.lp .fx { position: absolute; inset: 0; pointer-events: none; z-index: 1 }
-.lp .osd { position: absolute; inset: 0; pointer-events: none; z-index: 3; color: #fff; font-family: var(--f-data); font-size: 10.5px; letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0,0,0,.5) }
-.lp.big .osd { font-size: 12px }
-/* sun: warm glow and slow rays in the corner */
-.fx-sun .fx-a { background: radial-gradient(circle at 84% 14%, rgba(255,233,160,.85) 0, rgba(255,233,160,.35) 12%, rgba(255,233,160,0) 42%) }
-.fx-sun .fx-b { inset: -60%; left: 30%; top: -110%; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,240,190,.16) 0 6deg, transparent 6deg 22deg); animation: sv-spin 60s linear infinite; mask-image: radial-gradient(circle, #000 0, transparent 60%) }
-/* rain: thin diagonal streaks */
-.fx-rain .fx-a { background: repeating-linear-gradient(105deg, transparent 0 10px, rgba(220,232,245,.35) 10px 11px, transparent 11px 26px); background-size: 120px 120px; animation: sv-rain .6s linear infinite }
-.fx-rain .fx-b { background: rgba(60,70,85,.28) }
-/* fog: white veil rising from below, drifting */
-.fx-fog .fx-a { background: linear-gradient(to top, rgba(236,240,244,.95) 0, rgba(236,240,244,.6) 45%, rgba(236,240,244,.15) 100%) }
-.fx-fog .fx-b { background: radial-gradient(ellipse 60% 30% at 30% 70%, rgba(255,255,255,.55), transparent 70%), radial-gradient(ellipse 50% 25% at 75% 45%, rgba(255,255,255,.45), transparent 70%); animation: sv-drift 14s ease-in-out infinite alternate }
-/* night: darker sky with twinkling stars */
-.fx-night .fx-a { background: rgba(6,14,32,.64) }
-.fx-night .fx-b { background-image: radial-gradient(circle at 12% 20%, #fff 0 1px, transparent 1.6px), radial-gradient(circle at 38% 12%, #fff 0 1.2px, transparent 1.8px), radial-gradient(circle at 63% 26%, #fff 0 .9px, transparent 1.5px), radial-gradient(circle at 86% 9%, #fff 0 1.3px, transparent 1.9px), radial-gradient(circle at 74% 38%, #fff 0 .8px, transparent 1.4px); background-size: 160px 110px; animation: sv-twinkle 4s ease-in-out infinite alternate }
-/* storm: dark sky and a flash now and then */
-.fx-storm .fx-a { background: rgba(20,24,40,.55) }
-.fx-storm .fx-b { background: rgba(255,255,240,.0); animation: sv-flash 6s steps(1) infinite }
-@keyframes sv-flash { 0%, 91%, 95%, 100% { background: rgba(255,255,240,0) } 92%, 96% { background: rgba(255,255,240,.45) } }
-/* cloud: soft grey veil */
-.fx-cloud .fx-a { background: linear-gradient(to bottom, rgba(210,218,228,.45), rgba(210,218,228,.12)) }
-@keyframes sv-spin { to { transform: rotate(360deg) } }
-@keyframes sv-rain { to { background-position: -30px 120px } }
-@keyframes sv-drift { from { transform: translateX(-6%) } to { transform: translateX(6%) } }
-@keyframes sv-twinkle { from { opacity: .45 } to { opacity: 1 } }
-/* wind streaks: oversized layer rotated to where the wind blows, streaks sliding along it */
-.lp .streaks { position: absolute; inset: -60%; z-index: 1; pointer-events: none; transform: rotate(var(--blow)); background-image: linear-gradient(90deg, transparent 0 40%, rgba(255,255,255,.55) 50%, transparent 60% 100%), linear-gradient(90deg, transparent 0 30%, rgba(255,255,255,.35) 45%, transparent 60% 100%); background-size: 140px 23px, 220px 37px; background-position: 0 0, 60px 11px; mask-image: repeating-linear-gradient(0deg, #000 0 1.5px, transparent 1.5px 23px); animation: wv-blow var(--streak) linear infinite }
-@keyframes wv-blow { to { background-position: 140px 0, 280px 11px } }
-.lp .sea { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 22%; z-index: 1; fill: rgba(255,255,255,.16) }
-.lp .dial { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); width: 34%; aspect-ratio: 1; border-radius: 50%; z-index: 2; display: grid; place-items: center; align-content: center; background: rgba(0,0,0,.18); border: 1.5px solid rgba(255,255,255,.6); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.15) }
-.lp.big .dial { width: 26% }
-.lp .dial svg { position: absolute; inset: 6%; width: 88%; height: 88%; fill: rgba(255,255,255,.28) }
-.lp .dial .kn { position: relative; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: .9 }
-.lp.big .dial .kn { font-size: clamp(44px, 7vw, 84px) }
-.lp .dial .u { position: relative; font-family: var(--f-data); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .9 }
-@media (prefers-reduced-motion: reduce) { .lp .fx, .lp .streaks { animation: none !important } }
-.osd .tr { position: absolute; right: 10px; top: 8px }
-.osd .bl { position: absolute; left: 10px; bottom: 8px }
-.osd .br { position: absolute; right: 10px; bottom: 8px; background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 4px }
+/* scene panel: background = wind strength (legend), long wind lines where the wind blows, a dial with
+   the knots and a solid arrow, weather as an icon in the corner. Night only darkens the panel. */
+.lp { position: relative; aspect-ratio: 16/9; max-width: 100%; background: linear-gradient(160deg, color-mix(in srgb, var(--panel) 78%, #fff) 0%, var(--panel) 50%, color-mix(in srgb, var(--panel) 72%, #000) 100%); overflow: hidden; isolation: isolate }
+.lp::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none }
+.lp.m-night::after { background: rgba(4,10,24,.42) }
+.lp.m-rain::after, .lp.m-storm::after { background: rgba(20,26,40,.28) }
+.lp.m-fog::after { background: rgba(230,236,242,.22) }
+.lp .streaks { position: absolute; inset: -60%; z-index: 1; pointer-events: none; transform: rotate(var(--blow));
+  background-image: linear-gradient(90deg, transparent 0 22%, rgba(255,255,255,.0) 22%, rgba(255,255,255,.42) 60%, transparent 78% 100%);
+  background-size: 260px 100%;
+  mask-image: repeating-linear-gradient(0deg, transparent 0 15px, #000 15px 17px, transparent 17px 38px);
+  animation: wv-blow var(--streak) linear infinite }
+@keyframes wv-blow { to { background-position: 260px 0 } }
+.lp .dial { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 30%; aspect-ratio: 1; border-radius: 50%; z-index: 2; display: grid; place-items: center; align-content: center; background: rgba(0,0,0,.22); border: 2px solid rgba(255,255,255,.75); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.35) }
+.lp.big .dial { width: 24% }
+.lp .needle { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)) }
+.lp .needle .tip { fill: #fff }
+.lp .dial .kn { position: relative; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: clamp(30px, 5vw, 44px); line-height: .9 }
+.lp.big .dial .kn { font-size: clamp(44px, 7vw, 80px) }
+.lp .dial .u { position: relative; font-family: var(--f-data); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase }
+.lp .dir-pill { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; white-space: nowrap; background: rgba(0,0,0,.42); color: #fff; font-weight: 700; font-size: 13.5px; padding: 4px 12px; border-radius: 999px }
+.lp.big .dir-pill { font-size: 16px; padding: 6px 16px; bottom: 14px }
+.lp .osd { position: absolute; inset: 0; pointer-events: none; z-index: 3; color: #fff; font-family: var(--f-data); font-size: 11px; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(0,0,0,.5) }
+.lp.big .osd { font-size: 12.5px }
+@media (prefers-reduced-motion: reduce) { .lp .streaks { animation: none !important } }
+.osd .tr { position: absolute; right: 10px; top: 8px; display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.3); padding: 3px 8px 3px 6px; border-radius: 999px }
+.osd .bl { position: absolute; left: 10px; top: 46px }
+.card .osd .bl { left: auto; right: 10px; top: 36px }
+.osd .br { position: absolute; right: 10px; bottom: 12px; background: rgba(0,0,0,.4); padding: 2px 8px; border-radius: 4px }
+.lp.big .osd .bl { left: 12px; top: 12px }
+/* wind legend */
+.legend { display: grid; gap: 6px }
+.legend .lg-title { font-family: var(--f-data); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.legend ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; margin: 0; padding: 0; list-style: none }
+.legend li { display: grid; gap: 2px; font-size: 12px }
+.legend li i { display: block; height: 8px; border-radius: 3px; background: var(--c) }
+.legend .lg-name { font-weight: 600; line-height: 1.15 }
+.legend .lg-kn { color: var(--muted); font-size: 11px }
+@media (max-width: 560px) { .legend ol { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 8px } }
 .fav { position: absolute; left: 8px; top: 8px; z-index: 4; background: rgba(0,0,0,.4); border: 0; border-radius: 999px; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; color: #fff }
 .fav[aria-pressed="true"] { color: #FFC93C }
 .card .body { padding: 12px 14px 14px; display: grid; gap: 10px }
@@ -176,7 +173,7 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .d-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: start }
 .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0 }
 .d-cam { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line) }
-.d-cam .osd { font-size: 12px }
+.cam-bar .legend { flex: 1 1 100% }
 .cam-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 14px; background: var(--surface) }
 .cam-bar p { margin: 0; font-size: 13px; color: var(--muted); max-width: 52ch }
 .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap }

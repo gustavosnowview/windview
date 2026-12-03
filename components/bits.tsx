@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type React from 'react';
 import FavButton from './FavButton';
-import { moodOf, streakSpeed, windColor } from '@/lib/scene';
+import { moodOf, streakSpeed, WIND_SCALE, windColor, type Mood } from '@/lib/scene';
+import { compassOf } from '@/lib/conditions';
 import { getDict } from '@/lib/i18n/dict';
 import { deg, dirName, kn, metres, place, qualityLabel } from '@/lib/i18n/format';
 import { href, type Locale } from '@/lib/i18n/locales';
@@ -46,9 +47,26 @@ export function Arrow({ dir, size = 14 }: { dir: number; size?: number }) {
   );
 }
 
+/** Small weather icon for the panel corner. */
+export function WeatherIcon({ mood }: { mood: Mood }) {
+  const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const cloud = <path {...p} d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z" />;
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      {mood === 'sun' && <><circle {...p} cx="12" cy="12" r="4.5" /><path {...p} d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></>}
+      {mood === 'night' && <path {...p} d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />}
+      {mood === 'cloud' && cloud}
+      {mood === 'fog' && <path {...p} d="M4 9h16M3 13h18M5 17h14" />}
+      {mood === 'rain' && <>{cloud}<path {...p} d="M9 20.5l-1 2M13 20.5l-1 2M17 20.5l-1 2" transform="translate(0 -1.5)" /></>}
+      {mood === 'storm' && <>{cloud}<path {...p} d="M12.5 15 10 19h4l-2.5 4" transform="translate(0 -1)" /></>}
+    </svg>
+  );
+}
+
 /**
- * The spot panel: sea colored by wind strength, streaks blowing in the wind's direction at a speed
- * that follows the wind, a dial with the knots, and the current weather drawn over it in CSS.
+ * The spot panel: background colored by wind strength (see the legend), long wind lines moving
+ * where the wind blows, a dial with the knots and a solid arrow, and the weather as an icon.
+ * At night the panel is only darker; there are no stars or flakes that could read as snow.
  */
 export function Scene({ r, lang, big = false }: { r: SpotView; lang: Locale; big?: boolean }) {
   const t = getDict(lang);
@@ -59,26 +77,40 @@ export function Scene({ r, lang, big = false }: { r: SpotView; lang: Locale; big
     '--streak': `${streakSpeed(r.wind)}s`,
   } as React.CSSProperties;
   return (
-    <div className={`lp fx-${mood} ${big ? 'big' : ''}`} style={style}>
-      <i className="fx fx-a" aria-hidden="true" />
-      <i className="fx fx-b" aria-hidden="true" />
+    <div className={`lp m-${mood} ${big ? 'big' : ''}`} style={style}>
       {r.wind >= 5 && <i className="streaks" aria-hidden="true" />}
-      <svg className="sea" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 22 Q25 12 50 22 T100 22 T150 22 T200 22 T250 22 T300 22 T350 22 T400 22 V40 H0z" />
-        <path d="M0 30 Q25 22 50 30 T100 30 T150 30 T200 30 T250 30 T300 30 T350 30 T400 30 V40 H0z" />
-      </svg>
-      <div className="dial">
-        <svg viewBox="0 0 24 24" aria-hidden="true" style={{ transform: `rotate(${r.dir + 180}deg)` }}>
-          <path d="M12 1.5 17.5 21 12 17.6 6.5 21z" />
+      <div className="dial" aria-hidden="true">
+        <svg className="needle" viewBox="0 0 100 100" style={{ transform: `rotate(${r.dir + 180}deg)` }}>
+          <path className="tip" d="M50 -6 L63 18 L50 12 L37 18 Z" />
         </svg>
         <span className="kn num">{Math.round(r.wind)}</span>
-        <span className="u">{t.common.kn} · {dirName(lang, r.dir)}</span>
+        <span className="u">{t.common.kn}</span>
       </div>
+      <span className="dir-pill">{t.scene.windFrom(t.compassFull[compassOf(r.dir)])} · {deg(r.dir)}</span>
       <div className="osd" aria-hidden="true">
-        <span className="tr num">{r.time.slice(11, 16)} {t.scene.local}</span>
+        <span className="tr num"><WeatherIcon mood={mood} />{r.time.slice(11, 16)}</span>
         <span className="bl num">{deg(r.temp)}C{r.sst != null ? ` · ${t.detail.water.toUpperCase()} ${deg(r.sst)}C` : ''}</span>
         {big && <span className="br">{t.wmo[r.code] || ''}</span>}
       </div>
+    </div>
+  );
+}
+
+/** Color key for the wind scale. */
+export function WindLegend({ lang }: { lang: Locale }) {
+  const t = getDict(lang);
+  return (
+    <div className="legend" aria-label={t.scale.title}>
+      <span className="lg-title">{t.scale.title}</span>
+      <ol>
+        {WIND_SCALE.map((b, i) => (
+          <li key={b.key} style={{ '--c': b.color } as React.CSSProperties}>
+            <i aria-hidden="true" />
+            <span className="lg-name">{t.scale[b.key]}</span>
+            <span className="lg-kn num">{i === WIND_SCALE.length - 1 ? `${b.from}+` : `${b.from}–${WIND_SCALE[i + 1].from - 1}`}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

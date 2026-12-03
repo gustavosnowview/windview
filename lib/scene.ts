@@ -1,17 +1,29 @@
-// The illustrated panel on cards and spot pages: sea colored by wind strength, an arrow showing
-// where the wind blows, and the current weather drawn over it in CSS.
+// The panel on cards and spot pages: background colored by wind strength (WIND_SCALE), long wind
+// lines moving where the wind blows, a dial with the knots and an arrow, and a small weather icon.
 import { isFog, isRain, isStorm } from './conditions';
 import type { SpotView } from './types';
 
-/** Wind scale (knots → color), light wind cool, sweet spot green, too much red. */
-const SCALE: [number, string][] = [
-  [0, '#5D7389'], [8, '#2F7FA8'], [12, '#1B9A9A'], [16, '#1E9E5A'], [22, '#7BA428'], [27, '#D69A1C'], [32, '#D9622B'], [38, '#B8283F'],
-];
-export function windColor(kn: number) {
-  let c = SCALE[0][1];
-  for (const [k, col] of SCALE) if (kn >= k) c = col;
-  return c;
+/**
+ * Wind scale in knots. One color per band so a glance tells the story; the same colors are used
+ * in the hourly table, the daily forecast and the legend.
+ */
+export const WIND_SCALE = [
+  { from: 0, key: 'calm', color: '#6B7C8F' },
+  { from: 8, key: 'light', color: '#2F80C8' },
+  { from: 12, key: 'moderate', color: '#139C9A' },
+  { from: 16, key: 'good', color: '#1F9D55' },
+  { from: 22, key: 'strong', color: '#C98B00' },
+  { from: 28, key: 'veryStrong', color: '#DC5F23' },
+  { from: 35, key: 'extreme', color: '#C0284A' },
+] as const;
+export type WindBand = (typeof WIND_SCALE)[number]['key'];
+
+export function windBand(kn: number) {
+  let b: (typeof WIND_SCALE)[number] = WIND_SCALE[0];
+  for (const s of WIND_SCALE) if (kn >= s.from) b = s;
+  return b;
 }
+export const windColor = (kn: number) => windBand(kn).color;
 
 export type Mood = 'storm' | 'rain' | 'fog' | 'night' | 'sun' | 'cloud';
 export function moodOf(r: Pick<SpotView, 'code' | 'isDay'>): Mood {
@@ -23,5 +35,5 @@ export function moodOf(r: Pick<SpotView, 'code' | 'isDay'>): Mood {
   return 'cloud';
 }
 
-/** Seconds for one sweep of the wind streaks: faster wind, faster streaks. */
-export const streakSpeed = (kn: number) => Math.max(0.7, Math.min(6, 24 / Math.max(kn, 3)));
+/** Seconds for one sweep of the wind lines: faster wind, faster lines. */
+export const streakSpeed = (kn: number) => Math.max(0.9, Math.min(7, 30 / Math.max(kn, 3)));

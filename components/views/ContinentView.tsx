@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import SpotBrowser from '@/components/SpotBrowser';
-import { Podium } from '@/components/bits';
+import { Podium, WindLegend } from '@/components/bits';
 import Updated from '@/components/Updated';
 import { best } from '@/lib/conditions';
 import { getDict } from '@/lib/i18n/dict';
@@ -46,6 +46,7 @@ async function Continent({ lang, id }: { lang: Locale; id: ContinentId }) {
         {top.length > 0 && (<><div className="head"><h2>{t.continent.bestNow}</h2></div><Podium list={top} lang={lang} /></>)}
       </section>
       <section className="wrap" aria-label={t.continents[id]}>
+        <div style={{ paddingTop: 18 }}><WindLegend lang={lang} /></div>
         <SpotBrowser spots={list} />
       </section>
     </>

@@ -5,12 +5,13 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import FavButton from '@/components/FavButton';
 import Updated from '@/components/Updated';
-import { Arrow, Flag, IconBadge, Pill, Scene, Season } from '@/components/bits';
+import { Arrow, Flag, IconBadge, Pill, Scene, Season, WindLegend } from '@/components/bits';
+import { compassOf } from '@/lib/conditions';
 import { kiteSize } from '@/lib/conditions';
 import { windColor } from '@/lib/scene';
 import { getSpot } from '@/lib/spots';
 import { getDict } from '@/lib/i18n/dict';
-import { countryName, dayName, deg, dirName, explain, kn, metres, num, place, seasonLabel } from '@/lib/i18n/format';
+import { countryName, dayName, deg, explain, kn, metres, num, place, seasonLabel } from '@/lib/i18n/format';
 import { href, type Locale } from '@/lib/i18n/locales';
 import { alternates } from '@/lib/i18n/server';
 import { getSpotForecast } from '@/lib/weather';
@@ -91,6 +92,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
           <div className="d-cam">
             <Scene r={r} lang={lang} big />
             <div className="cam-bar">
+              <WindLegend lang={lang} />
               <p>{t.detail.sceneNote(r.time.slice(11, 16))}</p>
               <a className="btn" href={osm} target="_blank" rel="noopener">
                 {t.detail.mapLink}
@@ -146,7 +148,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
               <div className="big">
                 <span className="temp" style={{ color: windColor(r.wind) }}>{Math.round(r.wind)}<small> {t.common.kn}</small></span>
                 <span>
-                  <div className="desc"><Arrow dir={r.dir} /> {t.detail.from(`${dirName(lang, r.dir)} (${deg(r.dir)})`)}</div>
+                  <div className="desc"><Arrow dir={r.dir} /> {t.scene.windFrom(t.compassFull[compassOf(r.dir)])} ({deg(r.dir)})</div>
                   <div className="feels">{t.detail.gusts(kn(lang, r.gust))} · {t.detail.dirFit[r.dirFit]}</div>
                 </span>
               </div>
