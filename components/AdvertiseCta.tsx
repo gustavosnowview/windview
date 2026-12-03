@@ -7,8 +7,10 @@ import { WhatsAppIcon } from './Share';
 
 export default function AdvertiseCta() {
   const t = useDict().advertise;
-  const spot = useSearchParams().get('spot')?.slice(0, 80) || undefined;
-  const link = waChat(t.waMessage(spot));
+  const q = useSearchParams();
+  const spot = q.get('spot')?.slice(0, 80) || undefined;
+  const em = q.get('em')?.slice(0, 90) || undefined;
+  const link = waChat(t.waMessage(spot, em));
   if (!link) return <p className="note">{t.noContact}</p>;
   return (
     <a className="btn wa big" href={link} target="_blank" rel="noopener">

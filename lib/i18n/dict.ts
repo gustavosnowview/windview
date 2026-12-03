@@ -5,6 +5,7 @@ import type { WindBand } from '../scene';
 import type { PartnerKind } from '../partners';
 
 type Fn1 = (a: string) => string;
+/** Second argument, where present: the Portuguese "no Preá" / "em Jeri" form (lib/i18n/place-pt.ts). */
 type Fn2 = (a: string, b: string) => string;
 
 export type Dict = {
@@ -61,10 +62,10 @@ export type Dict = {
   advertise: {
     metaTitle: string; metaDescription: string; eyebrow: string; title: string; lede: string;
     points: [string, string][]; sampleLabel: string; sampleKind: string; sampleName: string; sampleText: string; sampleOffer: string;
-    launch: string; cta: string; noContact: string; waMessage: (spot?: string) => string;
-    spotCardEyebrow: string; spotCardTitle: Fn1; spotCardText: string; spotCardCta: string; spotCardMore: string; footerLink: string;
+    launch: string; cta: string; noContact: string; waMessage: (spot?: string, inPt?: string) => string;
+    spotCardEyebrow: string; spotCardTitle: Fn2; spotCardText: string; spotCardCta: string; spotCardMore: string; footerLink: string;
   };
-  partners: { label: string; title: Fn1; kinds: Record<PartnerKind, string>; whatsapp: string; site: string };
+  partners: { label: string; title: Fn2; kinds: Record<PartnerKind, string>; whatsapp: string; site: string };
   share: { button: string; home: Fn1; spot: (name: string, wind: string, url: string) => string };
   updated: Fn1;
   search: { eyebrow: string; results: (n: number, q: string) => string; empty: string };
@@ -154,12 +155,12 @@ const pt: Dict = {
     sampleLabel: 'Exemplo de cartão', sampleKind: 'Escola', sampleName: 'Sua escola de kite', sampleText: 'Aulas para iniciantes, downwinders e aluguel de equipamento.', sampleOffer: '10% off para quem vem do WindView',
     launch: 'Estamos começando agora: condições especiais para os primeiros parceiros.',
     cta: 'Falar no WhatsApp', noContact: 'Em breve você poderá falar com a gente por aqui.',
-    waMessage: (spot) => `Olá! Tenho interesse em anunciar meu negócio${spot ? ` no spot ${spot}` : ''}.`,
-    spotCardEyebrow: 'Anuncie aqui', spotCardTitle: (n) => `Seu negócio na frente de quem vai velejar no spot ${n}`,
+    waMessage: (spot, em) => `Olá! Tenho interesse em anunciar meu negócio${em ? ` ${em}` : spot ? ` em ${spot}` : ''}.`,
+    spotCardEyebrow: 'Anuncie aqui', spotCardTitle: (_n, em) => `Seu negócio na frente de quem vai velejar ${em}`,
     spotCardText: 'Escolas de kite, pousadas, restaurantes, lojas e aluguel de equipamento: quem abre esta página está planejando a próxima sessão. Seja a primeira opção.', spotCardCta: 'Quero anunciar', spotCardMore: 'Como funciona',
     footerLink: 'Anuncie no WindView',
   },
-  partners: { label: 'Parceiro', title: (n) => `Onde ficar, comer e aprender em ${n}`, kinds: { school: 'Escola', stay: 'Hospedagem', food: 'Restaurante', rental: 'Aluguel', shop: 'Loja' }, whatsapp: 'WhatsApp', site: 'Site' },
+  partners: { label: 'Parceiro', title: (_n, em) => `Onde ficar, comer e aprender ${em}`, kinds: { school: 'Escola', stay: 'Hospedagem', food: 'Restaurante', rental: 'Aluguel', shop: 'Loja' }, whatsapp: 'WhatsApp', site: 'Site' },
   share: {
     button: 'Compartilhar no WhatsApp',
     home: (url) => `Vento, ondas e maré agora nos spots de kite do mundo: ${url}`,
@@ -261,7 +262,7 @@ const en: Dict = {
     sampleLabel: 'Sample card', sampleKind: 'School', sampleName: 'Your kite school', sampleText: 'Beginner lessons, downwinders and gear rental.', sampleOffer: '10% off for WindView riders',
     launch: 'We’re just getting started: special terms for our first partners.',
     cta: 'Message us on WhatsApp', noContact: 'Soon you’ll be able to contact us here.',
-    waMessage: (spot) => `Hi! I’m interested in advertising my business${spot ? ` at the ${spot} spot` : ''}.`,
+    waMessage: (spot) => `Hi! I’m interested in advertising my business${spot ? ` in ${spot}` : ''}.`,
     spotCardEyebrow: 'Advertise here', spotCardTitle: (n) => `Put your business in front of riders heading to ${n}`,
     spotCardText: 'Kite schools, hotels, restaurants, shops and gear rentals: people on this page are planning their next session. Be their first choice.', spotCardCta: 'I want to advertise', spotCardMore: 'How it works',
     footerLink: 'Advertise on WindView',
@@ -368,8 +369,8 @@ const es: Dict = {
     sampleLabel: 'Tarjeta de ejemplo', sampleKind: 'Escuela', sampleName: 'Tu escuela de kite', sampleText: 'Clases para principiantes, downwinds y alquiler de equipo.', sampleOffer: '10% de descuento si vienes de WindView',
     launch: 'Estamos empezando: condiciones especiales para los primeros socios.',
     cta: 'Escríbenos por WhatsApp', noContact: 'Pronto podrás contactarnos por aquí.',
-    waMessage: (spot) => `¡Hola! Me interesa anunciar mi negocio${spot ? ` en el spot ${spot}` : ''}.`,
-    spotCardEyebrow: 'Anúnciate aquí', spotCardTitle: (n) => `Tu negocio frente a quienes van a navegar en el spot ${n}`,
+    waMessage: (spot) => `¡Hola! Me interesa anunciar mi negocio${spot ? ` en ${spot}` : ''}.`,
+    spotCardEyebrow: 'Anúnciate aquí', spotCardTitle: (n) => `Tu negocio frente a quienes van a navegar en ${n}`,
     spotCardText: 'Escuelas de kite, alojamientos, restaurantes, tiendas y alquiler de equipo: quien abre esta página está planeando su próxima sesión. Sé su primera opción.', spotCardCta: 'Quiero anunciarme', spotCardMore: 'Cómo funciona',
     footerLink: 'Anúnciate en WindView',
   },
@@ -475,8 +476,8 @@ const fr: Dict = {
     sampleLabel: 'Exemple de carte', sampleKind: 'École', sampleName: 'Votre école de kite', sampleText: 'Cours débutants, downwinds et location de matériel.', sampleOffer: '−10 % pour les riders WindView',
     launch: 'Nous démarrons : conditions spéciales pour nos premiers partenaires.',
     cta: 'Nous écrire sur WhatsApp', noContact: 'Bientôt, vous pourrez nous contacter ici.',
-    waMessage: (spot) => `Bonjour ! Je souhaite faire de la publicité pour mon établissement${spot ? ` sur le spot ${spot}` : ''}.`,
-    spotCardEyebrow: 'Votre pub ici', spotCardTitle: (n) => `Votre établissement devant ceux qui viennent naviguer sur le spot ${n}`,
+    waMessage: (spot) => `Bonjour ! Je souhaite faire de la publicité pour mon établissement${spot ? ` à ${spot}` : ''}.`,
+    spotCardEyebrow: 'Votre pub ici', spotCardTitle: (n) => `Votre établissement devant ceux qui viennent naviguer à ${n}`,
     spotCardText: 'Écoles de kite, hébergements, restaurants, boutiques et loueurs de matériel : ceux qui ouvrent cette page préparent leur prochaine session. Soyez leur premier choix.', spotCardCta: 'Je veux apparaître ici', spotCardMore: 'Comment ça marche',
     footerLink: 'Publicité sur WindView',
   },
@@ -582,8 +583,8 @@ const de: Dict = {
     sampleLabel: 'Beispielkarte', sampleKind: 'Schule', sampleName: 'Deine Kiteschule', sampleText: 'Anfängerkurse, Downwinder und Materialverleih.', sampleOffer: '10 % Rabatt für WindView-Rider',
     launch: 'Wir fangen gerade an: Sonderkonditionen für unsere ersten Partner.',
     cta: 'Per WhatsApp schreiben', noContact: 'Bald kannst du uns hier kontaktieren.',
-    waMessage: (spot) => `Hallo! Ich möchte für meinen Betrieb${spot ? ` am Spot ${spot}` : ''} werben.`,
-    spotCardEyebrow: 'Hier werben', spotCardTitle: (n) => `Dein Betrieb vor allen, die am Spot ${n} aufs Wasser wollen`,
+    waMessage: (spot) => `Hallo! Ich möchte für meinen Betrieb${spot ? ` in ${spot}` : ''} werben.`,
+    spotCardEyebrow: 'Hier werben', spotCardTitle: (n) => `Dein Betrieb vor allen, die in ${n} aufs Wasser wollen`,
     spotCardText: 'Kiteschulen, Unterkünfte, Restaurants, Shops und Materialverleih: Wer diese Seite öffnet, plant gerade die nächste Session. Sei die erste Wahl.', spotCardCta: 'Jetzt werben', spotCardMore: 'So funktioniert’s',
     footerLink: 'Werben auf WindView',
   },
@@ -689,8 +690,8 @@ const it: Dict = {
     sampleLabel: 'Scheda di esempio', sampleKind: 'Scuola', sampleName: 'La tua scuola di kite', sampleText: 'Corsi per principianti, downwind e noleggio attrezzatura.', sampleOffer: '10% di sconto per chi arriva da WindView',
     launch: 'Stiamo partendo ora: condizioni speciali per i primi partner.',
     cta: 'Scrivici su WhatsApp', noContact: 'Presto potrai contattarci da qui.',
-    waMessage: (spot) => `Ciao! Mi interessa pubblicizzare la mia attività${spot ? ` allo spot ${spot}` : ''}.`,
-    spotCardEyebrow: 'Pubblicità qui', spotCardTitle: (n) => `La tua attività davanti a chi sta per uscire in acqua allo spot ${n}`,
+    waMessage: (spot) => `Ciao! Mi interessa pubblicizzare la mia attività${spot ? ` a ${spot}` : ''}.`,
+    spotCardEyebrow: 'Pubblicità qui', spotCardTitle: (n) => `La tua attività davanti a chi sta per uscire in acqua a ${n}`,
     spotCardText: 'Scuole di kite, alloggi, ristoranti, negozi e noleggi: chi apre questa pagina sta pianificando la prossima sessione. Sii la sua prima scelta.', spotCardCta: 'Voglio apparire qui', spotCardMore: 'Come funziona',
     footerLink: 'Pubblicità su WindView',
   },

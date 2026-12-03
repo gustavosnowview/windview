@@ -4,6 +4,7 @@ import { partnersFor, pick } from '@/lib/partners';
 import { getDict } from '@/lib/i18n/dict';
 import { href, type Locale } from '@/lib/i18n/locales';
 import { waChat } from '@/lib/contact';
+import { inPlacePt } from '@/lib/i18n/place-pt';
 import { WhatsAppIcon } from './Share';
 
 const initials = (name: string) =>
@@ -12,11 +13,12 @@ const initials = (name: string) =>
 export default function LocalPartners({ spotName, spotId, lang }: { spotName: string; spotId: string; lang: Locale }) {
   const t = getDict(lang);
   const list = partnersFor(spotId);
-  const advertiseHref = `${href(lang, { kind: 'advertise' })}?spot=${encodeURIComponent(spotName)}`;
-  const chat = waChat(t.advertise.waMessage(spotName));
+  const em = inPlacePt({ id: spotId, name: spotName });
+  const advertiseHref = `${href(lang, { kind: 'advertise' })}?spot=${encodeURIComponent(spotName)}&em=${encodeURIComponent(em)}`;
+  const chat = waChat(t.advertise.waMessage(spotName, em));
   return (
-    <section className="partners" aria-label={t.partners.title(spotName)}>
-      {list.length > 0 && <div className="head"><h2>{t.partners.title(spotName)}</h2></div>}
+    <section className="partners" aria-label={t.partners.title(spotName, em)}>
+      {list.length > 0 && <div className="head"><h2>{t.partners.title(spotName, em)}</h2></div>}
       {list.length > 0 && <div className="partner-grid">
         {list.map((p) => (
           <article key={p.id} className={`partner ${p.featured ? 'featured' : ''} ${p.photo ? 'has-photo' : ''}`}>
@@ -43,7 +45,7 @@ export default function LocalPartners({ spotName, spotId, lang }: { spotName: st
         </div>
         <div className="adv-text">
           <div className="adv-eyebrow">{t.advertise.spotCardEyebrow}</div>
-          <h2>{t.advertise.spotCardTitle(spotName)}</h2>
+          <h2>{t.advertise.spotCardTitle(spotName, em)}</h2>
           <p>{t.advertise.spotCardText}</p>
         </div>
         <div className="adv-buttons">
