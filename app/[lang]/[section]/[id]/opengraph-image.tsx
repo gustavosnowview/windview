@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { OgLogo } from '@/lib/og-logo';
+import { OgLogo, ogFonts } from '@/lib/og-logo';
 import { compassOf } from '@/lib/conditions';
 import { windColor } from '@/lib/scene';
 import { getSpot } from '@/lib/spots';
@@ -24,13 +24,13 @@ export default async function Image({ params }: { params: Promise<{ lang: string
   // Everything centered and kept in the middle third: chat apps crop the sides of the picture.
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, color: '#fff', textAlign: 'center', background: `linear-gradient(150deg, ${bg} 0%, #0A1E26 100%)` }}>
-        <OgLogo size={46} />
-        <div style={{ display: 'flex', fontSize: 84, lineHeight: 1 }}>{spot?.name ?? 'WindView'}</div>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, color: '#fff', textAlign: 'center', fontFamily: 'Archivo', background: `linear-gradient(150deg, ${bg} 0%, #0A1E26 100%)` }}>
+        <OgLogo size={50} />
+        <div style={{ display: 'flex', fontFamily: 'Archivo Display', fontWeight: 800, fontSize: 96, lineHeight: 1 }}>{spot?.name ?? 'WindView'}</div>
         {v ? (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
-              <span style={{ fontSize: 150, lineHeight: 0.9 }}>{Math.round(v.wind)}</span>
+              <span style={{ fontFamily: 'Archivo Display', fontWeight: 800, fontSize: 170, lineHeight: 0.9 }}>{Math.round(v.wind)}</span>
               <span style={{ fontSize: 48 }}>{t.common.kn}</span>
             </div>
             <div style={{ display: 'flex', fontSize: 40, opacity: 0.9 }}>{t.scene.windFrom(t.compassFull[compassOf(v.dir)])}</div>
@@ -38,6 +38,6 @@ export default async function Image({ params }: { params: Promise<{ lang: string
         ) : null}
       </div>
     ),
-    size,
+    { ...size, fonts: await ogFonts() },
   );
 }

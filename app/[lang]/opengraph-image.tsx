@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { OgLogo } from '@/lib/og-logo';
+import { OgLogo, ogFonts } from '@/lib/og-logo';
 
 // Preview image for shared links (WhatsApp, Instagram, X…) of the home and list pages.
 // Only the logo, centered: chat apps crop the sides (WhatsApp shows roughly the middle square).
@@ -11,9 +11,9 @@ export default async function Image() {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(150deg, #1B7F9E 0%, #0C3A4A 70%, #061318 100%)' }}>
-        <OgLogo size={130} />
+        <OgLogo size={150} />
       </div>
     ),
-    size,
+    { ...size, fonts: await ogFonts() },
   );
 }
