@@ -21,7 +21,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SPOTS_FILE = path.join(ROOT, 'data/spots.json');
 const OUT_FILE = path.join(ROOT, 'data/forecast.json');
 
-const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/$/, '');
+// KiteView's production project; only the secret key (to write) has to come from the environment.
+const SB_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://sgucsmncjevvtesnvolc.supabase.co').replace(/\/$/, '');
 const SB_SECRET = process.env.SUPABASE_SECRET_KEY || '';
 const USE_SUPABASE = Boolean(SB_URL && SB_SECRET);
 

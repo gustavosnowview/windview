@@ -39,16 +39,19 @@ Endereços inexistentes devolvem 404 (`proxy.ts`), e o site gera `sitemap.xml` e
 
 O KiteView usa **um projeto Supabase próprio**, separado do SnowView.
 
-1. Crie o projeto no Supabase e rode `supabase/schema.sql` no SQL Editor (cria a tabela `forecast_snapshot`).
-2. No GitHub, em Settings → Secrets and variables → Actions, crie `SUPABASE_URL` e `SUPABASE_SECRET_KEY`. A Action `.github/workflows/weather.yml` atualiza a previsão a cada 3 horas.
-3. Na Vercel, configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`.
+1. Projeto Supabase `kiteview` (organização Snowview), com a tabela criada por `supabase/schema.sql`. A URL e a chave pública (só leitura) ficam no código, em `lib/weather.ts`.
+2. No GitHub, em Settings → Secrets and variables → Actions, o segredo `SUPABASE_SECRET_KEY`. A Action `.github/workflows/weather.yml` atualiza a previsão a cada 3 horas.
+3. Na Vercel, basta importar o repositório; nenhuma variável é obrigatória.
+
+Para desenvolver lendo `data/forecast.json` em vez do Supabase, rode com `KITEVIEW_LOCAL=1`.
 
 ## Configuração
 
 Copie `.env.example` para `.env.local` e ajuste:
 
 - `NEXT_PUBLIC_SITE_URL`: endereço público do site (links canônicos e sitemap).
-- `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`: sem elas o site lê `data/forecast.json`.
+- `SUPABASE_SECRET_KEY`: só para gravar a previsão no Supabase pelo `npm run weather`; sem ela o script grava em `data/forecast.json`.
+- `KITEVIEW_LOCAL=1`: o site lê `data/forecast.json` em vez do Supabase.
 - `WEATHER_REFRESH_MINUTES`: intervalo do `weather:watch` (padrão 180).
 - `OPEN_METEO_API_KEY`: chave do plano comercial do Open-Meteo.
 

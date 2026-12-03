@@ -1,5 +1,5 @@
 # Updates the forecast snapshot (wind, waves, tide) in Supabase every 3 hours (and on demand from the Actions tab).
-# Needs repository secrets SUPABASE_URL and SUPABASE_SECRET_KEY
+# Needs the repository secret SUPABASE_SECRET_KEY (the project URL is in the script)
 # (GitHub → Settings → Secrets and variables → Actions). OPEN_METEO_API_KEY is optional.
 name: Atualizar previsão
 
@@ -30,8 +30,8 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           OPEN_METEO_API_KEY: ${{ secrets.OPEN_METEO_API_KEY }}
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
-            echo "::error::Faltam os segredos SUPABASE_URL e SUPABASE_SECRET_KEY no repositório."
+          if [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "::error::Falta o segredo SUPABASE_SECRET_KEY no repositório."
             exit 1
           fi
           node scripts/update-weather.mjs
