@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { partnersFor, pick } from '@/lib/partners';
 import { getDict } from '@/lib/i18n/dict';
 import { href, type Locale } from '@/lib/i18n/locales';
+import { waChat } from '@/lib/contact';
 import { WhatsAppIcon } from './Share';
 
 const initials = (name: string) =>
@@ -12,10 +13,11 @@ export default function LocalPartners({ spotName, spotId, lang }: { spotName: st
   const t = getDict(lang);
   const list = partnersFor(spotId);
   const advertiseHref = `${href(lang, { kind: 'advertise' })}?spot=${encodeURIComponent(spotName)}`;
+  const chat = waChat(t.advertise.waMessage(spotName));
   return (
     <section className="partners" aria-label={t.partners.title(spotName)}>
       {list.length > 0 && <div className="head"><h2>{t.partners.title(spotName)}</h2></div>}
-      <div className="partner-grid">
+      {list.length > 0 && <div className="partner-grid">
         {list.map((p) => (
           <article key={p.id} className={`partner ${p.featured ? 'featured' : ''} ${p.photo ? 'has-photo' : ''}`}>
             {p.photo
@@ -34,14 +36,21 @@ export default function LocalPartners({ spotName, spotId, lang }: { spotName: st
             </div>
           </article>
         ))}
-        <Link className="partner advertise" href={advertiseHref}>
-          <div className="p-body">
-            <b className="p-name">{t.advertise.spotCardTitle(spotName)}</b>
-            <span className="p-blurb">{t.advertise.spotCardText}</span>
-            <span className="p-more">{t.advertise.spotCardCta} →</span>
-          </div>
-        </Link>
-      </div>
+      </div>}
+      <aside className="adv-banner">
+        <div className="adv-icons" aria-hidden="true">
+          <span>🪁</span><span>🏨</span><span>🍽️</span><span>🛍️</span>
+        </div>
+        <div className="adv-text">
+          <div className="adv-eyebrow">{t.advertise.spotCardEyebrow}</div>
+          <h2>{t.advertise.spotCardTitle(spotName)}</h2>
+          <p>{t.advertise.spotCardText}</p>
+        </div>
+        <div className="adv-buttons">
+          {chat && <a className="btn wa big" href={chat} target="_blank" rel="noopener"><WhatsAppIcon />{t.advertise.spotCardCta}</a>}
+          <Link className="adv-more" href={advertiseHref}>{t.advertise.spotCardMore} →</Link>
+        </div>
+      </aside>
     </section>
   );
 }

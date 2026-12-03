@@ -229,14 +229,23 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .links li span { color: var(--muted); font-family: var(--f-data); font-size: 12px; overflow-wrap: anywhere; min-width: 0 }
 .check { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--good); font-weight: 600 }
 
+/* "advertise here" banner on every spot page */
+.adv-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; padding: 26px 28px; border-radius: 16px; color: #fff; background: linear-gradient(120deg, #0E6E8C 0%, #13506B 55%, #EE5A24 140%); box-shadow: 0 10px 30px rgba(10,30,40,.18) }
+.adv-icons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 30px; line-height: 1 }
+.adv-icons span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.14) }
+.adv-eyebrow { font-family: var(--f-data); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #FFD3BF }
+.adv-banner h2 { font-size: clamp(26px, 3.4vw, 38px); margin-top: 4px; color: #fff }
+.adv-banner p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.5; color: rgba(255,255,255,.88); max-width: 62ch }
+.adv-buttons { display: grid; gap: 10px; justify-items: center }
+.adv-more { color: #fff; font-weight: 600; font-size: 14px }
+@media (max-width: 760px) { .adv-banner { grid-template-columns: 1fr; padding: 22px 18px } .adv-icons { grid-template-columns: repeat(4, auto); justify-content: start } .adv-icons span { width: 44px; height: 44px; font-size: 24px } .adv-buttons { justify-items: start } }
+
 /* local partners and the advertise page */
 .partners { display: grid; gap: 14px; padding-top: 14px; border-top: 1px solid var(--line) }
 .partners .head h2 { font-size: 26px }
 .partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px }
 .partner { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); text-decoration: none }
 .partner.featured { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)) }
-.partner.advertise { grid-template-columns: 1fr; border-style: dashed; background: transparent }
-.partner.advertise:hover { border-color: var(--accent) }
 .p-logo { width: 64px; height: 64px; border-radius: 14px }
 .partner.has-photo { grid-template-columns: 1fr; padding: 0; overflow: hidden }
 .partner.has-photo .p-body { padding: 4px 16px 16px }

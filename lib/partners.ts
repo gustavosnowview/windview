@@ -4,7 +4,7 @@ import partners from '@/data/partners.json';
 import type { Locale } from './i18n/locales';
 
 type Text = Partial<Record<Locale, string>>;
-export type PartnerKind = 'school' | 'stay' | 'food' | 'rental';
+export type PartnerKind = 'school' | 'stay' | 'food' | 'rental' | 'shop';
 export type Partner = {
   id: string;
   /** spots where the card appears */
@@ -24,7 +24,7 @@ export type Partner = {
 };
 
 const PARTNERS = partners as Partner[];
-const KIND_ORDER: PartnerKind[] = ['school', 'rental', 'stay', 'food'];
+const KIND_ORDER: PartnerKind[] = ['school', 'rental', 'shop', 'stay', 'food'];
 
 /** Text in the visitor's language, falling back to English, then Portuguese. */
 export const pick = (t: Text | undefined, lang: Locale) => (t ? t[lang] ?? t.en ?? t.pt ?? '' : '');
