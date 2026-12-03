@@ -7,9 +7,9 @@ export const WhatsAppIcon = () => (
 );
 
 /** Opens WhatsApp with a ready message the visitor sends to any contact or group. */
-export function ShareWhatsApp({ text, label }: { text: string; label: string }) {
+export function ShareWhatsApp({ text, label, quiet = false }: { text: string; label: string; quiet?: boolean }) {
   return (
-    <a className="btn wa" href={waShare(text)} target="_blank" rel="noopener">
+    <a className={quiet ? 'share-link' : 'btn wa'} href={waShare(text)} target="_blank" rel="noopener">
       <WhatsAppIcon />{label}
     </a>
   );

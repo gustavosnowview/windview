@@ -67,7 +67,7 @@ export type Dict = {
     spotCardEyebrow: string; spotCardTitle: Fn2; spotCardText: string; spotCardCta: string; spotCardMore: string; footerLink: string;
   };
   partners: { label: string; title: Fn2; kinds: Record<PartnerKind, string>; whatsapp: string; site: string };
-  share: { button: string; home: Fn1; spot: (name: string, wind: string, url: string) => string };
+  share: { button: string; invite: string; home: Fn1; spot: (name: string, wind: string, url: string) => string };
   updated: Fn1;
   search: { eyebrow: string; results: (n: number, q: string) => string; empty: string };
   favorites: { eyebrow: string; title: string; lede: string; empty: string };
@@ -163,7 +163,7 @@ const pt: Dict = {
   },
   partners: { label: 'Parceiro', title: (_n, em) => `Onde ficar, comer e aprender ${em}`, kinds: { school: 'Escola', stay: 'Hospedagem', food: 'Restaurante', rental: 'Aluguel', shop: 'Loja' }, whatsapp: 'WhatsApp', site: 'Site' },
   share: {
-    button: 'Compartilhar no WhatsApp',
+    button: 'Compartilhar no WhatsApp', invite: 'Compartilhe o WindView com um amigo',
     home: (url) => `Vento, ondas e maré agora nos spots de kite do mundo: ${url}`,
     spot: (n, w, url) => `${n} agora: ${w}. Previsão hora a hora e maré no WindView: ${url}`,
   },
@@ -270,7 +270,7 @@ const en: Dict = {
   },
   partners: { label: 'Partner', title: (n) => `Where to stay, eat and learn in ${n}`, kinds: { school: 'School', stay: 'Stay', food: 'Restaurant', rental: 'Rental', shop: 'Shop' }, whatsapp: 'WhatsApp', site: 'Website' },
   share: {
-    button: 'Share on WhatsApp',
+    button: 'Share on WhatsApp', invite: 'Share WindView with a friend',
     home: (url) => `Live wind, waves and tide at kite spots worldwide: ${url}`,
     spot: (n, w, url) => `${n} right now: ${w}. Hourly forecast and tide on WindView: ${url}`,
   },
@@ -377,7 +377,7 @@ const es: Dict = {
   },
   partners: { label: 'Socio', title: (n) => `Dónde alojarse, comer y aprender en ${n}`, kinds: { school: 'Escuela', stay: 'Alojamiento', food: 'Restaurante', rental: 'Alquiler', shop: 'Tienda' }, whatsapp: 'WhatsApp', site: 'Web' },
   share: {
-    button: 'Compartir por WhatsApp',
+    button: 'Compartir por WhatsApp', invite: 'Comparte WindView con un amigo',
     home: (url) => `Viento, olas y marea en directo en los spots de kite del mundo: ${url}`,
     spot: (n, w, url) => `${n} ahora: ${w}. Pronóstico por horas y marea en WindView: ${url}`,
   },
@@ -484,7 +484,7 @@ const fr: Dict = {
   },
   partners: { label: 'Partenaire', title: (n) => `Où dormir, manger et apprendre à ${n}`, kinds: { school: 'École', stay: 'Hébergement', food: 'Restaurant', rental: 'Location', shop: 'Boutique' }, whatsapp: 'WhatsApp', site: 'Site web' },
   share: {
-    button: 'Partager sur WhatsApp',
+    button: 'Partager sur WhatsApp', invite: 'Partagez WindView avec un ami',
     home: (url) => `Vent, vagues et marée en direct sur les spots de kite du monde entier : ${url}`,
     spot: (n, w, url) => `${n} en ce moment : ${w}. Prévisions heure par heure et marée sur WindView : ${url}`,
   },
@@ -591,7 +591,7 @@ const de: Dict = {
   },
   partners: { label: 'Partner', title: (n) => `Übernachten, essen und lernen in ${n}`, kinds: { school: 'Schule', stay: 'Unterkunft', food: 'Restaurant', rental: 'Verleih', shop: 'Shop' }, whatsapp: 'WhatsApp', site: 'Website' },
   share: {
-    button: 'Per WhatsApp teilen',
+    button: 'Per WhatsApp teilen', invite: 'Teile WindView mit Freunden',
     home: (url) => `Wind, Wellen und Gezeiten live an Kitespots weltweit: ${url}`,
     spot: (n, w, url) => `${n} gerade: ${w}. Stündliche Vorhersage und Gezeiten auf WindView: ${url}`,
   },
@@ -698,7 +698,7 @@ const it: Dict = {
   },
   partners: { label: 'Partner', title: (n) => `Dove dormire, mangiare e imparare a ${n}`, kinds: { school: 'Scuola', stay: 'Alloggio', food: 'Ristorante', rental: 'Noleggio', shop: 'Negozio' }, whatsapp: 'WhatsApp', site: 'Sito web' },
   share: {
-    button: 'Condividi su WhatsApp',
+    button: 'Condividi su WhatsApp', invite: 'Condividi WindView con un amico',
     home: (url) => `Vento, onde e marea in diretta negli spot di kite di tutto il mondo: ${url}`,
     spot: (n, w, url) => `${n} adesso: ${w}. Previsioni ora per ora e marea su WindView: ${url}`,
   },
@@ -805,7 +805,7 @@ const ja: Dict = {
   },
   partners: { label: 'パートナー', title: (n) => `${n}の宿・食事・スクール`, kinds: { school: 'スクール', stay: '宿泊', food: 'レストラン', rental: 'レンタル', shop: 'ショップ' }, whatsapp: 'WhatsApp', site: 'ウェブサイト' },
   share: {
-    button: 'WhatsAppで共有',
+    button: 'WhatsAppで共有', invite: '友だちにWindViewをシェア',
     home: (url) => `世界のカイトスポットの風・波・潮をリアルタイムで：${url}`,
     spot: (n, w, url) => `${n}の現在の風：${w}。1時間ごとの予報と潮はWindViewで：${url}`,
   },

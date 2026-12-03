@@ -43,7 +43,7 @@ async function Overview({ lang }: { lang: Locale }) {
           <h1>{t.home.title}</h1>
           <p className="lede">{t.home.lede}</p>
           <p className="note" style={{ marginTop: 6 }}><Updated at={fetchedAt} lang={lang} /></p>
-          <div style={{ marginTop: 14 }}><ShareWhatsApp label={t.share.button} text={t.share.home(`${SITE_URL}${href(lang, { kind: 'home' })}`)} /></div>
+          <div style={{ marginTop: 10 }}><ShareWhatsApp quiet label={t.share.invite} text={t.share.home(`${SITE_URL}${href(lang, { kind: 'home' })}`)} /></div>
         </div>
         <div className="conts">
           {CONTINENTS.map((c) => {
