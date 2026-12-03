@@ -106,7 +106,7 @@ export function Scene({ r, lang, big = false }: { r: SpotView; lang: Locale; big
       <span className="dir-pill">{t.scene.windFrom(t.compassFull[compassOf(r.dir)])} · {deg(r.dir)}</span>
       <div className="osd" aria-hidden="true">
         <span className="tr num"><WeatherIcon mood={mood} />{r.time.slice(11, 16)}</span>
-        <span className="bl num">{deg(r.temp)}C{r.sst != null ? ` · ${t.detail.water.toUpperCase()} ${deg(r.sst)}C` : ''}</span>
+        <span className="bl num">{deg(r.temp)}C{big && r.sst != null ? ` · ${t.detail.water.toUpperCase()} ${deg(r.sst)}C` : ''}</span>
         {big && <span className="br">{t.wmo[r.code] || ''}</span>}
       </div>
     </div>
