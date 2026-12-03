@@ -115,7 +115,8 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .lp .osd { position: absolute; inset: 0; pointer-events: none; z-index: 3; color: #fff; font-family: var(--f-data); font-size: 11px; letter-spacing: .04em; text-shadow: 0 1px 2px rgba(0,0,0,.5) }
 .lp.big .osd { font-size: 12.5px }
 @media (prefers-reduced-motion: reduce) { .lp .streaks { animation: none !important } }
-.osd .tr { position: absolute; right: 10px; top: 8px; display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.3); padding: 3px 8px 3px 6px; border-radius: 999px }
+.osd .tr { position: absolute; right: 10px; top: 8px; display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,.45); padding: 3px 9px 3px 6px; border-radius: 999px }
+.osd .tr svg { filter: drop-shadow(0 0 1px rgba(0,0,0,.35)) }
 .osd .bl { position: absolute; left: 10px; top: 46px }
 .card .osd .bl { left: auto; right: 10px; top: 36px }
 .osd .br { position: absolute; right: 10px; bottom: 12px; background: rgba(0,0,0,.4); padding: 2px 8px; border-radius: 4px }

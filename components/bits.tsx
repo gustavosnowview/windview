@@ -47,18 +47,35 @@ export function Arrow({ dir, size = 14 }: { dir: number; size?: number }) {
   );
 }
 
-/** Small weather icon for the panel corner. */
+/** Small colored weather icon for the panel corner. */
 export function WeatherIcon({ mood }: { mood: Mood }) {
-  const p = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  const cloud = <path {...p} d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z" />;
+  const line = { strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const cloud = (fill: string) => (
+    <path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z" fill={fill} stroke={fill} {...line} />
+  );
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-      {mood === 'sun' && <><circle {...p} cx="12" cy="12" r="4.5" /><path {...p} d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></>}
-      {mood === 'night' && <path {...p} d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />}
-      {mood === 'cloud' && cloud}
-      {mood === 'fog' && <path {...p} d="M4 9h16M3 13h18M5 17h14" />}
-      {mood === 'rain' && <>{cloud}<path {...p} d="M9 20.5l-1 2M13 20.5l-1 2M17 20.5l-1 2" transform="translate(0 -1.5)" /></>}
-      {mood === 'storm' && <>{cloud}<path {...p} d="M12.5 15 10 19h4l-2.5 4" transform="translate(0 -1)" /></>}
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      {mood === 'sun' && (
+        <>
+          <circle cx="12" cy="12" r="5" fill="#FFC83D" />
+          <path d="M12 1.5v2.6M12 19.9v2.6M1.5 12h2.6M19.9 12h2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="#FFC83D" {...line} />
+        </>
+      )}
+      {mood === 'night' && <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="#FFE7A3" />}
+      {mood === 'cloud' && cloud('#F1F5F9')}
+      {mood === 'fog' && <path d="M4 8h16M3 12h18M5 16h14M7 20h10" stroke="#D5DEE6" {...line} />}
+      {mood === 'rain' && (
+        <g transform="translate(0 -2)">
+          {cloud('#E2E8F0')}
+          <path d="M8.5 20.5l-1 2.5M12.5 20.5l-1 2.5M16.5 20.5l-1 2.5" stroke="#5CB8FF" {...line} />
+        </g>
+      )}
+      {mood === 'storm' && (
+        <g transform="translate(0 -2)">
+          {cloud('#B8C2CC')}
+          <path d="M13 14.5 10 19.5h4l-2.5 5" fill="none" stroke="#FFD43B" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
     </svg>
   );
 }
