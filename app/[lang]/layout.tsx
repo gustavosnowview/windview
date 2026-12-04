@@ -4,6 +4,8 @@ import { Suspense } from 'react';
 import SiteHeader from '@/components/SiteHeader';
 import { LangProvider } from '@/components/I18n';
 import { SPOTS, SITE_URL } from '@/lib/spots';
+import { INSTAGRAM } from '@/lib/contact';
+import { InstagramIcon } from '@/components/Share';
 import { getDict } from '@/lib/i18n/dict';
 import { href, LOCALE_TAG, LOCALES, OG_LOCALE } from '@/lib/i18n/locales';
 import Link from 'next/link';
@@ -57,6 +59,9 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
               <span>{t.data}</span>
               <span>{t.safety}</span>
               <span><Link href={href(lang, { kind: 'advertise' })}>{getDict(lang).advertise.footerLink}</Link></span>
+              <a className="insta" href={`https://www.instagram.com/${INSTAGRAM}/`} target="_blank" rel="noopener">
+                <InstagramIcon /> {t.follow} <b>@{INSTAGRAM}</b>
+              </a>
             </div>
           </footer>
         </LangProvider>

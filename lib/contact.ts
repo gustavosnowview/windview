@@ -7,3 +7,6 @@ export const waChat = (text: string) => (WHATSAPP_NUMBER ? `https://wa.me/${WHAT
 
 /** wa.me link that lets the visitor pick any contact and share a message. */
 export const waShare = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+
+/** WindView on Instagram (handle without @). */
+export const INSTAGRAM = 'windviewapp';

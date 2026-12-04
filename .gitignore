@@ -43,3 +43,6 @@ next-env.d.ts
 data/forecast.json
 data/forecast.json.tmp
 .claude/
+
+# Instagram images made for the WindView profile (not part of the site)
+/instagram/

@@ -72,7 +72,7 @@ export type Dict = {
   search: { eyebrow: string; results: (n: number, q: string) => string; empty: string };
   favorites: { eyebrow: string; title: string; lede: string; empty: string };
   notFound: { eyebrow: string; title: string; lede: string; cta: string };
-  footer: { data: string; safety: string };
+  footer: { data: string; safety: string; follow: string };
   /** windFrom(compassFull[x]): "Vento leste", "East wind", "Ostwind"… (the direction it blows FROM) */
   scene: { local: string; windFrom: Fn1 };
   wmo: Record<number, string>;
@@ -174,6 +174,7 @@ const pt: Dict = {
   footer: {
     data: 'Vento: Open-Meteo. Ondas, temperatura da água e maré: Open-Meteo Marine. Os valores vêm de modelos de previsão, não de estações no spot.',
     safety: 'Kitesurf, windsurf e wingfoil têm riscos. Confira as condições no local, respeite as regras do spot e nunca veleje sozinho com vento terral.',
+    follow: 'Siga o WindView no Instagram',
   },
   scene: { local: 'LOCAL', windFrom: (d) => `Vento ${d.toLowerCase()}` },
   wmo: {
@@ -281,6 +282,7 @@ const en: Dict = {
   footer: {
     data: 'Wind: Open-Meteo. Waves, water temperature and tide: Open-Meteo Marine. Values come from forecast models, not from stations at the spot.',
     safety: 'Kitesurfing, windsurfing and wingfoiling are risky. Check conditions on site, follow local rules and never ride alone in offshore wind.',
+    follow: 'Follow WindView on Instagram',
   },
   scene: { local: 'LOCAL', windFrom: (d) => `${d} wind` },
   wmo: {
@@ -388,6 +390,7 @@ const es: Dict = {
   footer: {
     data: 'Viento: Open-Meteo. Olas, temperatura del agua y marea: Open-Meteo Marine. Los valores proceden de modelos de previsión, no de estaciones en el spot.',
     safety: 'El kitesurf, el windsurf y el wingfoil tienen riesgos. Comprueba las condiciones in situ, respeta las normas locales y nunca navegues solo con viento terral.',
+    follow: 'Sigue a WindView en Instagram',
   },
   scene: { local: 'LOCAL', windFrom: (d) => `Viento del ${d.toLowerCase()}` },
   wmo: {
@@ -495,6 +498,7 @@ const fr: Dict = {
   footer: {
     data: 'Vent : Open-Meteo. Vagues, température de l’eau et marée : Open-Meteo Marine. Les valeurs proviennent de modèles de prévision, pas de stations sur le spot.',
     safety: 'Le kitesurf, le windsurf et le wingfoil comportent des risques. Vérifiez les conditions sur place, respectez les règles locales et ne naviguez jamais seul par vent de terre.',
+    follow: 'Suivez WindView sur Instagram',
   },
   scene: { local: 'LOCAL', windFrom: (d) => (/^[EO]/.test(d) ? `Vent d’${d.toLowerCase()}` : d.includes('-') ? `Vent de ${d.toLowerCase()}` : `Vent du ${d.toLowerCase()}`) },
   wmo: {
@@ -602,6 +606,7 @@ const de: Dict = {
   footer: {
     data: 'Wind: Open-Meteo. Wellen, Wassertemperatur und Gezeiten: Open-Meteo Marine. Die Werte stammen aus Vorhersagemodellen, nicht von Messstationen am Spot.',
     safety: 'Kitesurfen, Windsurfen und Wingfoilen sind mit Risiken verbunden. Prüfe die Bedingungen vor Ort, halte dich an die lokalen Regeln und fahr nie allein bei ablandigem Wind.',
+    follow: 'Folge WindView auf Instagram',
   },
   scene: { local: 'ORTSZEIT', windFrom: (d) => `${d}wind` },
   wmo: {
@@ -709,6 +714,7 @@ const it: Dict = {
   footer: {
     data: 'Vento: Open-Meteo. Onde, temperatura dell’acqua e marea: Open-Meteo Marine. I valori provengono da modelli di previsione, non da stazioni sullo spot.',
     safety: 'Kitesurf, windsurf e wingfoil comportano rischi. Verifica le condizioni sul posto, rispetta le regole locali e non uscire mai da solo con vento da terra.',
+    follow: 'Segui WindView su Instagram',
   },
   scene: { local: 'LOCALE', windFrom: (d) => `Vento da ${d.toLowerCase()}` },
   wmo: {
@@ -816,6 +822,7 @@ const ja: Dict = {
   footer: {
     data: '風：Open-Meteo。波、水温、潮：Open-Meteo Marine。数値は予報モデルによるもので、スポットの観測所のデータではありません。',
     safety: 'カイトサーフィン、ウインドサーフィン、ウイングフォイルには危険が伴います。現地でコンディションを確認し、ローカルルールを守り、オフショアの風のときは決して一人で乗らないでください。',
+    follow: 'InstagramでWindViewをフォロー',
   },
   scene: { local: '現地', windFrom: (d) => `${d}の風` },
   wmo: {
