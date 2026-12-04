@@ -20,7 +20,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,4 +36,14 @@ jobs:
             echo "::error::Falta o segredo SUPABASE_SECRET_KEY no repositório."
             exit 1
           fi
-          node scripts/update-weather.mjs
+          # Open-Meteo sometimes refuses the free requests for a while; try again 8 minutes later
+          # (up to 3 attempts) instead of leaving the forecast 3 hours behind.
+          for attempt in 1 2 3; do
+            node scripts/update-weather.mjs && exit 0
+            if [ "$attempt" -lt 3 ]; then
+              echo "::warning::Tentativa $attempt falhou; tentando de novo em 8 minutos."
+              sleep 480
+            fi
+          done
+          echo "::error::As 3 tentativas falharam; o site segue com a previsão anterior."
+          exit 1
