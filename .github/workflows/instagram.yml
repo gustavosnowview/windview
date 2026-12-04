@@ -1,0 +1,64 @@
+# Posts to Instagram (@windviewapp) from the live forecast — see scripts/instagram/post.mjs.
+#   Daily 14:05 Brasília (17:05 UTC): reel "Windiest spots right now" + Brazil's peak wind today.
+#   Friday 08:05 Brasília (11:05 UTC): carousel "Windy weekend" (Brazil and the world).
+# Manual runs (Actions tab → Postar no Instagram → Run workflow) default to a dry run: the media is
+# built and uploaded and the caption printed in the log, but nothing is posted.
+# Needs the repository secrets SUPABASE_SECRET_KEY and IG_ACCESS_TOKEN. Until IG_ACCESS_TOKEN
+# exists, scheduled runs skip quietly instead of failing.
+name: Postar no Instagram
+
+on:
+  schedule:
+    - cron: '5 17 * * *'
+    - cron: '5 11 * * 5'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'O que postar'
+        type: choice
+        options: [reel, weekend]
+        default: reel
+      dry:
+        description: 'Só testar (gera e mostra, mas não posta)'
+        type: boolean
+        default: true
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KIND: ${{ github.event_name == 'workflow_dispatch' && inputs.kind || (github.event.schedule == '5 11 * * 5' && 'weekend' || 'reel') }}
+      DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && '--dry' || '' }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - name: Conferir segredos
+        id: check
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ] && [ -z "$DRY" ]; then
+            echo "::notice::IG_ACCESS_TOKEN ainda não configurado; nada foi postado."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != '1'
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip != '1'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependências e ffmpeg
+        if: steps.check.outputs.skip != '1'
+        run: |
+          npm ci --no-audit --no-fund
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Gerar e postar
+        if: steps.check.outputs.skip != '1'
+        run: node --no-warnings scripts/instagram/post.mjs "$KIND" $DRY
