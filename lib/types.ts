@@ -43,7 +43,7 @@ export type Forecast = {
   w: number[];
   /** gusts, knots */
   g: number[];
-  /** lowest and highest wind among the weather models (without the most extreme one each side), knots */
+  /** lowest and highest wind among the weather models, knots */
   wl?: number[];
   wh?: number[];
   /** wind direction, degrees it blows FROM */

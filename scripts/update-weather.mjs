@@ -16,7 +16,7 @@
 // when most models really rain (one model drizzling 0.1 mm under a clear sky is not "drizzle").
 //
 // Free Open-Meteo: 600 calls per minute and 10,000 per day, non-commercial use only. Counting the
-// worst case (each model = one call per spot), a run costs ~277 × 6 + the marine data, so the
+// worst case (each model = one call per spot), a run costs ~277 × 4 + the marine data, so the
 // GitHub Action runs 4 times a day (models themselves update 4 times a day). Batches are spaced
 // out; spots whose batch fails keep their previous forecast so a bad run never empties the site.
 import { readFile, writeFile, rename } from 'node:fs/promises';
@@ -77,7 +77,9 @@ const KEEP_BEFORE = 1;
 const KEEP_HOURS = 104;
 const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,temperature_2m,is_day,precipitation,cloud_cover';
 // Global models with their regional high-resolution versions where they exist ("seamless").
-const MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'gem_seamless'];
+// Four models keep a run within the free daily quota with room to spare (six hit the limit on a busy day).
+// UK Met Office and Météo-France were the closest at Preá; ECMWF and GFS (with HRRR in the US) cover the rest.
+const MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'ukmo_seamless', 'meteofrance_seamless'];
 const RAIN_MM = 0.2; // below this in an hour, the sky decides the icon, not a trace of model rain
 const MARINE_HOURLY = 'wave_height,wave_period,wave_direction,sea_level_height_msl';
 
@@ -135,9 +137,10 @@ function blend(x) {
   for (let i = 0; i < h.time.length; i++) {
     const ws = at(W, i).filter((v) => v != null).sort((a, b) => a - b);
     out.w.push(median(ws));
-    // Spread without the single most extreme model on each side (when there are enough models).
-    out.wl.push(ws.length ? ws[ws.length >= 4 ? 1 : 0] : null);
-    out.wh.push(ws.length ? ws[ws.length - (ws.length >= 4 ? 2 : 1)] : null);
+    // Spread between the models (dropping the single most extreme one each side only with 5 or more).
+    const trim = ws.length >= 5 ? 1 : 0;
+    out.wl.push(ws.length ? ws[trim] : null);
+    out.wh.push(ws.length ? ws[ws.length - 1 - trim] : null);
     out.g.push(median(at(G, i)));
     let u = 0, v = 0;
     for (const [sp, dir] of D) {
