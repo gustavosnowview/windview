@@ -39,7 +39,7 @@ export type Dict = {
   quality: Record<QualityKey, string>;
   detail: {
     crumbsAria: string; sceneNote: Fn1; mapLink: string;
-    nowTitle: string; from: Fn1; gusts: Fn1; air: string; water: string; waves: string; wavesValue: Fn2; flat: string;
+    nowTitle: string; from: Fn1; gusts: Fn1; spread: Fn2; air: string; water: string; waves: string; wavesValue: Fn2; flat: string;
     dirFit: Record<SpotView['dirFit'], string>;
     kiteSize: string; kiteSizeNote: string;
     tideTitle: string; tideRising: string; tideFalling: string; tideHigh: string; tideLow: string; tideRange: Fn1; tideNote: string; noTide: string;
@@ -116,7 +116,7 @@ const pt: Dict = {
   quality: { epic: 'Épico', good: 'Bom', fair: 'Regular', poor: 'Fraco', storm: 'Perigoso' },
   detail: {
     crumbsAria: 'Você está em', sceneNote: (t) => `Ilustração das condições das ${t} (hora local): a cor mostra a força do vento e a seta, para onde ele sopra.`, mapLink: 'Ver no mapa',
-    nowTitle: 'Agora no spot', from: (d) => `de ${d}`, gusts: (g) => `rajadas de ${g}`, air: 'Ar', water: 'Água', waves: 'Ondas', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Mar flat',
+    nowTitle: 'Agora no spot', from: (d) => `de ${d}`, gusts: (g) => `rajadas de ${g}`, spread: (a, b) => `modelos: ${a}–${b} nós`, air: 'Ar', water: 'Água', waves: 'Ondas', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Mar flat',
     dirFit: { good: 'Direção boa para o spot', ok: 'Direção aceitável', bad: 'Direção ruim para o spot', unknown: 'Direção' },
     kiteSize: 'Pipa sugerida', kiteSizeNote: 'Para quem pesa 75 kg, com pipa de freestyle. Mais leve, uma pipa menor; mais pesado, maior.',
     tideTitle: 'Maré', tideRising: 'Enchendo', tideFalling: 'Vazando', tideHigh: 'Maré alta', tideLow: 'Maré baixa', tideRange: (x) => `amplitude de ${x} nas próximas 24 h`,
@@ -224,7 +224,7 @@ const en: Dict = {
   quality: { epic: 'Epic', good: 'Good', fair: 'Fair', poor: 'Poor', storm: 'Dangerous' },
   detail: {
     crumbsAria: 'You are here', sceneNote: (t) => `Illustration of conditions at ${t} (local time): the color shows wind strength and the arrow shows where it’s blowing.`, mapLink: 'View on map',
-    nowTitle: 'At the spot now', from: (d) => `from ${d}`, gusts: (g) => `gusts ${g}`, air: 'Air', water: 'Water', waves: 'Waves', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Flat water',
+    nowTitle: 'At the spot now', from: (d) => `from ${d}`, gusts: (g) => `gusts ${g}`, spread: (a, b) => `models: ${a}–${b} kn`, air: 'Air', water: 'Water', waves: 'Waves', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Flat water',
     dirFit: { good: 'Good direction for this spot', ok: 'Workable direction', bad: 'Poor direction for this spot', unknown: 'Direction' },
     kiteSize: 'Suggested kite', kiteSizeNote: 'For a 75 kg rider on a freestyle kite. Lighter riders go smaller, heavier riders bigger.',
     tideTitle: 'Tide', tideRising: 'Rising', tideFalling: 'Falling', tideHigh: 'High', tideLow: 'Low', tideRange: (x) => `${x} range over the next 24 h`,
@@ -332,7 +332,7 @@ const es: Dict = {
   quality: { epic: 'Épico', good: 'Bueno', fair: 'Regular', poor: 'Flojo', storm: 'Peligroso' },
   detail: {
     crumbsAria: 'Estás aquí', sceneNote: (t) => `Ilustración de las condiciones a las ${t} (hora local): el color indica la fuerza del viento y la flecha, hacia dónde sopla.`, mapLink: 'Ver en el mapa',
-    nowTitle: 'Ahora en el spot', from: (d) => `del ${d}`, gusts: (g) => `rachas de ${g}`, air: 'Aire', water: 'Agua', waves: 'Olas', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Agua plana',
+    nowTitle: 'Ahora en el spot', from: (d) => `del ${d}`, gusts: (g) => `rachas de ${g}`, spread: (a, b) => `modelos: ${a}–${b} nudos`, air: 'Aire', water: 'Agua', waves: 'Olas', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Agua plana',
     dirFit: { good: 'Buena dirección para el spot', ok: 'Dirección aceptable', bad: 'Mala dirección para el spot', unknown: 'Dirección' },
     kiteSize: 'Kite recomendado', kiteSizeNote: 'Para un rider de 75 kg con kite de freestyle. Si pesas menos, un kite más pequeño; si pesas más, uno más grande.',
     tideTitle: 'Marea', tideRising: 'Subiendo', tideFalling: 'Bajando', tideHigh: 'Pleamar', tideLow: 'Bajamar', tideRange: (x) => `amplitud de ${x} en las próximas 24 h`,
@@ -440,7 +440,7 @@ const fr: Dict = {
   quality: { epic: 'Épique', good: 'Bon', fair: 'Moyen', poor: 'Faible', storm: 'Dangereux' },
   detail: {
     crumbsAria: 'Vous êtes ici', sceneNote: (t) => `Illustration des conditions à ${t} (heure locale) : la couleur indique la force du vent et la flèche, sa direction.`, mapLink: 'Voir sur la carte',
-    nowTitle: 'En ce moment sur le spot', from: (d) => `de ${d}`, gusts: (g) => `rafales à ${g}`, air: 'Air', water: 'Eau', waves: 'Vagues', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Plan d’eau plat',
+    nowTitle: 'En ce moment sur le spot', from: (d) => `de ${d}`, gusts: (g) => `rafales à ${g}`, spread: (a, b) => `modèles : ${a}–${b} nœuds`, air: 'Air', water: 'Eau', waves: 'Vagues', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Plan d’eau plat',
     dirFit: { good: 'Bonne orientation pour le spot', ok: 'Orientation correcte', bad: 'Mauvaise orientation pour le spot', unknown: 'Direction' },
     kiteSize: 'Aile conseillée', kiteSizeNote: 'Pour un rider de 75 kg avec une aile freestyle. Plus léger, une aile plus petite ; plus lourd, une plus grande.',
     tideTitle: 'Marée', tideRising: 'Montante', tideFalling: 'Descendante', tideHigh: 'Pleine mer', tideLow: 'Basse mer', tideRange: (x) => `marnage de ${x} sur les prochaines 24 h`,
@@ -548,7 +548,7 @@ const de: Dict = {
   quality: { epic: 'Episch', good: 'Gut', fair: 'Mäßig', poor: 'Schwach', storm: 'Gefährlich' },
   detail: {
     crumbsAria: 'Du bist hier', sceneNote: (t) => `Illustration der Bedingungen um ${t} (Ortszeit): Die Farbe zeigt die Windstärke, der Pfeil, wohin der Wind weht.`, mapLink: 'Auf der Karte ansehen',
-    nowTitle: 'Jetzt am Spot', from: (d) => `aus ${d}`, gusts: (g) => `Böen ${g}`, air: 'Luft', water: 'Wasser', waves: 'Wellen', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Flachwasser',
+    nowTitle: 'Jetzt am Spot', from: (d) => `aus ${d}`, gusts: (g) => `Böen ${g}`, spread: (a, b) => `Modelle: ${a}–${b} kn`, air: 'Luft', water: 'Wasser', waves: 'Wellen', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Flachwasser',
     dirFit: { good: 'Gute Richtung für den Spot', ok: 'Brauchbare Richtung', bad: 'Schlechte Richtung für den Spot', unknown: 'Richtung' },
     kiteSize: 'Empfohlener Kite', kiteSizeNote: 'Für 75 kg Körpergewicht mit einem Freestyle-Kite. Leichtere Rider nehmen einen kleineren, schwerere einen größeren.',
     tideTitle: 'Gezeiten', tideRising: 'Steigend', tideFalling: 'Fallend', tideHigh: 'Hochwasser', tideLow: 'Niedrigwasser', tideRange: (x) => `Tidenhub ${x} in den nächsten 24 h`,
@@ -656,7 +656,7 @@ const it: Dict = {
   quality: { epic: 'Epico', good: 'Buono', fair: 'Discreto', poor: 'Scarso', storm: 'Pericoloso' },
   detail: {
     crumbsAria: 'Ti trovi qui', sceneNote: (t) => `Illustrazione delle condizioni alle ${t} (ora locale): il colore indica l’intensità del vento e la freccia dove soffia.`, mapLink: 'Vedi sulla mappa',
-    nowTitle: 'Adesso allo spot', from: (d) => `da ${d}`, gusts: (g) => `raffiche a ${g}`, air: 'Aria', water: 'Acqua', waves: 'Onde', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Acqua piatta',
+    nowTitle: 'Adesso allo spot', from: (d) => `da ${d}`, gusts: (g) => `raffiche a ${g}`, spread: (a, b) => `modelli: ${a}–${b} nodi`, air: 'Aria', water: 'Acqua', waves: 'Onde', wavesValue: (h, p) => `${h} · ${p}`, flat: 'Acqua piatta',
     dirFit: { good: 'Direzione buona per lo spot', ok: 'Direzione accettabile', bad: 'Direzione sfavorevole per lo spot', unknown: 'Direzione' },
     kiteSize: 'Kite consigliato', kiteSizeNote: 'Per un rider di 75 kg con un kite da freestyle. Se pesi meno, un kite più piccolo; se pesi di più, uno più grande.',
     tideTitle: 'Marea', tideRising: 'Crescente', tideFalling: 'Calante', tideHigh: 'Alta marea', tideLow: 'Bassa marea', tideRange: (x) => `escursione di ${x} nelle prossime 24 h`,
@@ -764,7 +764,7 @@ const ja: Dict = {
   quality: { epic: '最高', good: '良い', fair: 'まずまず', poor: 'いまいち', storm: '危険' },
   detail: {
     crumbsAria: '現在地', sceneNote: (t) => `${t}（現地時間）のコンディションのイメージ：色は風の強さ、矢印は風の吹く方向を示します。`, mapLink: '地図で見る',
-    nowTitle: '現在のスポット', from: (d) => `${d}の風`, gusts: (g) => `突風 ${g}`, air: '気温', water: '水温', waves: '波', wavesValue: (h, p) => `${h} · ${p}`, flat: 'フラット',
+    nowTitle: '現在のスポット', from: (d) => `${d}の風`, gusts: (g) => `突風 ${g}`, spread: (a, b) => `モデル: ${a}〜${b}ノット`, air: '気温', water: '水温', waves: '波', wavesValue: (h, p) => `${h} · ${p}`, flat: 'フラット',
     dirFit: { good: 'このスポットに良い風向', ok: '乗れる風向', bad: 'このスポットに向かない風向', unknown: '風向' },
     kiteSize: 'おすすめのカイト', kiteSizeNote: '体重75kgのライダーがフリースタイルカイトを使う場合。軽い人は小さめ、重い人は大きめを。',
     tideTitle: '潮', tideRising: '上げ潮', tideFalling: '下げ潮', tideHigh: '満潮', tideLow: '干潮', tideRange: (x) => `今後24時間の潮位差 ${x}`,

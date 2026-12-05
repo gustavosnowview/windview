@@ -10,8 +10,14 @@
 //   npm run weather          one update
 //   npm run weather:watch    update now and then every WEATHER_REFRESH_MINUTES (default 180)
 //
-// Free Open-Meteo: ~600 location-calls per minute and ~10,000 per day, non-commercial use only.
-// Each spot costs one call for wind and, at the sea, one for the marine data. Batches are spaced
+// Wind is a blend of several global models (see MODELS): one model alone was often far off at
+// some coasts (e.g. 16 kn forecast at Preá on a 20–22 kn afternoon, while other models had it right).
+// We keep the median, the spread between models (wl/wh) and a weather icon that only shows rain
+// when most models really rain (one model drizzling 0.1 mm under a clear sky is not "drizzle").
+//
+// Free Open-Meteo: 600 calls per minute and 10,000 per day, non-commercial use only. Counting the
+// worst case (each model = one call per spot), a run costs ~277 × 6 + the marine data, so the
+// GitHub Action runs 4 times a day (models themselves update 4 times a day). Batches are spaced
 // out; spots whose batch fails keep their previous forecast so a bad run never empties the site.
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -62,13 +68,16 @@ async function save(out) {
 const API_KEY = process.env.OPEN_METEO_API_KEY || '';
 const WIND_URL = API_KEY ? 'https://customer-api.open-meteo.com/v1/forecast' : 'https://api.open-meteo.com/v1/forecast';
 const MARINE_URL = API_KEY ? 'https://customer-marine-api.open-meteo.com/v1/marine' : 'https://marine-api.open-meteo.com/v1/marine';
-const BATCH = 100;
-const GAP_MS = API_KEY ? 500 : 15000;
+const BATCH = 40;
+const GAP_MS = API_KEY ? 500 : 35000;
 const REFRESH_MIN = Math.max(5, Number(process.env.WEATHER_REFRESH_MINUTES) || 180);
 // Keep from one hour before now to ~3 days ahead (enough to show the right hour until the next run).
 const KEEP_BEFORE = 1;
 const KEEP_HOURS = 80;
-const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,temperature_2m,is_day,precipitation,precipitation_probability';
+const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,temperature_2m,is_day,precipitation,cloud_cover';
+// Global models with their regional high-resolution versions where they exist ("seamless").
+const MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'gem_seamless'];
+const RAIN_MM = 0.2; // below this in an hour, the sky decides the icon, not a trace of model rain
 const MARINE_HOURLY = 'wave_height,wave_period,sea_level_height_msl';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -94,8 +103,63 @@ async function getJson(base, params) {
 
 const coords = (chunk) => ({ latitude: chunk.map((s) => s.lat).join(','), longitude: chunk.map((s) => s.lon).join(',') });
 
+const median = (a) => {
+  const s = a.filter((v) => v != null).sort((x, y) => x - y);
+  if (!s.length) return null;
+  const k = s.length >> 1;
+  return s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2;
+};
+
+/** WMO code from the models together: rain only if most models rain, else clouds from the median cover. */
+function blendCode(codes, rains, clouds) {
+  const n = rains.filter((v) => v != null).length;
+  if (!n) return codes.find((v) => v != null) ?? 0;
+  const wet = codes.filter((c, i) => c != null && rains[i] != null && rains[i] >= RAIN_MM);
+  if (codes.filter((c) => c >= 95).length * 2 >= n) return 95;
+  if (wet.length * 2 >= n) return Math.round(median(wet.map((c) => (c >= 51 ? c : 61))));
+  const cc = median(clouds);
+  if (cc == null) return 1;
+  return cc < 15 ? 0 : cc < 45 ? 1 : cc < 80 ? 2 : 3;
+}
+
+/** The API answers one set of hourly arrays per model (wind_speed_10m_gfs_seamless…); merge them. */
+function blend(x) {
+  const h = x.hourly;
+  const per = (v) => MODELS.map((m) => h[`${v}_${m}`]).filter(Boolean);
+  const W = per('wind_speed_10m'), G = per('wind_gusts_10m'), D = MODELS.map((m) => [h[`wind_speed_10m_${m}`], h[`wind_direction_10m_${m}`]]);
+  const C = MODELS.map((m) => h[`weather_code_${m}`]), R = MODELS.map((m) => h[`precipitation_${m}`]), CC = per('cloud_cover');
+  const T = per('temperature_2m'), DY = per('is_day');
+  const at = (arrs, i) => arrs.map((a) => a?.[i] ?? null);
+  const out = { w: [], g: [], wl: [], wh: [], d: [], c: [], tp: [], dy: [], p: [], pp: [] };
+  for (let i = 0; i < h.time.length; i++) {
+    const ws = at(W, i).filter((v) => v != null).sort((a, b) => a - b);
+    out.w.push(median(ws));
+    // Spread without the single most extreme model on each side (when there are enough models).
+    out.wl.push(ws.length ? ws[ws.length >= 4 ? 1 : 0] : null);
+    out.wh.push(ws.length ? ws[ws.length - (ws.length >= 4 ? 2 : 1)] : null);
+    out.g.push(median(at(G, i)));
+    let u = 0, v = 0;
+    for (const [sp, dir] of D) {
+      if (sp?.[i] == null || dir?.[i] == null) continue;
+      const r = (dir[i] * Math.PI) / 180, k = Math.max(sp[i], 0.5);
+      u += k * Math.sin(r); v += k * Math.cos(r);
+    }
+    out.d.push(u || v ? ((Math.atan2(u, v) * 180) / Math.PI + 360) % 360 : null);
+    const rains = at(R, i);
+    out.c.push(blendCode(at(C, i), rains, at(CC, i)));
+    out.tp.push(median(at(T, i)));
+    out.dy.push(at(DY, i).find((x2) => x2 != null) ?? 0);
+    out.p.push(median(rains));
+    // "Chance of rain" = share of the models that rain this hour.
+    const known = rains.filter((r) => r != null);
+    out.pp.push(known.length ? (100 * known.filter((r) => r >= RAIN_MM).length) / known.length : null);
+  }
+  return out;
+}
+
 function toForecast(x, m) {
   const h = x.hourly;
+  const b = blend(x);
   // The current local hour at the spot, from the API's own clock.
   const nowLocal = new Date(Date.now() + x.utc_offset_seconds * 1000).toISOString().slice(0, 13) + ':00';
   let start = h.time.indexOf(nowLocal);
@@ -118,15 +182,17 @@ function toForecast(x, m) {
   }
   return {
     t0: h.time[start], off: x.utc_offset_seconds, elev: r0(x.elevation),
-    w: pick(h.wind_speed_10m, r0), g: pick(h.wind_gusts_10m, r0), d: pick(h.wind_direction_10m, r0),
-    c: pick(h.weather_code, r0), tp: pick(h.temperature_2m, r0), dy: pick(h.is_day, r0),
-    p: pick(h.precipitation, (v) => Math.round((Number(v) || 0) * 10) / 10), pp: pick(h.precipitation_probability, r0),
+    w: pick(b.w, r0), g: pick(b.g, r0), wl: pick(b.wl, r0), wh: pick(b.wh, r0), d: pick(b.d, r0),
+    c: pick(b.c, r0), tp: pick(b.tp, r0), dy: pick(b.dy, r0),
+    p: pick(b.p, (v) => Math.round((Number(v) || 0) * 10) / 10), pp: pick(b.pp, (v) => (v == null ? null : Math.round(v / 10) * 10)),
     wv, wp, sl, sst,
   };
 }
 
 async function updateOnce() {
-  const spots = JSON.parse(await readFile(SPOTS_FILE, 'utf8'));
+  // WEATHER_ONLY=prea,jericoacoara limits a local test run to those spots.
+  const only = (process.env.WEATHER_ONLY || '').split(',').filter(Boolean);
+  const spots = JSON.parse(await readFile(SPOTS_FILE, 'utf8')).filter((s) => !only.length || only.includes(s.id));
   const previous = await loadPrevious();
   const forecast = {};
   let fresh = 0;
@@ -138,7 +204,7 @@ async function updateOnce() {
     const n = b / BATCH + 1;
     try {
       const wind = await getJson(WIND_URL, {
-        ...coords(chunk), hourly: WIND_HOURLY, wind_speed_unit: 'kn', forecast_days: '4', timezone: 'auto',
+        ...coords(chunk), hourly: WIND_HOURLY, models: MODELS.join(','), wind_speed_unit: 'kn', forecast_days: '4', timezone: 'auto',
       });
       // Marine data only for spots at the sea; lakes and rivers have no waves or tide in the model.
       const sea = chunk.filter((s) => s.water === 'ocean' || s.water === 'lagoon');

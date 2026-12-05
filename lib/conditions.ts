@@ -120,7 +120,7 @@ export function derive(spot: Spot, f: Forecast, nowMs: number): SpotView | null 
   }
   return {
     ...spot,
-    time, wind: w, gust: g, dir: d, code: c, temp: f.tp[i], isDay: day,
+    time, wind: w, windLo: f.wl?.[i], windHi: f.wh?.[i], gust: g, dir: d, code: c, temp: f.tp[i], isDay: day,
     wave: f.wv?.[i] ?? null, period: f.wp?.[i] ?? null, sst: f.sst,
     tide: tideFrom(f, i),
     dirFit: dirFitOf(spot, d),

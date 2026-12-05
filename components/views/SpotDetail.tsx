@@ -165,6 +165,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
                 <span>
                   <div className="desc"><Arrow dir={r.dir} /> {t.scene.windFrom(t.compassFull[compassOf(r.dir)])} ({deg(r.dir)})</div>
                   <div className="feels">{t.detail.gusts(kn(lang, r.gust))} · {t.detail.dirFit[r.dirFit]}</div>
+                  {r.windLo != null && r.windHi != null && r.windHi > r.windLo && <div className="feels">{t.detail.spread(String(r.windLo), String(r.windHi))}</div>}
                 </span>
               </div>
               <div className="stat"><div className="k">{t.detail.kiteSize}</div><div className="v">{size ? `${size} m²` : '—'}</div></div>

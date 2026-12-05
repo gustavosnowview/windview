@@ -43,6 +43,9 @@ export type Forecast = {
   w: number[];
   /** gusts, knots */
   g: number[];
+  /** lowest and highest wind among the weather models (without the most extreme one each side), knots */
+  wl?: number[];
+  wh?: number[];
   /** wind direction, degrees it blows FROM */
   d: number[];
   /** WMO weather code */
@@ -81,6 +84,9 @@ export type SpotView = Spot & {
   /** local time at the spot, "YYYY-MM-DDTHH:MM" */
   time: string;
   wind: number;
+  /** spread of the wind between the models this hour, when known */
+  windLo?: number;
+  windHi?: number;
   gust: number;
   dir: number;
   code: number;
