@@ -9,7 +9,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const SB_URL = (process.env.SUPABASE_URL || 'https://sgucsmncjevvtesnvolc.supabase.co').replace(/\/$/, '');
 // Reading the snapshot only needs the public (publishable) key; the secret key also works.
 const SB_READ_KEY = process.env.SUPABASE_SECRET_KEY || 'sb_publishable_ds_zOvK4AtvDBiSLKKXwHA_cT7uySt_';
-export const SITE = 'windview.vercel.app';
+export const SITE = 'windviewapp.com';
 export const TZ = 'America/Sao_Paulo';
 
 export async function loadData() {

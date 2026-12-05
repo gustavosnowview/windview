@@ -12,7 +12,8 @@ export const continentById = (id: string) => CONTINENTS.find((c) => c.id === id)
 const BY_ID = new Map(SPOTS.map((r) => [r.id, r]));
 export const getSpot = (id: string) => BY_ID.get(id);
 
-// Explicit setting first; on Vercel fall back to the project's production domain.
+// Explicit setting first; production is windviewapp.com; other Vercel builds use their own domain.
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+  (process.env.VERCEL_ENV === 'production' ? 'https://windviewapp.com'
+    : process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');

@@ -104,7 +104,7 @@ export async function reelRenderer({ world, brazil, dateLabel, spotsCount }) {
         : div({ flexDirection: 'column', gap: 20, marginTop: 56 }, ...world.map((r, i) => card(r, i, t, 1.6, out))),
       div({ flexDirection: 'column', alignItems: 'center', marginTop: 60, opacity: cta, transform: `translateY(${(1 - cta) * 40}px)` },
         div({ fontFamily: 'D', fontSize: 64, color: '#fff' }, `${spotsCount} spots · hour by hour`),
-        div({ fontFamily: 'T', fontSize: 38, color: '#D5E2E8', marginTop: 10 }, 'Link in bio · windview.vercel.app')));
+        div({ fontFamily: 'T', fontSize: 38, color: '#D5E2E8', marginTop: 10 }, 'Link in bio · windviewapp.com')));
   };
   return (t) => png(frame(t), REEL.W, REEL.H);
 }

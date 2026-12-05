@@ -18,8 +18,15 @@ function visitorLocale(request: NextRequest): Locale {
   });
 }
 
+// The old Vercel addresses send visitors (and search engines) to the real domain, same path.
+const OLD_HOSTS = new Set(['windview.vercel.app', 'kiteview-six.vercel.app']);
+const CANONICAL_HOST = 'windviewapp.com';
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (OLD_HOSTS.has(request.headers.get('host') ?? '')) {
+    return NextResponse.redirect(`https://${CANONICAL_HOST}${pathname}${request.nextUrl.search}`, 308);
+  }
   if (parsePublic(pathname, exists)) return NextResponse.next();
   // Link-preview images of a valid page (app/[lang]/…/opengraph-image.tsx).
   const og = pathname.match(/^(.*)\/opengraph-image$/);
