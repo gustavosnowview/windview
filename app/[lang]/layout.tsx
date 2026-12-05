@@ -6,6 +6,9 @@ import { LangProvider } from '@/components/I18n';
 import { SPOTS, SITE_URL } from '@/lib/spots';
 import { INSTAGRAM } from '@/lib/contact';
 import { InstagramIcon } from '@/components/Share';
+import { SignInHost } from '@/components/account/SignIn';
+import { FavNudge } from '@/components/account/Hooks';
+import { accountDict } from '@/lib/i18n/account';
 import { getDict } from '@/lib/i18n/dict';
 import { href, LOCALE_TAG, LOCALES, OG_LOCALE } from '@/lib/i18n/locales';
 import Link from 'next/link';
@@ -54,6 +57,8 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
             <SiteHeader counts={counts} />
           </Suspense>
           <main>{children}</main>
+          <SignInHost />
+          <FavNudge />
           <footer>
             <div className="wrap">
               <span>{t.data}</span>
@@ -62,6 +67,10 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
               <a className="insta" href={`https://www.instagram.com/${INSTAGRAM}/`} target="_blank" rel="noopener">
                 <InstagramIcon /> {t.follow} <b>@{INSTAGRAM}</b>
               </a>
+              <span className="legal-links">
+                <Link href={href(lang, { kind: 'privacy' })}>{accountDict(lang).footer.privacy}</Link>
+                <Link href={href(lang, { kind: 'terms' })}>{accountDict(lang).footer.terms}</Link>
+              </span>
             </div>
           </footer>
         </LangProvider>

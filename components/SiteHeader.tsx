@@ -6,6 +6,7 @@ import { CONTINENTS } from '@/lib/spots';
 import { href, LANG_COOKIE, LOCALE_NAMES, LOCALES, parsePublic, type Locale } from '@/lib/i18n/locales';
 import { useFavorites } from './favorites';
 import { useDict, useLang } from './I18n';
+import { AccountButton } from './account/Hooks';
 
 export default function SiteHeader({ counts }: { counts: Record<string, number> }) {
   const lang = useLang();
@@ -28,6 +29,7 @@ export default function SiteHeader({ counts }: { counts: Record<string, number> 
           </Link>
           <SearchBox />
           <LanguagePicker />
+          <AccountButton />
         </div>
         <nav className="rail" aria-label={t.nav.continentsAria}>
           <Link href={href(lang, { kind: 'home' })} aria-current={cur(href(lang, { kind: 'home' }))}>{t.nav.overview}</Link>

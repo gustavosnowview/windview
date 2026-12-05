@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HomeBanner } from '@/components/account/Hooks';
 import { Suspense } from 'react';
 import { Podium } from '@/components/bits';
 import Updated from '@/components/Updated';
@@ -37,6 +38,7 @@ async function Overview({ lang }: { lang: Locale }) {
 
   return (
     <>
+      <HomeBanner />
       <section className="wrap block">
         <div>
           <div className="eyebrow">{t.home.eyebrow(num(lang, views.length), countries)}</div>

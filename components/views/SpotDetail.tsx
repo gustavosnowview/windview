@@ -7,6 +7,7 @@ import FavButton from '@/components/FavButton';
 import LocalPartners from '@/components/Partners';
 import { ShareWhatsApp } from '@/components/Share';
 import Updated from '@/components/Updated';
+import { AlertBell, GearAdvice, LockedDays } from '@/components/account/Hooks';
 import { Arrow, Flag, IconBadge, Pill, Scene, Season, WindLegend } from '@/components/bits';
 import { compassOf } from '@/lib/conditions';
 import { kiteSize } from '@/lib/conditions';
@@ -91,6 +92,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
         <div className="d-actions">
           <ShareWhatsApp label={t.share.button} text={t.share.spot(r.name, `${kn(lang, r.wind)} · ${t.scene.windFrom(t.compassFull[compassOf(r.dir)])}`, `${SITE_URL}${href(lang, { kind: 'spot', id: r.id })}`)} />
           <FavButton id={r.id} name={r.name} variant="label" />
+          <AlertBell spot={{ id: r.id, name: r.name }} />
         </div>
       </div>
       <div className="d-grid">
@@ -151,6 +153,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
               {r.days.map((d) => <div key={d[0]} style={{ height: `${Math.max(3, (d[5] / maxRide) * 100)}%` }} />)}
             </div>
             <p className="note" style={{ marginTop: 8 }}>{t.detail.daysNote}</p>
+            <LockedDays />
           </div>
         </div>
         <div className="col">
@@ -170,6 +173,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
               <div className="stat"><div className="k">{t.detail.water}</div><div className="v">{r.sst != null ? `${deg(r.sst)}C` : '—'}</div></div>
             </div>
             <p className="note" style={{ marginTop: 12 }}>{t.detail.kiteSizeNote}</p>
+            <GearAdvice wind={r.wind} />
             <p className="note" style={{ marginTop: 6 }}><Updated at={fetchedAt} lang={lang} /></p>
           </div>
           <div className={`panel q-${r.q}`}>

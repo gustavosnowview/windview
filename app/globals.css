@@ -289,3 +289,90 @@ footer .insta:hover b { text-decoration: underline }
 @media (max-width: 480px) { .days { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 560px) { .conts { grid-template-columns: 1fr } .sort { margin-left: 0; width: 100% } .stamp { display: none } h2 { font-size: 26px } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none } .card:hover { transform: none } }
+
+/* ---- Accounts: header button, sign-in sheet, account page, invitations ---- */
+.acct-btn { flex: none; font: inherit; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 7px 14px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; line-height: 1.2 }
+.acct-btn:hover { background: var(--accent); color: var(--accent-ink) }
+.acct-btn.me { width: 34px; height: 34px; padding: 0; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-family: var(--f-display); font-size: 17px }
+.acct-btn.ghost { width: 72px; height: 32px; border-color: transparent; pointer-events: none }
+.btn.primary { width: 100%; justify-content: center; padding: 12px 16px }
+.btn[disabled] { opacity: .55; cursor: default }
+.link { background: none; border: 0; padding: 0; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--sea); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-align: left }
+.link.danger { color: var(--storm) }
+.err { color: var(--storm); font-size: 13.5px; margin: 8px 0 0 }
+.ok { color: var(--good); font-weight: 700; font-size: 14px }
+.x { position: absolute; top: 10px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer }
+
+dialog.sheet { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid var(--line); border-radius: 16px; padding: 26px 22px 20px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.35) }
+dialog.sheet::backdrop { background: rgba(6, 19, 24, .6); backdrop-filter: blur(2px) }
+dialog.sheet h2 { font-size: 30px; padding-right: 36px }
+dialog.sheet .lede { font-size: 14.5px }
+.perks { list-style: none; padding: 0; margin: 14px 0 16px; display: grid; gap: 6px; font-size: 14px }
+.perks li::before { content: '✓'; color: var(--good); font-weight: 800; margin-right: 8px }
+.signin-form { display: grid; gap: 10px }
+.signin-form form { display: grid; gap: 10px }
+.field { display: grid; gap: 5px; border: 0; padding: 0; margin: 0 }
+.field > span, .field > legend { font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 0 }
+.field input, .field select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; width: 100% }
+.field input.code { font-size: 24px; letter-spacing: .4em; text-align: center }
+.or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px }
+.or::before, .or::after { content: ''; flex: 1; border-top: 1px solid var(--line) }
+.btn.google { width: 100%; justify-content: center; background: var(--surface); color: var(--ink); border: 1px solid var(--line); padding: 11px 16px }
+.row-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center }
+.legal { font-size: 11.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.5 }
+
+.bell.on { border-color: var(--good); color: var(--good) }
+.bell-form { display: flex; gap: 8px; align-items: end; flex-wrap: wrap }
+.bell-form label { display: grid; gap: 3px; font-size: 12px; color: var(--muted) }
+.bell-form select { font: inherit; padding: 8px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink) }
+.bell-form .btn.primary { width: auto; padding: 9px 16px }
+.bell-form .note { flex-basis: 100% }
+
+.gear { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 10px; display: grid; gap: 4px }
+.gear .k { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted) }
+.gear .v { font-size: 14px; font-weight: 600 }
+.gear.mine { border-style: solid; border-color: var(--good) }
+.gear-row { display: flex; gap: 18px; flex-wrap: wrap }
+.gear-row span { display: grid }
+.gear-row small { font-size: 11px; color: var(--muted) }
+.gear-row b { font-size: 20px }
+
+.locked { position: relative; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-height: 120px; display: grid }
+.locked-fake { display: flex; align-items: end; gap: 6px; padding: 14px; filter: blur(5px); opacity: .5 }
+.locked-fake i { flex: 1; background: var(--sea); border-radius: 4px 4px 0 0 }
+.locked-text { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; padding: 12px; background: color-mix(in srgb, var(--surface) 55%, transparent) }
+.locked-text b { font-family: var(--f-display); font-stretch: 75%; font-size: 22px }
+.locked-text span { font-size: 13px; color: var(--muted) }
+.locked-text .badge { font-family: var(--f-data); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--epic); background: color-mix(in srgb, var(--epic) 12%, transparent); padding: 3px 8px; border-radius: 999px }
+.locked-text .btn { margin-top: 6px; padding: 8px 14px; font-size: 13.5px }
+
+.toast { position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(520px, calc(100vw - 32px)); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--ink); color: var(--bg); padding: 12px 48px 12px 16px; border-radius: 14px; font-size: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.3) }
+.toast .link { color: var(--accent) }
+.toast .x { top: 50%; transform: translateY(-50%); right: 8px; background: transparent; color: var(--bg) }
+.join-banner { margin-top: 18px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 18px; border-radius: var(--r); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)) }
+.join-banner > div:first-child { display: grid; gap: 2px }
+.join-banner b { font-family: var(--f-display); font-stretch: 75%; font-size: 22px }
+.join-banner span { font-size: 14px; color: var(--muted) }
+.join-banner .acts { display: flex; gap: 14px; align-items: center }
+.join-banner .btn.primary { width: auto }
+
+.account .panel.narrow { max-width: 440px }
+.acc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start }
+.profile { display: grid; gap: 14px }
+.profile .btn.primary { width: auto }
+.chips { display: flex; gap: 8px; flex-wrap: wrap }
+.chip { display: inline-flex; gap: 6px; align-items: center; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; cursor: pointer; background: var(--surface-2) }
+.chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)) }
+.chip input { accent-color: var(--accent) }
+.acc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.acc-list li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px }
+.acc-list li a { font-weight: 700 }
+.acc-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap }
+.acc-actions .btn { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line) }
+@media (max-width: 760px) { .acc-grid { grid-template-columns: 1fr } }
+
+.legal-doc { max-width: 760px; gap: 22px; padding-bottom: 48px }
+.legal-doc h1 { font-size: clamp(34px, 5vw, 52px) }
+.legal-doc h2 { font-size: 24px; margin-bottom: 6px }
+.legal-doc p { margin: 6px 0 0; font-size: 15px; line-height: 1.6 }
+footer .legal-links { display: flex; gap: 16px }
