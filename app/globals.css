@@ -350,9 +350,10 @@ dialog.sheet .lede { font-size: 14.5px }
 .gear-row b { font-size: 20px }
 
 .locked { position: relative; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-height: 120px; display: grid }
-.locked-fake { display: flex; align-items: end; gap: 6px; padding: 14px; filter: blur(5px); opacity: .5 }
+.locked-fake { grid-area: 1 / 1; display: flex; align-items: end; gap: 6px; padding: 14px; filter: blur(5px); opacity: .5 }
 .locked-fake i { flex: 1; background: var(--sea); border-radius: 4px 4px 0 0 }
-.locked-text { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; padding: 12px; background: color-mix(in srgb, var(--surface) 55%, transparent) }
+/* Text and blurred bars share one grid cell, so the box grows with the text instead of clipping it. */
+.locked-text { grid-area: 1 / 1; position: relative; display: grid; place-content: center; justify-items: center; text-align: center; gap: 4px; padding: 18px 14px; background: color-mix(in srgb, var(--surface) 55%, transparent) }
 .locked-text b { font-family: var(--f-display); font-stretch: 75%; font-size: 22px }
 .locked-text span { font-size: 13px; color: var(--muted) }
 .locked-text .badge { font-family: var(--f-data); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--epic); background: color-mix(in srgb, var(--epic) 12%, transparent); padding: 3px 8px; border-radius: 999px }
