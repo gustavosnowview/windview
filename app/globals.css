@@ -224,6 +224,17 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .tides li { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px }
 .tides li span:first-child { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
 .tides li b { font-size: 18px }
+/* High water (cheia) in sea blue, low water (baixa) in sand, in the cards, the chart and the hourly row. */
+.tides li.high { border-color: var(--sea); background: color-mix(in srgb, var(--sea) 9%, transparent) }
+.tides li.low { border-color: var(--fair); background: color-mix(in srgb, var(--fair) 10%, transparent) }
+.tides li.high span:first-child { color: var(--sea); font-weight: 700 }
+.tides li.low span:first-child { color: var(--fair); font-weight: 700 }
+.tidechart .turn { stroke: var(--surface); stroke-width: 1.5 }
+.tidechart .turn.high { fill: var(--sea) }
+.tidechart .turn.low { fill: var(--fair) }
+.tidecell.high { color: var(--sea); font-weight: 700 }
+.tidecell.low { color: var(--fair); font-weight: 700 }
+.stat .sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; margin-top: 2px }
 .about { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font-size: 14px }
 .about dt { color: var(--muted) }
 .about dd { margin: 0; font-weight: 600 }

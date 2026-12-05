@@ -121,7 +121,7 @@ export function derive(spot: Spot, f: Forecast, nowMs: number): SpotView | null 
   return {
     ...spot,
     time, wind: w, windLo: f.wl?.[i], windHi: f.wh?.[i], gust: g, dir: d, code: c, temp: f.tp[i], isDay: day,
-    wave: f.wv?.[i] ?? null, period: f.wp?.[i] ?? null, sst: f.sst,
+    wave: f.wv?.[i] ?? null, period: f.wp?.[i] ?? null, waveDir: f.wd?.[i] ?? null, sst: f.sst,
     tide: tideFrom(f, i),
     dirFit: dirFitOf(spot, d),
     inSeason: spot.season.includes(+time.slice(5, 7)),
@@ -136,7 +136,7 @@ export function hoursFrom(f: Forecast, nowMs: number, n = 48): Hour[] {
   const i = hourIndex(f, nowMs) ?? 0;
   const out: Hour[] = [];
   for (let j = i; j < Math.min(f.w.length, i + n); j++) {
-    out.push([hourLabel(f, j).hh, f.w[j], f.g[j], f.d[j], f.c[j], f.tp[j], f.dy[j], f.wv?.[j] ?? null, f.sl?.[j] ?? null, f.p?.[j] ?? null, f.pp?.[j] ?? null]);
+    out.push([hourLabel(f, j).hh, f.w[j], f.g[j], f.d[j], f.c[j], f.tp[j], f.dy[j], f.wv?.[j] ?? null, f.sl?.[j] ?? null, f.p?.[j] ?? null, f.pp?.[j] ?? null, f.wd?.[j] ?? null]);
   }
   return out;
 }

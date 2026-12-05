@@ -39,6 +39,18 @@ export default function SpotPageView({ lang, id }: { lang: Locale; id: string })
   );
 }
 
+/** Hours where the tide turns: the high (cheia) and low (baixa) water in the hourly sea level. */
+function tideTurns(hours: Hour[]) {
+  const out = new Map<number, 'high' | 'low'>();
+  for (let i = 1; i < hours.length - 1; i++) {
+    const a = hours[i - 1][8], b = hours[i][8], c = hours[i + 1][8];
+    if (a == null || b == null || c == null) continue;
+    if (b > a && b >= c) out.set(i, 'high');
+    else if (b < a && b <= c) out.set(i, 'low');
+  }
+  return out;
+}
+
 /** Sea level over the next hours, with the current moment at the left edge. */
 function TideChart({ hours }: { hours: Hour[] }) {
   const pts = hours.map((h, i) => [i, h[8]] as const).filter((p): p is readonly [number, number] => p[1] != null);
@@ -53,6 +65,7 @@ function TideChart({ hours }: { hours: Hour[] }) {
       {hours.map((h, i) => (!h[6] ? <rect key={i} x={x(i) - W / hours.length / 2} y={0} width={W / hours.length + 0.5} height={H} className="nightband" /> : null))}
       <path d={`${line} L${x(pts[pts.length - 1][0])} ${H} L${x(pts[0][0])} ${H}z`} className="area" />
       <path d={line} className="line" />
+      {[...tideTurns(hours)].map(([i, k]) => <circle key={i} cx={x(i)} cy={y(hours[i][8] as number)} r="4.5" className={`turn ${k}`} />)}
       <circle cx={x(pts[0][0])} cy={y(pts[0][1])} r="4" className="dot" />
     </svg>
   );
@@ -70,6 +83,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
   const osm = `https://www.openstreetmap.org/?mlat=${r.lat}&mlon=${r.lon}#map=14/${r.lat}/${r.lon}`;
   const hasWaves = hours.some((h) => h[7] != null);
   const hasRain = hours.some((h) => h[9] != null);
+  const turns = tideTurns(hours);
 
   return (
     <section className="wrap detail">
@@ -124,8 +138,8 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
                   <span className="hh num" role="cell">{h[0]}h</span>
                   <span className="hw num" role="cell"><Arrow dir={h[3]} size={11} />{Math.round(h[1])}</span>
                   <span className="num" role="cell">{Math.round(h[2])}</span>
-                  {hasWaves && <span className="num" role="cell">{h[7] != null ? num(lang, h[7], 1) : '—'}</span>}
-                  {r.tide && <span className="num" role="cell">{h[8] != null ? num(lang, h[8], 1) : '—'}</span>}
+                  {hasWaves && <span className="hw num" role="cell">{h[11] != null && h[7] != null && <Arrow dir={h[11]} size={11} />}{h[7] != null ? num(lang, h[7], 1) : '—'}</span>}
+                  {r.tide && <span className={`num tidecell ${turns.get(i) ?? ''}`} role="cell" title={turns.has(i) ? (turns.get(i) === 'high' ? t.detail.tideHigh : t.detail.tideLow) : undefined}>{h[8] != null ? num(lang, h[8], 1) : '—'}</span>}
                   {hasRain && (
                     <span className={`num rain ${(h[9] ?? 0) >= 0.1 ? 'wet' : ''}`} role="cell" style={{ '--rain': (h[10] ?? 0) / 100 } as React.CSSProperties} title={h[10] != null ? t.detail.rainChance(`${h[10]}%`) : undefined}>
                       {h[9] == null ? '—' : h[9] < 0.1 ? '0' : num(lang, h[9], 1)}
@@ -169,7 +183,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
                 </span>
               </div>
               <div className="stat"><div className="k">{t.detail.kiteSize}</div><div className="v">{size ? `${size} m²` : '—'}</div></div>
-              <div className="stat"><div className="k">{t.detail.waves}</div><div className="v">{r.wave != null ? (r.wave < 0.3 ? t.detail.flat : t.detail.wavesValue(metres(lang, r.wave), r.period ? `${Math.round(r.period)} s` : '—')) : '—'}</div></div>
+              <div className="stat"><div className="k">{t.detail.waves}</div><div className="v">{r.wave != null ? (r.wave < 0.3 ? t.detail.flat : t.detail.wavesValue(metres(lang, r.wave), r.period ? `${Math.round(r.period)} s` : '—')) : '—'}</div>{r.wave != null && r.wave >= 0.3 && r.waveDir != null && <div className="sub"><Arrow dir={r.waveDir} size={11} /> {t.detail.from(t.compass[compassOf(r.waveDir)])}</div>}</div>
               <div className="stat"><div className="k">{t.detail.air}</div><div className="v">{deg(r.temp)}C · {t.wmo[r.code] || '—'}</div></div>
               <div className="stat"><div className="k">{t.detail.water}</div><div className="v">{r.sst != null ? `${deg(r.sst)}C` : '—'}</div></div>
             </div>
@@ -197,7 +211,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
                 <TideChart hours={hours} />
                 <ul className="tides">
                   {r.tide.next.map((e) => (
-                    <li key={e.k + e.time}><span>{e.k === 'high' ? t.detail.tideHigh : t.detail.tideLow}</span><b className="num">{e.time}</b><span className="num">{metres(lang, e.h)}</span></li>
+                    <li key={e.k + e.time} className={e.k}><span>{e.k === 'high' ? t.detail.tideHigh : t.detail.tideLow}</span><b className="num">{e.time}</b><span className="num">{metres(lang, e.h)}</span></li>
                   ))}
                 </ul>
                 <p className="note" style={{ marginTop: 10 }}>{t.detail.tideNote}</p>

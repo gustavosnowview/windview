@@ -78,7 +78,7 @@ const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_co
 // Global models with their regional high-resolution versions where they exist ("seamless").
 const MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'gem_seamless'];
 const RAIN_MM = 0.2; // below this in an hour, the sky decides the icon, not a trace of model rain
-const MARINE_HOURLY = 'wave_height,wave_period,sea_level_height_msl';
+const MARINE_HOURLY = 'wave_height,wave_period,wave_direction,sea_level_height_msl';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const r0 = (n) => Math.round(Number(n) || 0);
@@ -168,15 +168,16 @@ function toForecast(x, m) {
   const end = Math.min(h.time.length, start + KEEP_HOURS);
   const pick = (arr, f) => arr.slice(start, end).map(f);
 
-  let wv = null, wp = null, sl = null, sst = null;
+  let wv = null, wp = null, wd = null, sl = null, sst = null;
   if (m?.hourly) {
     const mi = m.hourly.time.indexOf(h.time[start]);
     if (mi >= 0) {
       const slice = (arr, k) => (arr ? arr.slice(mi, mi + (end - start)).map((v) => nr(v, k)) : null);
       wv = slice(m.hourly.wave_height, 10);
       wp = slice(m.hourly.wave_period, 1);
+      wd = slice(m.hourly.wave_direction, 1);
       sl = slice(m.hourly.sea_level_height_msl, 100);
-      if ([wv, wp, sl].every((a) => !a || a.every((v) => v == null))) wv = wp = sl = null;
+      if ([wv, wp, sl].every((a) => !a || a.every((v) => v == null))) wv = wp = wd = sl = null;
     }
     sst = nr(m.current?.sea_surface_temperature, 10);
   }
@@ -185,7 +186,7 @@ function toForecast(x, m) {
     w: pick(b.w, r0), g: pick(b.g, r0), wl: pick(b.wl, r0), wh: pick(b.wh, r0), d: pick(b.d, r0),
     c: pick(b.c, r0), tp: pick(b.tp, r0), dy: pick(b.dy, r0),
     p: pick(b.p, (v) => Math.round((Number(v) || 0) * 10) / 10), pp: pick(b.pp, (v) => (v == null ? null : Math.round(v / 10) * 10)),
-    wv, wp, sl, sst,
+    wv, wp, wd, sl, sst,
   };
 }
 

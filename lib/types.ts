@@ -62,14 +62,16 @@ export type Forecast = {
   wv: (number | null)[] | null;
   /** wave period, s */
   wp: (number | null)[] | null;
+  /** direction the waves come FROM, degrees (missing in snapshots from before it was collected) */
+  wd?: (number | null)[] | null;
   /** sea level including tide, m */
   sl: (number | null)[] | null;
   /** sea surface temperature, °C */
   sst: number | null;
 };
 
-/** One hour as shown on the spot page: [local "HH", wind kn, gust kn, dir °, code, temp °C, daylight, wave m, sea level m, rain mm, rain chance %] */
-export type Hour = [string, number, number, number, number, number, number, number | null, number | null, number | null, number | null];
+/** One hour as shown on the spot page: [local "HH", wind kn, gust kn, dir °, code, temp °C, daylight, wave m, sea level m, rain mm, rain chance %, wave dir °] */
+export type Hour = [string, number, number, number, number, number, number, number | null, number | null, number | null, number | null, number | null];
 
 /** One day: [MM-DD, mean daylight wind kn, max gust kn, dir ° at the windiest daylight hour, worst weather code, rideable daylight hours] */
 export type Day = [string, number, number, number, number, number];
@@ -94,6 +96,8 @@ export type SpotView = Spot & {
   isDay: boolean;
   wave: number | null;
   period: number | null;
+  /** direction the waves come from, degrees */
+  waveDir: number | null;
   sst: number | null;
   tide: Tide | null;
   /** how well the current direction matches the spot */
