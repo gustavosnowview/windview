@@ -25,7 +25,10 @@ export default function LocalPartners({ spotName, spotId, lang }: { spotName: st
             {p.photo
               // eslint-disable-next-line @next/next/no-img-element -- small partner photo, already sized
               ? <img className="p-photo" src={p.photo} alt={p.name} width={600} height={315} loading="lazy" />
-              : <span className="p-logo" aria-hidden="true">{initials(p.name)}</span>}
+              : p.logo
+                // eslint-disable-next-line @next/next/no-img-element -- small square logo, already sized
+                ? <img className="p-logo img" src={p.logo} alt="" width={64} height={64} loading="lazy" />
+                : <span className="p-logo" aria-hidden="true">{initials(p.name)}</span>}
             <div className="p-body">
               <span className="p-top"><span>{t.partners.kinds[p.kind]}</span><span className="p-label">{t.partners.label}</span></span>
               <b className="p-name">{p.name}</b>
@@ -33,7 +36,7 @@ export default function LocalPartners({ spotName, spotId, lang }: { spotName: st
               {p.offer && <span className="p-offer">{pick(p.offer, lang)}</span>}
               <span className="p-actions">
                 {p.whatsapp && <a className="btn wa" href={`https://wa.me/${p.whatsapp}`} target="_blank" rel="noopener"><WhatsAppIcon />{t.partners.whatsapp}</a>}
-                {p.url && <a className="btn ghost" href={p.url} target="_blank" rel="noopener">{t.partners.site}</a>}
+                {p.url && <a className="btn ghost" href={p.url} target="_blank" rel="noopener">{/instagram\.com/.test(p.url) ? 'Instagram' : t.partners.site}</a>}
               </span>
             </div>
           </article>

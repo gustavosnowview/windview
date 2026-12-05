@@ -264,6 +264,7 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .p-logo { width: 64px; height: 64px; border-radius: 14px }
 .partner.has-photo { grid-template-columns: 1fr; padding: 0; overflow: hidden }
 .partner.has-photo .p-body { padding: 4px 16px 16px }
+.p-logo.img { display: block; background: #fff; object-fit: contain }
 .p-photo { display: block; width: 100%; height: auto; aspect-ratio: 600/315; object-fit: cover }
 .p-logo { display: grid; place-items: center; background: var(--sea); color: #fff; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: 24px }
 .p-body { display: grid; gap: 5px; min-width: 0; align-content: start }

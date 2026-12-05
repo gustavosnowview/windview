@@ -21,6 +21,8 @@ export type Partner = {
   whatsapp?: string;
   /** image in public/partners, e.g. "/partners/hotel-x.webp" */
   photo?: string;
+  /** square logo in public/partners, shown in place of the initials when there is no photo */
+  logo?: string;
 };
 
 const PARTNERS = partners as Partner[];
