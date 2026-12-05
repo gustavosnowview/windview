@@ -87,15 +87,19 @@ export function tideFrom(f: Forecast, i: number): Tide | null {
   return { now, rising, next, range };
 }
 
-/** Daylight summary of each local day from the current hour on (today + 3). */
+/** Daylight summary of each local day from the current hour on (today + 3). After dark today has
+ *  no daylight left (it would show 0 kn, "0 h with wind"), so the list starts tomorrow instead. */
 function daysFrom(f: Forecast, i: number): Day[] {
   const by = new Map<string, number[]>();
   for (let j = i; j < f.w.length; j++) {
     const { date } = hourLabel(f, j);
-    if (!by.has(date)) { if (by.size === 4) break; by.set(date, []); }
+    if (!by.has(date)) { if (by.size === 5) break; by.set(date, []); }
     if (f.dy[j]) by.get(date)!.push(j);
   }
-  return [...by.entries()].map(([date, hs]) => {
+  const list = [...by.entries()];
+  if (list.length > 1 && !list[0][1].length) list.shift();
+  // The last day is often cut short by the end of the data; only keep it when it has daylight.
+  return list.slice(0, 4).filter(([, hs], k) => k === 0 || hs.length).map(([date, hs]) => {
     if (!hs.length) return [date, 0, 0, 0, 0, 0] as Day;
     const mean = hs.reduce((s, j) => s + f.w[j], 0) / hs.length;
     const top = hs.reduce((m, j) => (f.w[j] > f.w[m] ? j : m), hs[0]);

@@ -154,7 +154,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
             <h3>{t.detail.daysTitle}</h3>
             <div className="days">
               {r.days.map((d, i) => (
-                <div className={`day ${i === 0 ? 'today' : ''}`} key={d[0]}>
+                <div className={`day ${i === 0 && d[0] === r.time.slice(5, 10) ? 'today' : ''}`} key={d[0]}>
                   <span className="dn">{dayName(lang, d[0], i, r.time)}</span>
                   <span className="sn" style={{ color: windColor(d[1]) }}><Arrow dir={d[3]} size={12} /> {kn(lang, d[1])}</span>
                   <span className="tt">{t.card.gust.toLowerCase()} {Math.round(d[2])}</span>

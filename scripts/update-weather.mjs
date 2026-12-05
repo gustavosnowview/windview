@@ -71,9 +71,10 @@ const MARINE_URL = API_KEY ? 'https://customer-marine-api.open-meteo.com/v1/mari
 const BATCH = 40;
 const GAP_MS = API_KEY ? 500 : 35000;
 const REFRESH_MIN = Math.max(5, Number(process.env.WEATHER_REFRESH_MINUTES) || 180);
-// Keep from one hour before now to ~3 days ahead (enough to show the right hour until the next run).
+// Keep from one hour before now to ~4 days ahead: enough for four full day cards even at night
+// (when the cards start tomorrow) and to show the right hour until the next run.
 const KEEP_BEFORE = 1;
-const KEEP_HOURS = 80;
+const KEEP_HOURS = 104;
 const WIND_HOURLY = 'wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,temperature_2m,is_day,precipitation,cloud_cover';
 // Global models with their regional high-resolution versions where they exist ("seamless").
 const MODELS = ['ecmwf_ifs025', 'gfs_seamless', 'icon_seamless', 'ukmo_seamless', 'meteofrance_seamless', 'gem_seamless'];
@@ -205,7 +206,7 @@ async function updateOnce() {
     const n = b / BATCH + 1;
     try {
       const wind = await getJson(WIND_URL, {
-        ...coords(chunk), hourly: WIND_HOURLY, models: MODELS.join(','), wind_speed_unit: 'kn', forecast_days: '4', timezone: 'auto',
+        ...coords(chunk), hourly: WIND_HOURLY, models: MODELS.join(','), wind_speed_unit: 'kn', forecast_days: '5', timezone: 'auto',
       });
       // Marine data only for spots at the sea; lakes and rivers have no waves or tide in the model.
       const sea = chunk.filter((s) => s.water === 'ocean' || s.water === 'lagoon');
@@ -214,7 +215,7 @@ async function updateOnce() {
         await sleep(API_KEY ? 200 : 4000);
         try {
           marine = await getJson(MARINE_URL, {
-            ...coords(sea), hourly: MARINE_HOURLY, current: 'sea_surface_temperature', forecast_days: '4', timezone: 'auto',
+            ...coords(sea), hourly: MARINE_HOURLY, current: 'sea_surface_temperature', forecast_days: '5', timezone: 'auto',
           });
         } catch (err) {
           log(`  lote ${n}: dados do mar falharam (${err.message}); seguindo só com o vento`);

@@ -36,7 +36,7 @@ export function seasonLabel(lang: Locale, months: number[]) {
 
 /** Weekday for a MM-DD day relative to the spot's local date; index 0 is today. */
 export function dayName(lang: Locale, mmdd: string, i: number, localTime: string) {
-  if (i === 0) return getDict(lang).detail.today;
+  if (i === 0 && mmdd === localTime.slice(5, 10)) return getDict(lang).detail.today;
   const y = +localTime.slice(0, 4), m = +mmdd.slice(0, 2), sm = +localTime.slice(5, 7);
   const yr = sm === 12 && m === 1 ? y + 1 : y;
   return new Date(Date.UTC(yr, m - 1, +mmdd.slice(3, 5), 12)).toLocaleDateString(LOCALE_TAG[lang], { weekday: 'short', timeZone: 'UTC' }).replace('.', '');
