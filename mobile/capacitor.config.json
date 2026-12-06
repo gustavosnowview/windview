@@ -1,0 +1,23 @@
+{
+  "appId": "com.windviewapp.app",
+  "appName": "WindView",
+  "webDir": "www",
+  "server": {
+    "url": "https://windviewapp.com",
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#061318"
+  },
+  "android": {
+    "backgroundColor": "#061318"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#061318",
+      "showSpinner": false
+    }
+  }
+}

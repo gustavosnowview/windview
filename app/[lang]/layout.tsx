@@ -8,6 +8,7 @@ import { INSTAGRAM } from '@/lib/contact';
 import { InstagramIcon } from '@/components/Share';
 import { SignInHost } from '@/components/account/SignIn';
 import { FavNudge } from '@/components/account/Hooks';
+import NativeShell from '@/components/NativeShell';
 import { accountDict } from '@/lib/i18n/account';
 import { getDict } from '@/lib/i18n/dict';
 import { href, LOCALE_TAG, LOCALES, OG_LOCALE } from '@/lib/i18n/locales';
@@ -37,6 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
+  // Lets the iPhone app (and installed site) draw under the notch; header and footer pad for it.
+  viewportFit: 'cover',
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
     { media: '(prefers-color-scheme: dark)', color: '#0C1E26' },
@@ -59,6 +62,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[lang]'>) {
           <main>{children}</main>
           <SignInHost />
           <FavNudge />
+          <NativeShell />
           <footer>
             <div className="wrap">
               <span>{t.data}</span>

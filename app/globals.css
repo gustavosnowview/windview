@@ -29,7 +29,7 @@ button { font: inherit; color: inherit }
 .num { font-family: var(--f-data); font-variant-numeric: tabular-nums }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 
-header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line) }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px) }
 .bar { display: flex; align-items: center; gap: 16px; padding-block: 12px 8px; flex-wrap: wrap }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none }
 .brand svg { flex: none }
@@ -291,7 +291,7 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 footer a { color: var(--ink) }
 @media (max-width: 900px) { .adv-points { grid-template-columns: 1fr } }
 
-footer { border-top: 1px solid var(--line); padding-block: 20px 32px; color: var(--muted); font-size: 12.5px }
+footer { border-top: 1px solid var(--line); padding-block: 20px max(32px, env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 12.5px }
 footer .wrap { display: grid; gap: 6px }
 footer .insta { display: inline-flex; align-items: center; gap: 7px; width: fit-content; margin-top: 4px; font-size: 13.5px; text-decoration: none }
 footer .insta svg { color: #E4405F }

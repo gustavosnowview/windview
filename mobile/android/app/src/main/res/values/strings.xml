@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WindView</string>
+    <string name="title_activity_main">WindView</string>
+    <string name="package_name">com.windviewapp.app</string>
+    <string name="custom_url_scheme">com.windviewapp.app</string>
+</resources>
