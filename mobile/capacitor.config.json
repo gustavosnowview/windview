@@ -18,6 +18,14 @@
       "launchShowDuration": 600,
       "backgroundColor": "#061318",
       "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "banner",
+        "list"
+      ]
     }
   }
 }

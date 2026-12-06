@@ -7,7 +7,7 @@ name: Atualizar previsão
 
 on:
   schedule:
-    # 4 runs a day: the wind is a blend of 6 models (scripts/update-weather.mjs), which costs ~6x more of the free
+    # 4 runs a day: the wind is a blend of 4 models (scripts/update-weather.mjs), which costs ~4x more of the free
     # Open-Meteo quota per run, and the models themselves only update 4 times a day. UTC = Brasília + 3 h.
     - cron: '23 2,8,14,20 * * *'
   workflow_dispatch: {}
@@ -49,3 +49,15 @@ jobs:
           done
           echo "::error::As 3 tentativas falharam; o site segue com a previsão anterior."
           exit 1
+      # Wind-alert notifications (scripts/send-alerts.mjs). A failure here never marks the forecast as failed.
+      # The Apple/Google keys are optional: without them it only lists what it would send.
+      - name: Enviar alertas de vento para os celulares
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          APNS_KEY_P8: ${{ secrets.APNS_KEY_P8 }}
+          APNS_KEY_ID: ${{ secrets.APNS_KEY_ID }}
+          APNS_TEAM_ID: ${{ secrets.APNS_TEAM_ID }}
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+        run: node scripts/send-alerts.mjs

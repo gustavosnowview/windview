@@ -9,6 +9,7 @@ import { href } from '@/lib/i18n/locales';
 import { useLang } from '../I18n';
 import { useFavorites } from '../favorites';
 import { openSignIn } from './SignIn';
+import { canPush } from './push';
 import { setAlert, setPending, track, useAccount } from './session';
 
 const Bell = () => (
@@ -52,7 +53,7 @@ export function AlertBell({ spot }: { spot: { id: string; name: string } }) {
           </select>
         </label>
         <button className="btn primary">{t.save}</button>
-        <span className="note">{t.soon}</span>
+        <span className="note">{canPush() ? t.push : t.soon}</span>
       </form>
     );
   }

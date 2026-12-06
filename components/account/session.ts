@@ -5,6 +5,7 @@
 import { useSyncExternalStore } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { readFavorites, writeFavorites, FAV_TOGGLE_EVENT } from '../favorites';
+import { forgetPush, registerPush } from './push';
 
 const SB_URL = 'https://sgucsmncjevvtesnvolc.supabase.co';
 const SB_KEY = 'sb_publishable_ds_zOvK4AtvDBiSLKKXwHA_cT7uySt_';
@@ -59,6 +60,8 @@ async function setUser(user: User | null) {
   emit({ profile: (profile as Profile | null) ?? null, alerts: (alerts as Alert[] | null) ?? [] });
   await syncFavorites(user, c);
   await runPending();
+  // In the app, keep this phone's notification token fresh (no prompt unless they already allowed it).
+  if (state.alerts.length) void registerPush(c, user.id, lang(), false);
 }
 
 /** Merges this browser's favourites with the account's, so both end up with the union. */
@@ -111,6 +114,7 @@ export async function signInWithGoogle(redirectTo: string) {
 }
 export async function signOut() {
   const c = await supabase();
+  await forgetPush(c);
   await c.auth.signOut();
 }
 export async function saveProfile(p: Profile, lang: string) {
@@ -127,7 +131,10 @@ export async function setAlert(spot: string, min: number) {
   const c = await supabase();
   const { error } = await c.from('alerts').upsert({ user_id: u.id, spot_id: spot, min_kn: min });
   if (!error) emit({ alerts: [...state.alerts.filter((a) => a.spot_id !== spot), { spot_id: spot, min_kn: min }] });
+  // In the app, the first alert asks to allow notifications on this phone.
+  if (!error) void registerPush(c, u.id, lang(), true);
 }
+const lang = () => document.documentElement.lang.slice(0, 2) || 'en';
 export async function removeAlert(spot: string) {
   const c = await supabase();
   const { error } = await c.from('alerts').delete().eq('spot_id', spot);

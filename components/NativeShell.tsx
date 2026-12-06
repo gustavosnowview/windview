@@ -4,6 +4,7 @@
 // the status bar follows the light/dark theme, and Android's back button goes back a page.
 // In a normal browser window.Capacitor doesn't exist and this does nothing.
 import { useEffect } from 'react';
+import { listenForTaps } from './account/push';
 
 type Plugin = Record<string, (arg?: unknown) => Promise<unknown>> & { addListener?: (e: string, cb: (x: { canGoBack: boolean }) => void) => void };
 type Cap = { isNativePlatform?: () => boolean; getPlatform?: () => string; Plugins?: Record<string, Plugin | undefined> };
@@ -29,6 +30,8 @@ export default function NativeShell() {
     const paint = () => void StatusBar?.setStyle?.({ style: dark.matches ? 'DARK' : 'LIGHT' }).catch(() => {});
     paint();
     dark.addEventListener('change', paint);
+
+    listenForTaps();
 
     App?.addListener?.('backButton', ({ canGoBack }) => {
       if (canGoBack) history.back();

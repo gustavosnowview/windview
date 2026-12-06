@@ -20,7 +20,7 @@ export type AccountDict = {
     favorites: (n: number) => string; seeFavorites: string; signOut: string;
     delete: string; deleteConfirm: string; deleted: string; signInTitle: string;
   };
-  bell: { ask: string; on: (kn: number) => string; edit: string; min: string; save: string; soon: string };
+  bell: { ask: string; on: (kn: number) => string; edit: string; min: string; save: string; soon: string; push: string };
   kite: { title: string; generic: (range: string) => string; cta: string; mine: (kg: number) => string; kite: string; wing: string; sail: string; setWeight: string; note: string };
   days: { title: string; badge: string; text: string; cta: string };
   favNudge: { text: string; cta: string };
@@ -55,7 +55,7 @@ const pt: AccountDict = {
     delete: 'Excluir minha conta', deleteConfirm: 'Tem certeza? Isso apaga sua conta, perfil, favoritos e alertas, e não dá para desfazer.',
     deleted: 'Sua conta foi excluída.', signInTitle: 'Entre ou crie sua conta',
   },
-  bell: { ask: 'Me avise quando ventar', on: (kn) => `Alerta: ${kn}+ nós`, edit: 'Alterar', min: 'Avisar a partir de', save: 'Salvar alerta', soon: 'O envio por e-mail começa em breve.' },
+  bell: { ask: 'Me avise quando ventar', on: (kn) => `Alerta: ${kn}+ nós`, edit: 'Alterar', min: 'Avisar a partir de', save: 'Salvar alerta', soon: 'O envio por e-mail começa em breve.', push: 'Você recebe uma notificação neste celular quando a previsão chegar lá.' },
   kite: {
     title: 'Qual equipamento levar?', generic: (r) => `Pipa para 65 a 85 kg agora: ${r}`, cta: 'Informe seu peso e veja o tamanho certo para cada hora',
     mine: (kg) => `Para você (${kg} kg)`, kite: 'Pipa', wing: 'Wing', sail: 'Vela', setWeight: 'Informar peso', note: 'Estimativa para vento estável. Rajadas fortes pedem um tamanho menor.',
@@ -93,7 +93,7 @@ const en: AccountDict = {
     delete: 'Delete my account', deleteConfirm: 'Are you sure? This deletes your account, profile, favourites and alerts, and cannot be undone.',
     deleted: 'Your account has been deleted.', signInTitle: 'Sign in or create your account',
   },
-  bell: { ask: 'Tell me when it’s windy', on: (kn) => `Alert: ${kn}+ knots`, edit: 'Change', min: 'Alert from', save: 'Save alert', soon: 'Email delivery starts soon.' },
+  bell: { ask: 'Tell me when it’s windy', on: (kn) => `Alert: ${kn}+ knots`, edit: 'Change', min: 'Alert from', save: 'Save alert', soon: 'Email delivery starts soon.', push: 'You’ll get a notification on this phone when the forecast gets there.' },
   kite: {
     title: 'What gear to bring?', generic: (r) => `Kite for 65–85 kg right now: ${r}`, cta: 'Add your weight to see the right size for every hour',
     mine: (kg) => `For you (${kg} kg)`, kite: 'Kite', wing: 'Wing', sail: 'Sail', setWeight: 'Add weight', note: 'Estimate for steady wind. Strong gusts call for a smaller size.',
@@ -131,7 +131,7 @@ const es: AccountDict = {
     delete: 'Eliminar mi cuenta', deleteConfirm: '¿Seguro? Esto elimina tu cuenta, perfil, favoritos y alertas, y no se puede deshacer.',
     deleted: 'Tu cuenta ha sido eliminada.', signInTitle: 'Entra o crea tu cuenta',
   },
-  bell: { ask: 'Avísame cuando haya viento', on: (kn) => `Alerta: ${kn}+ nudos`, edit: 'Cambiar', min: 'Avisar desde', save: 'Guardar alerta', soon: 'El envío por correo empieza pronto.' },
+  bell: { ask: 'Avísame cuando haya viento', on: (kn) => `Alerta: ${kn}+ nudos`, edit: 'Cambiar', min: 'Avisar desde', save: 'Guardar alerta', soon: 'El envío por correo empieza pronto.', push: 'Recibirás una notificación en este móvil cuando el pronóstico llegue ahí.' },
   kite: {
     title: '¿Qué equipo llevar?', generic: (r) => `Cometa para 65–85 kg ahora: ${r}`, cta: 'Indica tu peso y mira el tamaño correcto para cada hora',
     mine: (kg) => `Para ti (${kg} kg)`, kite: 'Cometa', wing: 'Wing', sail: 'Vela', setWeight: 'Indicar peso', note: 'Estimación para viento estable. Con rachas fuertes, elige un tamaño menor.',
@@ -169,7 +169,7 @@ const fr: AccountDict = {
     delete: 'Supprimer mon compte', deleteConfirm: 'Êtes-vous sûr ? Cela supprime votre compte, votre profil, vos favoris et vos alertes, sans retour possible.',
     deleted: 'Votre compte a été supprimé.', signInTitle: 'Connectez-vous ou créez votre compte',
   },
-  bell: { ask: 'Prévenez-moi quand ça souffle', on: (kn) => `Alerte : ${kn}+ nœuds`, edit: 'Modifier', min: 'Alerter à partir de', save: 'Enregistrer l’alerte', soon: 'L’envoi par e-mail commence bientôt.' },
+  bell: { ask: 'Prévenez-moi quand ça souffle', on: (kn) => `Alerte : ${kn}+ nœuds`, edit: 'Modifier', min: 'Alerter à partir de', save: 'Enregistrer l’alerte', soon: 'L’envoi par e-mail commence bientôt.', push: 'Vous recevrez une notification sur ce téléphone quand la prévision y arrive.' },
   kite: {
     title: 'Quel matériel prendre ?', generic: (r) => `Aile pour 65 à 85 kg maintenant : ${r}`, cta: 'Indiquez votre poids pour voir la bonne taille heure par heure',
     mine: (kg) => `Pour vous (${kg} kg)`, kite: 'Aile', wing: 'Wing', sail: 'Voile', setWeight: 'Indiquer le poids', note: 'Estimation pour un vent régulier. Avec de fortes rafales, prenez plus petit.',
@@ -207,7 +207,7 @@ const de: AccountDict = {
     delete: 'Mein Konto löschen', deleteConfirm: 'Bist du sicher? Konto, Profil, Favoriten und Alarme werden endgültig gelöscht.',
     deleted: 'Dein Konto wurde gelöscht.', signInTitle: 'Anmelden oder Konto erstellen',
   },
-  bell: { ask: 'Sag mir, wenn es weht', on: (kn) => `Alarm: ${kn}+ Knoten`, edit: 'Ändern', min: 'Alarm ab', save: 'Alarm speichern', soon: 'Der Versand per E-Mail startet bald.' },
+  bell: { ask: 'Sag mir, wenn es weht', on: (kn) => `Alarm: ${kn}+ Knoten`, edit: 'Ändern', min: 'Alarm ab', save: 'Alarm speichern', soon: 'Der Versand per E-Mail startet bald.', push: 'Du bekommst eine Mitteilung auf diesem Handy, sobald die Vorhersage so weit ist.' },
   kite: {
     title: 'Welches Material mitnehmen?', generic: (r) => `Kite für 65–85 kg gerade: ${r}`, cta: 'Gib dein Gewicht an und sieh die richtige Größe für jede Stunde',
     mine: (kg) => `Für dich (${kg} kg)`, kite: 'Kite', wing: 'Wing', sail: 'Segel', setWeight: 'Gewicht angeben', note: 'Schätzung für gleichmäßigen Wind. Bei starken Böen eine Nummer kleiner.',
@@ -245,7 +245,7 @@ const it: AccountDict = {
     delete: 'Elimina il mio account', deleteConfirm: 'Sei sicuro? Account, profilo, preferiti e avvisi verranno eliminati per sempre.',
     deleted: 'Il tuo account è stato eliminato.', signInTitle: 'Accedi o crea il tuo account',
   },
-  bell: { ask: 'Avvisami quando c’è vento', on: (kn) => `Avviso: ${kn}+ nodi`, edit: 'Modifica', min: 'Avvisa da', save: 'Salva avviso', soon: 'L’invio via e-mail inizia presto.' },
+  bell: { ask: 'Avvisami quando c’è vento', on: (kn) => `Avviso: ${kn}+ nodi`, edit: 'Modifica', min: 'Avvisa da', save: 'Salva avviso', soon: 'L’invio via e-mail inizia presto.', push: 'Riceverai una notifica su questo telefono quando la previsione ci arriva.' },
   kite: {
     title: 'Che attrezzatura portare?', generic: (r) => `Aquilone per 65–85 kg ora: ${r}`, cta: 'Indica il tuo peso per vedere la misura giusta ora per ora',
     mine: (kg) => `Per te (${kg} kg)`, kite: 'Aquilone', wing: 'Wing', sail: 'Vela', setWeight: 'Indica il peso', note: 'Stima per vento costante. Con raffiche forti, scegli una misura più piccola.',
@@ -283,7 +283,7 @@ const ja: AccountDict = {
     delete: 'アカウントを削除', deleteConfirm: '本当に削除しますか？アカウント、プロフィール、お気に入り、アラートが削除され、元に戻せません。',
     deleted: 'アカウントを削除しました。', signInTitle: 'ログインまたはアカウント作成',
   },
-  bell: { ask: '風が吹いたら知らせて', on: (kn) => `アラート：${kn}ノット以上`, edit: '変更', min: '通知する風速', save: 'アラートを保存', soon: 'メール配信はまもなく開始します。' },
+  bell: { ask: '風が吹いたら知らせて', on: (kn) => `アラート：${kn}ノット以上`, edit: '変更', min: '通知する風速', save: 'アラートを保存', soon: 'メール配信はまもなく開始します。', push: '予報が設定値に達したら、この端末に通知が届きます。' },
   kite: {
     title: 'どの道具を持っていく？', generic: (r) => `体重65〜85kgの今のカイト：${r}`, cta: '体重を入力すると、時間ごとの最適サイズがわかります',
     mine: (kg) => `あなた向け（${kg}kg）`, kite: 'カイト', wing: 'ウイング', sail: 'セール', setWeight: '体重を入力', note: '安定した風での目安です。強い突風があるときは小さめを選んでください。',
