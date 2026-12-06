@@ -7,7 +7,7 @@ const sharp = require(path.join(__dirname, '../../node_modules/sharp'));
 
 const SRC = path.join(__dirname, '../assets/icon-only.png');
 const BG = '#061318';
-const MARK = (px) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 32 32">
+const MARK = (px) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="-1 -1 34 34">
   <path d="M4 12C7 5 17 1.5 28 4c-6 2-11 6-14 12z" fill="#FF6E3A"/>
   <path d="M14 16 22 29" stroke="#fff" stroke-width="1.4" fill="none"/>
   <path d="M2 27q4-3 8 0t8 0 8 0 6 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`);
@@ -15,7 +15,7 @@ const MARK = (px) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width=
 const icon = (px) => sharp(SRC).resize(px, px).flatten({ background: BG }).png();
 const round = (px) => icon(px).composite([{ input: Buffer.from(`<svg width="${px}" height="${px}"><circle cx="${px / 2}" cy="${px / 2}" r="${px / 2}"/></svg>`), blend: 'dest-in' }]).png();
 const splash = (w, h) => {
-  const m = Math.round(Math.min(w, h) * 0.28);
+  const m = Math.round(Math.min(w, h) * 0.17);
   return sharp({ create: { width: w, height: h, channels: 3, background: BG } })
     .composite([{ input: MARK(m), left: Math.round((w - m) / 2), top: Math.round((h - m) / 2) }]).png();
 };
