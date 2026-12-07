@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/**/opengraph-image': ['./assets/fonts/**'],
   },
+  // The widget (/embed/<spot>) is meant to sit in an <iframe> on other sites; the rest of the site
+  // keeps the browser defaults.
+  async headers() {
+    return [{ source: '/embed/:path*', headers: [{ key: 'Content-Security-Policy', value: 'frame-ancestors *' }] }];
+  },
 };
 
 export default nextConfig;
