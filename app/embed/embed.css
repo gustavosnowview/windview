@@ -1,0 +1,64 @@
+/* WindView widget for partner sites (/embed/<spot>): one compact card that fills the iframe.
+   Colors follow the site (app/globals.css); light/dark by the visitor's system, or ?theme=light|dark. */
+:root {
+  --bg: #FFFFFF; --surface-2: #F3F8F9; --ink: #0A1E26; --muted: #52707A; --line: #CFDDE2; --accent: #EE5A24;
+  --f-display: var(--font-archivo), system-ui, "Arial Narrow", sans-serif;
+  --f-body: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+/* No color-scheme on purpose: when it differs from the partner page's, browsers paint the iframe
+   opaque and the card's rounded corners show a square backdrop. The widget has no form controls. */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(.wv[data-theme="light"])) {
+    --bg: #0C1E26; --surface-2: #10262F; --ink: #E2EEF1; --muted: #87A3AD; --line: #1C3640; --accent: #FF6E3A;
+  }
+}
+:root:has(.wv[data-theme="dark"]) {
+  --bg: #0C1E26; --surface-2: #10262F; --ink: #E2EEF1; --muted: #87A3AD; --line: #1C3640; --accent: #FF6E3A;
+}
+
+* { box-sizing: border-box }
+html, body { margin: 0; height: 100% }
+/* Transparent outside the card, so its rounded corners sit on the partner's page. */
+html, body { background: transparent }
+body { color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.35; -webkit-font-smoothing: antialiased }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums }
+a { color: inherit }
+
+.wv { min-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); overflow: hidden }
+.wv-loading { min-height: 100% }
+
+.wv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
+.wv-title { min-width: 0 }
+.wv-title h1 { margin: 0; font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: 20px; line-height: 1.1; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.wv-title span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-family: var(--f-data) }
+
+.wv-brand { flex: none; display: inline-flex; align-items: center; gap: 5px; text-decoration: none }
+.wv-brand b { font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: 17px; letter-spacing: .01em }
+.wv-brand b span { color: var(--accent) }
+
+.wv-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; flex: 1 }
+.wv-wind { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.wv-kn { font-size: 46px; font-weight: 600; line-height: .95; color: var(--wc); letter-spacing: -.02em }
+.wv-kn small { font-size: 15px; font-weight: 400; margin-left: 3px; color: var(--muted); letter-spacing: 0 }
+.wv-dir { display: flex; align-items: center; gap: 8px; min-width: 0 }
+.wv-dir > span:last-child { display: grid; gap: 1px; font-size: 13px }
+.wv-dir b { font-weight: 600 }
+.wv-dir .num { color: var(--muted); font-size: 12.5px }
+.wv-arrow { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--surface-2); color: var(--wc) }
+.wv-arrow svg { display: block }
+
+.wv-stats { display: flex; gap: 16px; margin: 0 }
+.wv-stats div { display: grid; gap: 1px }
+.wv-stats dt { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-family: var(--f-data) }
+.wv-stats dd { margin: 0; font-size: 13px; font-weight: 600; white-space: nowrap }
+.wv-stats dd .num { font-weight: 400; color: var(--muted); font-size: 12.5px }
+
+.wv-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12px; color: var(--muted) }
+.wv-full { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--accent); text-decoration: none; font-size: 13px }
+.wv-full:hover { text-decoration: underline }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+
+.wv-msg { justify-content: center; align-items: flex-start }
+.wv-msg p { margin: 0; color: var(--muted) }
+.wv-msg p b { color: var(--ink) }

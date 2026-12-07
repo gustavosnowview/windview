@@ -6,7 +6,8 @@ import { href, isLocale, LOCALE_TAG, LOCALES, type Locale, type PageRef } from '
 /** Language of the current request, from the [lang] root segment. */
 export async function getLang(): Promise<Locale> {
   const l = await langParam();
-  if (!isLocale(l)) notFound();
+  // undefined outside app/[lang] (the app/embed widget has its own root layout)
+  if (!l || !isLocale(l)) notFound();
   return l;
 }
 

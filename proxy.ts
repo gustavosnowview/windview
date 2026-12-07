@@ -27,6 +27,19 @@ export function proxy(request: NextRequest) {
   if (OLD_HOSTS.has(request.headers.get('host') ?? '')) {
     return NextResponse.redirect(`https://${CANONICAL_HOST}${pathname}${request.nextUrl.search}`, 308);
   }
+  // Widget for partner sites (app/embed, no language prefix). Unknown spots are served the small
+  // "spot not found" box with a 404 (app/embed/nao-encontrado, one static page per language and theme).
+  const embed = pathname.match(/^\/embed\/([^/]+)$/);
+  if (embed) {
+    if (exists(embed[1])) return NextResponse.next();
+    const q = request.nextUrl.searchParams;
+    const lang = isLocale(q.get('lang') ?? '') ? q.get('lang') : 'pt';
+    const theme = q.get('theme') === 'light' || q.get('theme') === 'dark' ? q.get('theme') : 'auto';
+    const url = request.nextUrl.clone();
+    url.pathname = `/embed/nao-encontrado/${lang}/${theme}`;
+    url.search = '';
+    return NextResponse.rewrite(url, { status: 404 });
+  }
   if (parsePublic(pathname, exists)) return NextResponse.next();
   // Link-preview images of a valid page (app/[lang]/…/opengraph-image.tsx).
   const og = pathname.match(/^(.*)\/opengraph-image$/);
