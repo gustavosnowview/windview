@@ -48,6 +48,13 @@ export type Dict = {
     daysTitle: string; daysNote: string; today: string; rideHours: (n: number) => string;
     aboutTitle: string; goodDirs: string; season: string; waterType: string; sports: string; level: string;
     unavailable: string;
+    /** small line above the spot name in the page heading */
+    h1Kicker: string;
+    /** forecast paragraph (lib/summary.ts): w, g, p are formatted knots, d a full compass name */
+    sumNow: (n: string, w: string, d: string, g: string) => string;
+    sumToday: (a: number, b: number, p: string) => string;
+    sumTodayLight: (p: string) => string;
+    sumTomorrow: (w: string, d: string, h: number) => string;
   };
   water: Record<Water, string>;
   sports: Record<Sport, string>;
@@ -84,7 +91,7 @@ const pt: Dict = {
     siteDescription: 'Vento agora, rajadas, direção, ondas e maré em centenas de spots de kitesurf, windsurf e wingfoil. Previsão hora a hora e ranking dos melhores spots do momento.',
     continentTitle: (c) => `Spots de kitesurf: ${c}, vento agora`,
     continentDescription: (c) => `Vento, rajadas, ondas e maré nos spots de kitesurf, windsurf e wingfoil (${c}), por país, com previsão hora a hora.`,
-    spotTitle: (n) => `${n}: vento, maré e previsão para kitesurf`,
+    spotTitle: (n) => `Previsão de vento em ${n} hoje: vento agora, rajadas e maré`,
     spotDescription: (n, c) => `Vento agora em ${n} (${c}): nós, rajadas, direção, ondas, maré, tamanho de pipa sugerido e previsão hora a hora para os próximos dias.`,
     favoritesTitle: 'Favoritos', searchTitle: 'Busca', notFoundTitle: 'Página não encontrada',
   },
@@ -129,6 +136,11 @@ const pt: Dict = {
     rideHours: (n) => (n === 1 ? '1 h com vento' : `${n} h com vento`),
     aboutTitle: 'Sobre o spot', goodDirs: 'Direções boas', season: 'Temporada de vento', waterType: 'Água', sports: 'Esportes', level: 'Nível',
     unavailable: 'A previsão deste spot não está disponível agora. Tente de novo em alguns minutos.',
+    h1Kicker: 'Previsão de vento',
+    sumNow: (n, w, d, g) => `Agora em ${n}: vento de ${w} do ${d.toLowerCase()}, com rajadas de ${g}.`,
+    sumToday: (a, b, p) => `Hoje o vento fica entre 14 e 35 nós das ${a}h às ${b}h e chega a ${p}.`,
+    sumTodayLight: (p) => `No resto do dia o vento não passa de ${p}.`,
+    sumTomorrow: (w, d, h) => `Amanhã, média de ${w} do ${d.toLowerCase()} e ${h ? `${h} h com vento entre 14 e 35 nós` : 'nenhuma hora com vento entre 14 e 35 nós'}.`,
   },
   water: { ocean: 'Mar', lagoon: 'Lagoa', lake: 'Lago', river: 'Rio' },
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
@@ -192,7 +204,7 @@ const en: Dict = {
     siteDescription: 'Live wind, gusts, direction, waves and tide at hundreds of kitesurf, windsurf and wingfoil spots. Hour-by-hour forecast and a ranking of the best spots right now.',
     continentTitle: (c) => `Kitesurf spots in ${c}: wind right now`,
     continentDescription: (c) => `Wind, gusts, waves and tide at kitesurf, windsurf and wingfoil spots in ${c}, by country, with an hour-by-hour forecast.`,
-    spotTitle: (n) => `${n} wind, tide and kitesurf forecast`,
+    spotTitle: (n) => `${n} wind forecast today: live wind, gusts and tide`,
     spotDescription: (n, c) => `Wind right now at ${n} (${c}): knots, gusts, direction, waves, tide, suggested kite size and an hour-by-hour forecast for the coming days.`,
     favoritesTitle: 'Favorites', searchTitle: 'Search', notFoundTitle: 'Page not found',
   },
@@ -237,6 +249,11 @@ const en: Dict = {
     rideHours: (n) => (n === 1 ? '1 windy hour' : `${n} windy hours`),
     aboutTitle: 'About the spot', goodDirs: 'Good directions', season: 'Windy season', waterType: 'Water', sports: 'Sports', level: 'Level',
     unavailable: 'The forecast for this spot is not available right now. Try again in a few minutes.',
+    h1Kicker: 'Wind forecast',
+    sumNow: (n, w, d, g) => `Right now at ${n}: ${w} from the ${d.toLowerCase()}, gusting ${g}.`,
+    sumToday: (a, b, p) => `Today the wind stays between 14 and 35 knots from ${a}:00 to ${b}:00, peaking at ${p}.`,
+    sumTodayLight: (p) => `For the rest of the day the wind stays at or below ${p}.`,
+    sumTomorrow: (w, d, h) => `Tomorrow: ${w} on average from the ${d.toLowerCase()}, with ${h ? `${h} h of 14–35 knots` : 'no hours of 14–35 knots'}.`,
   },
   water: { ocean: 'Sea', lagoon: 'Lagoon', lake: 'Lake', river: 'River' },
   sports: { kite: 'Kitesurfing', wind: 'Windsurfing', wing: 'Wingfoiling' },
@@ -300,7 +317,7 @@ const es: Dict = {
     siteDescription: 'Viento en directo, rachas, dirección, olas y marea en cientos de spots de kitesurf, windsurf y wingfoil. Previsión hora a hora y ranking de los mejores spots del momento.',
     continentTitle: (c) => `Spots de kitesurf en ${c}: viento ahora`,
     continentDescription: (c) => `Viento, rachas, olas y marea en los spots de kitesurf, windsurf y wingfoil de ${c}, por país, con previsión hora a hora.`,
-    spotTitle: (n) => `${n}: viento, marea y previsión para kitesurf`,
+    spotTitle: (n) => `Previsión de viento en ${n} hoy: viento ahora, rachas y marea`,
     spotDescription: (n, c) => `Viento ahora en ${n} (${c}): nudos, rachas, dirección, olas, marea, tamaño de kite recomendado y previsión hora a hora para los próximos días.`,
     favoritesTitle: 'Favoritos', searchTitle: 'Búsqueda', notFoundTitle: 'Página no encontrada',
   },
@@ -345,6 +362,11 @@ const es: Dict = {
     rideHours: (n) => (n === 1 ? '1 h con viento' : `${n} h con viento`),
     aboutTitle: 'Sobre el spot', goodDirs: 'Direcciones buenas', season: 'Temporada de viento', waterType: 'Agua', sports: 'Deportes', level: 'Nivel',
     unavailable: 'La previsión de este spot no está disponible ahora. Inténtalo de nuevo en unos minutos.',
+    h1Kicker: 'Previsión de viento',
+    sumNow: (n, w, d, g) => `Ahora en ${n}: viento de ${w} del ${d.toLowerCase()}, con rachas de ${g}.`,
+    sumToday: (a, b, p) => `Hoy el viento se mantiene entre 14 y 35 nudos de las ${a} h a las ${b} h y llega a ${p}.`,
+    sumTodayLight: (p) => `En lo que queda del día el viento no pasa de ${p}.`,
+    sumTomorrow: (w, d, h) => `Mañana, media de ${w} del ${d.toLowerCase()} y ${h ? `${h} h con viento entre 14 y 35 nudos` : 'ninguna hora con viento entre 14 y 35 nudos'}.`,
   },
   water: { ocean: 'Mar', lagoon: 'Laguna', lake: 'Lago', river: 'Río' },
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
@@ -402,13 +424,16 @@ const es: Dict = {
   },
 };
 
+/** French "from the east": d’est, d’ouest, de nord… */
+const deFr = (d: string) => (/^[aeiouy]/i.test(d) ? `d’${d.toLowerCase()}` : `de ${d.toLowerCase()}`);
+
 const fr: Dict = {
   meta: {
     siteTitle: 'WindView : vent, vagues et marée sur les spots de kitesurf du monde',
     siteDescription: 'Vent en direct, rafales, direction, vagues et marée sur des centaines de spots de kitesurf, windsurf et wingfoil. Prévisions heure par heure et classement des meilleurs spots du moment.',
     continentTitle: (c) => `Spots de kitesurf, ${c} : le vent en ce moment`,
     continentDescription: (c) => `Vent, rafales, vagues et marée sur les spots de kitesurf, windsurf et wingfoil (${c}), par pays, avec prévisions heure par heure.`,
-    spotTitle: (n) => `${n} : vent, marée et prévisions kitesurf`,
+    spotTitle: (n) => `Prévisions de vent à ${n} aujourd’hui : vent en direct, rafales et marée`,
     spotDescription: (n, c) => `Le vent en ce moment à ${n} (${c}) : nœuds, rafales, direction, vagues, marée, taille d’aile conseillée et prévisions heure par heure pour les prochains jours.`,
     favoritesTitle: 'Favoris', searchTitle: 'Recherche', notFoundTitle: 'Page introuvable',
   },
@@ -453,6 +478,11 @@ const fr: Dict = {
     rideHours: (n) => (n === 1 ? '1 h ventée' : `${n} h ventées`),
     aboutTitle: 'À propos du spot', goodDirs: 'Bonnes orientations', season: 'Saison du vent', waterType: 'Eau', sports: 'Sports', level: 'Niveau',
     unavailable: 'Les prévisions de ce spot ne sont pas disponibles pour le moment. Réessayez dans quelques minutes.',
+    h1Kicker: 'Prévisions de vent',
+    sumNow: (n, w, d, g) => `En ce moment à ${n} : ${w} ${deFr(d)}, rafales à ${g}.`,
+    sumToday: (a, b, p) => `Aujourd’hui, le vent reste entre 14 et 35 nœuds de ${a} h à ${b} h, avec un maximum de ${p}.`,
+    sumTodayLight: (p) => `Pour le reste de la journée, le vent ne dépasse pas ${p}.`,
+    sumTomorrow: (w, d, h) => `Demain : ${w} en moyenne, ${deFr(d)}, ${h ? `avec ${h} h de vent entre 14 et 35 nœuds` : 'sans heure de vent entre 14 et 35 nœuds'}.`,
   },
   water: { ocean: 'Mer', lagoon: 'Lagune', lake: 'Lac', river: 'Rivière' },
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
@@ -516,7 +546,7 @@ const de: Dict = {
     siteDescription: 'Live-Wind, Böen, Richtung, Wellen und Gezeiten an Hunderten Kitesurf-, Windsurf- und Wingfoil-Spots. Stündliche Vorhersage und ein Ranking der aktuell besten Spots.',
     continentTitle: (c) => `Kitesurf-Spots in ${c}: aktueller Wind`,
     continentDescription: (c) => `Wind, Böen, Wellen und Gezeiten an Kitesurf-, Windsurf- und Wingfoil-Spots in ${c}, nach Ländern, mit stündlicher Vorhersage.`,
-    spotTitle: (n) => `${n}: Wind, Gezeiten und Kitesurf-Vorhersage`,
+    spotTitle: (n) => `Windvorhersage ${n} heute: Wind aktuell, Böen und Gezeiten`,
     spotDescription: (n, c) => `Aktueller Wind in ${n} (${c}): Knoten, Böen, Richtung, Wellen, Gezeiten, empfohlene Kitegröße und stündliche Vorhersage für die nächsten Tage.`,
     favoritesTitle: 'Favoriten', searchTitle: 'Suche', notFoundTitle: 'Seite nicht gefunden',
   },
@@ -561,6 +591,11 @@ const de: Dict = {
     rideHours: (n) => (n === 1 ? '1 Windstunde' : `${n} Windstunden`),
     aboutTitle: 'Über den Spot', goodDirs: 'Gute Richtungen', season: 'Windsaison', waterType: 'Wasser', sports: 'Sportarten', level: 'Level',
     unavailable: 'Die Vorhersage für diesen Spot ist gerade nicht verfügbar. Versuch es in ein paar Minuten noch einmal.',
+    h1Kicker: 'Windvorhersage',
+    sumNow: (n, w, d, g) => `Jetzt in ${n}: ${w} aus ${d}, Böen bis ${g}.`,
+    sumToday: (a, b, p) => `Heute weht es von ${a} bis ${b} Uhr mit 14 bis 35 Knoten, in der Spitze ${p}.`,
+    sumTodayLight: (p) => `Für den Rest des Tages bleibt der Wind bei höchstens ${p}.`,
+    sumTomorrow: (w, d, h) => `Morgen: im Schnitt ${w} aus ${d}, ${h ? `${h} Std. mit 14 bis 35 Knoten` : 'keine Stunde mit 14 bis 35 Knoten'}.`,
   },
   water: { ocean: 'Meer', lagoon: 'Lagune', lake: 'See', river: 'Fluss' },
   sports: { kite: 'Kitesurfen', wind: 'Windsurfen', wing: 'Wingfoilen' },
@@ -624,7 +659,7 @@ const it: Dict = {
     siteDescription: 'Vento in tempo reale, raffiche, direzione, onde e marea in centinaia di spot di kitesurf, windsurf e wingfoil. Previsioni ora per ora e classifica dei migliori spot del momento.',
     continentTitle: (c) => `Spot di kitesurf in ${c}: il vento adesso`,
     continentDescription: (c) => `Vento, raffiche, onde e marea negli spot di kitesurf, windsurf e wingfoil in ${c}, per paese, con previsioni ora per ora.`,
-    spotTitle: (n) => `${n}: vento, marea e previsioni kitesurf`,
+    spotTitle: (n) => `Previsioni vento ${n} oggi: vento adesso, raffiche e marea`,
     spotDescription: (n, c) => `Il vento adesso a ${n} (${c}): nodi, raffiche, direzione, onde, marea, misura di kite consigliata e previsioni ora per ora per i prossimi giorni.`,
     favoritesTitle: 'Preferiti', searchTitle: 'Ricerca', notFoundTitle: 'Pagina non trovata',
   },
@@ -669,6 +704,11 @@ const it: Dict = {
     rideHours: (n) => (n === 1 ? '1 h di vento' : `${n} h di vento`),
     aboutTitle: 'Informazioni sullo spot', goodDirs: 'Direzioni buone', season: 'Stagione del vento', waterType: 'Acqua', sports: 'Sport', level: 'Livello',
     unavailable: 'Le previsioni per questo spot non sono disponibili al momento. Riprova tra qualche minuto.',
+    h1Kicker: 'Previsioni vento',
+    sumNow: (n, w, d, g) => `Adesso a ${n}: ${w} da ${d.toLowerCase()}, raffiche fino a ${g}.`,
+    sumToday: (a, b, p) => `Oggi il vento resta tra 14 e 35 nodi dalle ${a} alle ${b}, con un massimo di ${p}.`,
+    sumTodayLight: (p) => `Per il resto della giornata il vento non supera ${p}.`,
+    sumTomorrow: (w, d, h) => `Domani: in media ${w} da ${d.toLowerCase()}, ${h ? `con ${h} ore di vento tra 14 e 35 nodi` : 'senza ore di vento tra 14 e 35 nodi'}.`,
   },
   water: { ocean: 'Mare', lagoon: 'Laguna', lake: 'Lago', river: 'Fiume' },
   sports: { kite: 'Kitesurf', wind: 'Windsurf', wing: 'Wingfoil' },
@@ -732,7 +772,7 @@ const ja: Dict = {
     siteDescription: '数百のカイトサーフィン、ウインドサーフィン、ウイングフォイルのスポットで、現在の風・突風・風向・波・潮をチェック。1時間ごとの予報と、今いちばん良いスポットのランキング。',
     continentTitle: (c) => `${c}のカイトサーフィンスポット：現在の風`,
     continentDescription: (c) => `${c}のカイトサーフィン、ウインドサーフィン、ウイングフォイルのスポットの風・突風・波・潮を国別に表示。1時間ごとの予報付き。`,
-    spotTitle: (n) => `${n}の風・潮・カイトサーフィン予報`,
+    spotTitle: (n) => `${n}の風予報：今日の風・突風・潮`,
     spotDescription: (n, c) => `${n}（${c}）の現在の風：ノット、突風、風向、波、潮、おすすめのカイトサイズ、今後数日間の1時間ごとの予報。`,
     favoritesTitle: 'お気に入り', searchTitle: '検索', notFoundTitle: 'ページが見つかりません',
   },
@@ -777,6 +817,11 @@ const ja: Dict = {
     rideHours: (n) => `風あり ${n}時間`,
     aboutTitle: 'スポットについて', goodDirs: '良い風向', season: '風のシーズン', waterType: '水域', sports: 'スポーツ', level: 'レベル',
     unavailable: 'このスポットの予報は現在利用できません。数分後にもう一度お試しください。',
+    h1Kicker: '風予報',
+    sumNow: (n, w, d, g) => `${n}の現在の風：${d}の風${w}、突風${g}。`,
+    sumToday: (a, b, p) => `今日は${a}時から${b}時まで14〜35ノットの風が続き、最大${p}。`,
+    sumTodayLight: (p) => `今日はこの後、風は最大${p}までです。`,
+    sumTomorrow: (w, d, h) => `明日は${d}の風が平均${w}、${h ? `14〜35ノットの風が${h}時間` : '14〜35ノットの風が吹く時間はありません'}。`,
   },
   water: { ocean: '海', lagoon: 'ラグーン', lake: '湖', river: '川' },
   sports: { kite: 'カイトサーフィン', wind: 'ウインドサーフィン', wing: 'ウイングフォイル' },

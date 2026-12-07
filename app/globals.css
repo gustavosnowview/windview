@@ -389,3 +389,6 @@ dialog.sheet .lede { font-size: 14.5px }
 .legal-doc h2 { font-size: 24px; margin-bottom: 6px }
 .legal-doc p { margin: 6px 0 0; font-size: 15px; line-height: 1.6 }
 footer .legal-links { display: flex; gap: 16px }
+/* Spot page heading: "Wind forecast" above the name, and the forecast paragraph under it. */
+.d-head .h1-kicker { display: block; margin-bottom: 4px; font-weight: 400 }
+.d-summary { margin-top: 10px; max-width: 64ch; color: var(--ink); font-size: 15px; line-height: 1.5 }

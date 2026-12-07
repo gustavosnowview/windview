@@ -18,6 +18,7 @@ import { countryName, dayName, deg, explain, kn, metres, num, place, seasonLabel
 import { href, type Locale } from '@/lib/i18n/locales';
 import { alternates } from '@/lib/i18n/server';
 import { getSpotForecast } from '@/lib/weather';
+import { summarize } from '@/lib/summary';
 import type { Hour } from '@/lib/types';
 
 export function spotMetadata(lang: Locale, id: string): Metadata {
@@ -84,6 +85,14 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
   const hasWaves = hours.some((h) => h[7] != null);
   const hasRain = hours.some((h) => h[9] != null);
   const turns = tideTurns(hours);
+  const sum = summarize(hours, r.days, r.time);
+  const dirName = (d: number) => t.compassFull[compassOf(d)];
+  const summary = [
+    t.detail.sumNow(r.name, kn(lang, r.wind), dirName(r.dir), kn(lang, r.gust)),
+    sum.today ? t.detail.sumToday(sum.today.from, sum.today.to, kn(lang, sum.today.peak))
+      : sum.todayPeak != null ? t.detail.sumTodayLight(kn(lang, sum.todayPeak)) : null,
+    sum.tomorrow ? t.detail.sumTomorrow(kn(lang, sum.tomorrow.wind), dirName(sum.tomorrow.dir), sum.tomorrow.ride) : null,
+  ].filter(Boolean).join(lang === 'ja' ? '' : ' ');
 
   return (
     <section className="wrap detail">
@@ -94,7 +103,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
       </nav>
       <div className="d-head">
         <div>
-          <h1>{r.name}</h1>
+          <h1><span className="eyebrow h1-kicker">{t.detail.h1Kicker}</span>{r.name}</h1>
           <div className="meta">
             <IconBadge r={r} lang={lang} />
             <span className="with-flag"><Flag cc={r.cc} size={22} />{place(lang, r)}</span>
@@ -102,6 +111,7 @@ async function SpotDetail({ lang, id }: { lang: Locale; id: string }) {
             <a className="num" href={osm} target="_blank" rel="noopener">{r.lat.toFixed(3)}°, {r.lon.toFixed(3)}°</a>
             <Season r={r} lang={lang} />
           </div>
+          <p className="d-summary">{summary}</p>
         </div>
         <div className="d-actions">
           <ShareWhatsApp label={t.share.button} text={t.share.spot(r.name, `${kn(lang, r.wind)} · ${t.scene.windFrom(t.compassFull[compassOf(r.dir)])}`, `${SITE_URL}${href(lang, { kind: 'spot', id: r.id })}`)} />
