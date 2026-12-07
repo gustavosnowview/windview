@@ -11,6 +11,7 @@ import { kn, num } from '@/lib/i18n/format';
 import { href, type Locale } from '@/lib/i18n/locales';
 import { getLang } from '@/lib/i18n/server';
 import { getViews } from '@/lib/weather';
+import { INSTAGRAM } from '@/lib/contact';
 
 /** Start of the "moderate" band in the wind legend: enough for a wing, a foil or a big kite. */
 const WINDY_KN = 12;
@@ -39,6 +40,14 @@ async function Overview({ lang }: { lang: Locale }) {
   return (
     <>
       <HomeBanner />
+      {/* Tells Google the site's name is "WindView" (the name shown above the result) and links the Instagram profile. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([
+          { '@context': 'https://schema.org', '@type': 'WebSite', name: 'WindView', alternateName: 'windviewapp.com', url: `${SITE_URL}/`, inLanguage: lang },
+          { '@context': 'https://schema.org', '@type': 'Organization', name: 'WindView', url: `${SITE_URL}/`, logo: `${SITE_URL}/icons/icon-512.png`, sameAs: [`https://www.instagram.com/${INSTAGRAM}/`] },
+        ]) }}
+      />
       <section className="wrap block">
         <div>
           <div className="eyebrow">{t.home.eyebrow(num(lang, views.length), countries)}</div>
