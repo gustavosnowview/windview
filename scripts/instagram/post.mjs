@@ -3,6 +3,9 @@
 //
 //   node scripts/instagram/post.mjs reel      reel: windiest spots right now + Brazil's peak today
 //   node scripts/instagram/post.mjs weekend   carousel: windy weekend in Brazil and the world
+//   node scripts/instagram/post.mjs explainer the next of the posts that explain WindView
+//                                             (assets/instagram-explainers, one per run, in order;
+//                                             the private bucket remembers how many went out)
 //
 // Flags:
 //   --local   only render the files into instagram/out (no upload, no posting; no secrets needed)
@@ -148,9 +151,20 @@ async function renderWeekend(stamp, data) {
   return { files, caption: weekendCaption(top, sat, sun, today) };
 }
 
+// Fixed images made by scripts/instagram/explainers.mjs, captions in posts.json.
+const EXPLAIN_DIR = path.join(ROOT, 'assets/instagram-explainers');
+async function renderExplainer() {
+  const posts = JSON.parse(await readFile(path.join(EXPLAIN_DIR, 'posts.json'), 'utf8'));
+  const done = LOCAL || !SB_SECRET ? 0 : (await readPrivate('explainers.json'))?.done ?? 0;
+  if (done >= posts.length) { log(`all ${posts.length} explainer posts are out; nothing to do`); process.exit(0); }
+  const p = posts[done];
+  log(`explainer ${done + 1} of ${posts.length}: ${p.image}`);
+  return { files: [{ file: path.join(EXPLAIN_DIR, p.image), type: 'image/jpeg' }], caption: p.caption, index: done + 1 };
+}
+
 // ---------- Main
-const RENDER = { reel: renderReel, weekend: renderWeekend };
-if (!RENDER[KIND]) { console.error('usage: post.mjs reel|weekend [--local|--dry]'); process.exit(2); }
+const RENDER = { reel: renderReel, weekend: renderWeekend, explainer: renderExplainer };
+if (!RENDER[KIND]) { console.error('usage: post.mjs reel|weekend|explainer [--local|--dry]'); process.exit(2); }
 await mkdir(OUT, { recursive: true });
 const stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-');
 const out = await RENDER[KIND](stamp, await loadData());
@@ -167,3 +181,4 @@ for (const f of out.files) urls.push(await upload('instagram', `${KIND}/${path.b
 log('uploaded:', urls.join(' '));
 if (DRY) { log('dry run: not posted'); process.exit(0); }
 await publish(KIND === 'reel' ? { video: urls[0] } : { images: urls }, out.caption);
+if (KIND === 'explainer') await upload('instagram-private', 'explainers.json', JSON.stringify({ done: out.index, at: new Date().toISOString() }), 'application/json');
