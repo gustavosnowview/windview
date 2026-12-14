@@ -1,0 +1,836 @@
+{
+ "about": "Pesos de cada modelo na velocidade do vento, por spot, a partir de medições até 5 km (docs/verificacao-modelos.md). Gerado por scripts/verify/verify-models.mjs; spots fora da lista usam a mediana.",
+ "generatedAt": "2026-12-13T21:49:52.274Z",
+ "period": {
+  "start": "2026-10-14",
+  "end": "2026-12-13"
+ },
+ "models": {
+  "ecmwf": "ecmwf_ifs025",
+  "gfs": "gfs_seamless",
+  "ukmo": "ukmo_seamless",
+  "mf": "meteofrance_seamless"
+ },
+ "spots": {
+  "rio-barra-pepe": {
+   "ecmwf": 0.311,
+   "gfs": 0.287,
+   "ukmo": 0.311,
+   "mf": 0.092,
+   "station": "metar:SBJR",
+   "km": 4.89,
+   "hours": 912,
+   "mae": {
+    "ecmwf": 2.5,
+    "gfs": 2.6,
+    "ukmo": 2.5,
+    "mf": 4.6,
+    "windview": 2.2
+   },
+   "test": {
+    "median": 2.2,
+    "weighted": 1.8
+   }
+  },
+  "jabberwock-beach": {
+   "ecmwf": 0.101,
+   "gfs": 0.162,
+   "ukmo": 0.599,
+   "mf": 0.138,
+   "station": "metar:TAPA",
+   "km": 2.05,
+   "hours": 1456,
+   "mae": {
+    "ecmwf": 6.1,
+    "gfs": 4.8,
+    "ukmo": 2.5,
+    "mf": 5.2,
+    "windview": 4.8
+   },
+   "test": {
+    "median": 4.9,
+    "weighted": 3.4
+   }
+  },
+  "silver-sands": {
+   "ecmwf": 0.366,
+   "gfs": 0.226,
+   "ukmo": 0.074,
+   "mf": 0.335,
+   "station": "metar:TBPB",
+   "km": 4.74,
+   "hours": 1447,
+   "mae": {
+    "ecmwf": 2.2,
+    "gfs": 2.8,
+    "ukmo": 4.9,
+    "mf": 2.3,
+    "windview": 2.5
+   },
+   "test": {
+    "median": 2.8,
+    "weighted": 2.6
+   }
+  },
+  "ocean-park": {
+   "ecmwf": 0.136,
+   "gfs": 0.41,
+   "ukmo": 0.277,
+   "mf": 0.177,
+   "station": "metar:TJIG",
+   "km": 3.38,
+   "hours": 776,
+   "mae": {
+    "ecmwf": 4,
+    "gfs": 2.3,
+    "ukmo": 2.8,
+    "mf": 3.5,
+    "windview": 2.4
+   },
+   "test": {
+    "median": 2.3,
+    "weighted": 2.3
+   }
+  },
+  "anse-de-sables": {
+   "ecmwf": 0.43,
+   "gfs": 0.34,
+   "ukmo": 0.108,
+   "mf": 0.122,
+   "station": "metar:TLPL",
+   "km": 1.45,
+   "hours": 1348,
+   "mae": {
+    "ecmwf": 3.2,
+    "gfs": 3.6,
+    "ukmo": 6.4,
+    "mf": 6,
+    "windview": 4.7
+   },
+   "test": {
+    "median": 5.4,
+    "weighted": 4.5
+   }
+  },
+  "hood-river-event-site": {
+   "ecmwf": 0.274,
+   "gfs": 0.158,
+   "ukmo": 0.225,
+   "mf": 0.343,
+   "station": "metar:K4S2",
+   "km": 4.34,
+   "hours": 1452,
+   "mae": {
+    "ecmwf": 1.9,
+    "gfs": 2.5,
+    "ukmo": 2.1,
+    "mf": 1.7,
+    "windview": 1.9
+   },
+   "test": {
+    "median": 2.1,
+    "weighted": 2.1
+   }
+  },
+  "hood-river-the-hook": {
+   "ecmwf": 0.288,
+   "gfs": 0.116,
+   "ukmo": 0.236,
+   "mf": 0.36,
+   "station": "metar:K4S2",
+   "km": 4.43,
+   "hours": 1452,
+   "mae": {
+    "ecmwf": 1.9,
+    "gfs": 3,
+    "ukmo": 2.1,
+    "mf": 1.7,
+    "windview": 1.9
+   },
+   "test": {
+    "median": 2.1,
+    "weighted": 2.1
+   }
+  },
+  "crissy-field": {
+   "ecmwf": 0.216,
+   "gfs": 0.191,
+   "ukmo": 0.285,
+   "mf": 0.308,
+   "station": "coops:9414290",
+   "km": 1.26,
+   "hours": 1439,
+   "mae": {
+    "ecmwf": 3.1,
+    "gfs": 3.3,
+    "ukmo": 2.7,
+    "mf": 2.6,
+    "windview": 2.6
+   },
+   "test": {
+    "median": 3.5,
+    "weighted": 3.5
+   }
+  },
+  "cabrillo-beach": {
+   "ecmwf": 0.273,
+   "gfs": 0.399,
+   "ukmo": 0.168,
+   "mf": 0.159,
+   "station": "coops:9410647",
+   "km": 3.45,
+   "hours": 1184,
+   "mae": {
+    "ecmwf": 2.9,
+    "gfs": 2.4,
+    "ukmo": 3.7,
+    "mf": 3.8,
+    "windview": 3.1
+   },
+   "test": {
+    "median": 3.5,
+    "weighted": 3.1
+   }
+  },
+  "kalmus-beach": {
+   "ecmwf": 0.333,
+   "gfs": 0.285,
+   "ukmo": 0.333,
+   "mf": 0.049,
+   "station": "metar:KHYA",
+   "km": 3.86,
+   "hours": 1461,
+   "mae": {
+    "ecmwf": 2.5,
+    "gfs": 2.7,
+    "ukmo": 2.5,
+    "mf": 6.5,
+    "windview": 2.5
+   },
+   "test": {
+    "median": 2.8,
+    "weighted": 2.6
+   }
+  },
+  "crandon-park": {
+   "ecmwf": 0.21,
+   "gfs": 0.21,
+   "ukmo": 0.316,
+   "mf": 0.265,
+   "station": "ndbc:VAKF1",
+   "km": 2.79,
+   "hours": 1102,
+   "mae": {
+    "ecmwf": 2.7,
+    "gfs": 2.7,
+    "ukmo": 2.2,
+    "mf": 2.4,
+    "windview": 2.2
+   },
+   "test": {
+    "median": 1.7,
+    "weighted": 1.7
+   }
+  },
+  "sebastian-inlet": {
+   "ecmwf": 0.2,
+   "gfs": 0.2,
+   "ukmo": 0.4,
+   "mf": 0.2,
+   "station": "ndbc:SIPF1",
+   "km": 0.56,
+   "hours": 1097,
+   "mae": {
+    "ecmwf": 4.1,
+    "gfs": 4.1,
+    "ukmo": 2.9,
+    "mf": 4.1,
+    "windview": 3.2
+   },
+   "test": {
+    "median": 2.7,
+    "weighted": 2.5
+   }
+  },
+  "ben-t-davis": {
+   "ecmwf": 0.282,
+   "gfs": 0.254,
+   "ukmo": 0.314,
+   "mf": 0.15,
+   "station": "metar:KTPA",
+   "km": 3.79,
+   "hours": 1461,
+   "mae": {
+    "ecmwf": 1.9,
+    "gfs": 2,
+    "ukmo": 1.8,
+    "mf": 2.6,
+    "windview": 1.8
+   },
+   "test": {
+    "median": 1.8,
+    "weighted": 1.7
+   }
+  },
+  "bird-island-basin": {
+   "ecmwf": 0.16,
+   "gfs": 0.247,
+   "ukmo": 0.361,
+   "mf": 0.231,
+   "station": "ndbc:IRDT2",
+   "km": 1.71,
+   "hours": 1100,
+   "mae": {
+    "ecmwf": 3.6,
+    "gfs": 2.9,
+    "ukmo": 2.4,
+    "mf": 3,
+    "windview": 2.4
+   },
+   "test": {
+    "median": 2.6,
+    "weighted": 2.6
+   }
+  },
+  "kanaha": {
+   "ecmwf": 0.209,
+   "gfs": 0.336,
+   "ukmo": 0.221,
+   "mf": 0.233,
+   "station": "metar:PHOG",
+   "km": 1.08,
+   "hours": 1461,
+   "mae": {
+    "ecmwf": 3.8,
+    "gfs": 3,
+    "ukmo": 3.7,
+    "mf": 3.6,
+    "windview": 2.9
+   },
+   "test": {
+    "median": 2.9,
+    "weighted": 2.8
+   }
+  },
+  "ladys-mile": {
+   "ecmwf": 0.206,
+   "gfs": 0.294,
+   "ukmo": 0.294,
+   "mf": 0.206,
+   "station": "metar:LCRA",
+   "km": 2.29,
+   "hours": 1462,
+   "mae": {
+    "ecmwf": 3.1,
+    "gfs": 2.6,
+    "ukmo": 2.6,
+    "mf": 3.1,
+    "windview": 2.5
+   },
+   "test": {
+    "median": 3.4,
+    "weighted": 3.3
+   }
+  },
+  "leucate-la-franqui": {
+   "ecmwf": 0.228,
+   "gfs": 0.325,
+   "ukmo": 0.22,
+   "mf": 0.228,
+   "station": "meteostat:07666",
+   "km": 2.33,
+   "hours": 1113,
+   "mae": {
+    "ecmwf": 5.5,
+    "gfs": 4.6,
+    "ukmo": 5.6,
+    "mf": 5.5,
+    "windview": 5.1
+   },
+   "test": {
+    "median": 5.2,
+    "weighted": 5
+   }
+  },
+  "gruissan": {
+   "ecmwf": 0.231,
+   "gfs": 0.262,
+   "ukmo": 0.372,
+   "mf": 0.136,
+   "station": "owm:602",
+   "km": 2.32,
+   "hours": 1441,
+   "mae": {
+    "ecmwf": 3.3,
+    "gfs": 3.1,
+    "ukmo": 2.6,
+    "mf": 4.3,
+    "windview": 2.7
+   },
+   "test": {
+    "median": 2.8,
+    "weighted": 2.5
+   }
+  },
+  "almanarre": {
+   "ecmwf": 0.066,
+   "gfs": 0.33,
+   "ukmo": 0.525,
+   "mf": 0.08,
+   "station": "owm:2133",
+   "km": 1.82,
+   "hours": 1441,
+   "mae": {
+    "ecmwf": 6.5,
+    "gfs": 2.9,
+    "ukmo": 2.3,
+    "mf": 5.9,
+    "windview": 3.4
+   },
+   "test": {
+    "median": 2.7,
+    "weighted": 2
+   }
+  },
+  "st-peter-ording": {
+   "ecmwf": 0.132,
+   "gfs": 0.336,
+   "ukmo": 0.266,
+   "mf": 0.266,
+   "station": "meteostat:10028",
+   "km": 1.19,
+   "hours": 1416,
+   "mae": {
+    "ecmwf": 5.1,
+    "gfs": 3.2,
+    "ukmo": 3.6,
+    "mf": 3.6,
+    "windview": 3.6
+   },
+   "test": {
+    "median": 3.6,
+    "weighted": 3.5
+   }
+  },
+  "sylt-westerland": {
+   "ecmwf": 0.35,
+   "gfs": 0.072,
+   "ukmo": 0.197,
+   "mf": 0.381,
+   "station": "metar:EDXW",
+   "km": 2.58,
+   "hours": 1462,
+   "mae": {
+    "ecmwf": 2.4,
+    "gfs": 5.3,
+    "ukmo": 3.2,
+    "mf": 2.3,
+    "windview": 2.7
+   },
+   "test": {
+    "median": 2.7,
+    "weighted": 2.3
+   }
+  },
+  "naxos-agios-georgios": {
+   "ecmwf": 0.26,
+   "gfs": 0.099,
+   "ukmo": 0.38,
+   "mf": 0.26,
+   "station": "metar:LGNX",
+   "km": 1.4,
+   "hours": 609,
+   "mae": {
+    "ecmwf": 2.9,
+    "gfs": 4.7,
+    "ukmo": 2.4,
+    "mf": 2.9,
+    "windview": 2.4
+   },
+   "test": {
+    "median": 2.3,
+    "weighted": 2.3
+   }
+  },
+  "paros-pounda": {
+   "ecmwf": 0.186,
+   "gfs": 0.154,
+   "ukmo": 0.218,
+   "mf": 0.441,
+   "station": "metar:LGPA",
+   "km": 1.83,
+   "hours": 1446,
+   "mae": {
+    "ecmwf": 4,
+    "gfs": 4.4,
+    "ukmo": 3.7,
+    "mf": 2.6,
+    "windview": 2.7
+   },
+   "test": {
+    "median": 2.7,
+    "weighted": 2.4
+   }
+  },
+  "karpathos-afiartis": {
+   "ecmwf": 0.358,
+   "gfs": 0.136,
+   "ukmo": 0.335,
+   "mf": 0.171,
+   "station": "metar:LGKP",
+   "km": 1.06,
+   "hours": 737,
+   "mae": {
+    "ecmwf": 2.9,
+    "gfs": 4.7,
+    "ukmo": 3,
+    "mf": 4.2,
+    "windview": 3.2
+   },
+   "test": {
+    "median": 2.8,
+    "weighted": 2.6
+   }
+  },
+  "ijmuiden": {
+   "ecmwf": 0.115,
+   "gfs": 0.142,
+   "ukmo": 0.173,
+   "mf": 0.569,
+   "station": "meteostat:06225",
+   "km": 1.75,
+   "hours": 1077,
+   "mae": {
+    "ecmwf": 6,
+    "gfs": 5.4,
+    "ukmo": 4.9,
+    "mf": 2.7,
+    "windview": 4.9
+   },
+   "test": {
+    "median": 4.2,
+    "weighted": 2.5
+   }
+  },
+  "mar-menor": {
+   "ecmwf": 0.344,
+   "gfs": 0.257,
+   "ukmo": 0.216,
+   "mf": 0.184,
+   "station": "metar:LELC",
+   "km": 1.76,
+   "hours": 1461,
+   "mae": {
+    "ecmwf": 1.9,
+    "gfs": 2.2,
+    "ukmo": 2.4,
+    "mf": 2.6,
+    "windview": 1.9
+   },
+   "test": {
+    "median": 2,
+    "weighted": 1.9
+   }
+  },
+  "vargas": {
+   "ecmwf": 0.037,
+   "gfs": 0.302,
+   "ukmo": 0.359,
+   "mf": 0.302,
+   "station": "metar:GCLP",
+   "km": 3.67,
+   "hours": 1462,
+   "mae": {
+    "ecmwf": 6.9,
+    "gfs": 2.4,
+    "ukmo": 2.2,
+    "mf": 2.4,
+    "windview": 2.1
+   },
+   "test": {
+    "median": 1.8,
+    "weighted": 1.7
+   }
+  },
+  "el-medano": {
+   "ecmwf": 0.244,
+   "gfs": 0.272,
+   "ukmo": 0.158,
+   "mf": 0.326,
+   "station": "metar:GCTS",
+   "km": 2.37,
+   "hours": 1461,
+   "mae": {
+    "ecmwf": 3.7,
+    "gfs": 3.5,
+    "ukmo": 4.6,
+    "mf": 3.2,
+    "windview": 2.5
+   },
+   "test": {
+    "median": 2.4,
+    "weighted": 2.3
+   }
+  },
+  "el-cabezo": {
+   "ecmwf": 0.244,
+   "gfs": 0.272,
+   "ukmo": 0.158,
+   "mf": 0.326,
+   "station": "metar:GCTS",
+   "km": 2.92,
+   "hours": 1461,
+   "mae": {
+    "ecmwf": 3.7,
+    "gfs": 3.5,
+    "ukmo": 4.6,
+    "mf": 3.2,
+    "windview": 2.5
+   },
+   "test": {
+    "median": 2.4,
+    "weighted": 2.3
+   }
+  },
+  "urnersee": {
+   "ecmwf": 0.204,
+   "gfs": 0.268,
+   "ukmo": 0.302,
+   "mf": 0.226,
+   "station": "owm:1709",
+   "km": 2.44,
+   "hours": 1441,
+   "mae": {
+    "ecmwf": 3.9,
+    "gfs": 3.4,
+    "ukmo": 3.2,
+    "mf": 3.7,
+    "windview": 3.4
+   },
+   "test": {
+    "median": 2.4,
+    "weighted": 2.4
+   }
+  },
+  "rhosneigr": {
+   "ecmwf": 0.26,
+   "gfs": 0.225,
+   "ukmo": 0.209,
+   "mf": 0.306,
+   "station": "metar:EGOV",
+   "km": 2.66,
+   "hours": 1462,
+   "mae": {
+    "ecmwf": 2.6,
+    "gfs": 2.8,
+    "ukmo": 2.9,
+    "mf": 2.4,
+    "windview": 2.3
+   },
+   "test": {
+    "median": 2.3,
+    "weighted": 2.2
+   }
+  },
+  "tiree-balevullin": {
+   "ecmwf": 0.341,
+   "gfs": 0.139,
+   "ukmo": 0.237,
+   "mf": 0.282,
+   "station": "metar:EGPU",
+   "km": 4.83,
+   "hours": 1263,
+   "mae": {
+    "ecmwf": 3,
+    "gfs": 4.7,
+    "ukmo": 3.6,
+    "mf": 3.3,
+    "windview": 2.9
+   },
+   "test": {
+    "median": 3,
+    "weighted": 2.8
+   }
+  },
+  "boa-vista-sal-rei": {
+   "ecmwf": 0.204,
+   "gfs": 0.277,
+   "ukmo": 0.33,
+   "mf": 0.19,
+   "station": "metar:GVBA",
+   "km": 3.68,
+   "hours": 783,
+   "mae": {
+    "ecmwf": 2.8,
+    "gfs": 2.4,
+    "ukmo": 2.2,
+    "mf": 2.9,
+    "windview": 2.3
+   },
+   "test": {
+    "median": 2.7,
+    "weighted": 2.5
+   }
+  },
+  "pointe-desny": {
+   "ecmwf": 0.231,
+   "gfs": 0.36,
+   "ukmo": 0.298,
+   "mf": 0.111,
+   "station": "metar:FIMP",
+   "km": 4.59,
+   "hours": 1458,
+   "mae": {
+    "ecmwf": 2.5,
+    "gfs": 2,
+    "ukmo": 2.2,
+    "mf": 3.6,
+    "windview": 2
+   },
+   "test": {
+    "median": 2,
+    "weighted": 2
+   }
+  },
+  "essaouira": {
+   "ecmwf": 0.221,
+   "gfs": 0.113,
+   "ukmo": 0.382,
+   "mf": 0.285,
+   "station": "meteostat:60220",
+   "km": 2.09,
+   "hours": 1349,
+   "mae": {
+    "ecmwf": 2.5,
+    "gfs": 3.5,
+    "ukmo": 1.9,
+    "mf": 2.2,
+    "windview": 2.2
+   },
+   "test": {
+    "median": 2.2,
+    "weighted": 2
+   }
+  },
+  "vilankulo": {
+   "ecmwf": 0.382,
+   "gfs": 0.21,
+   "ukmo": 0.21,
+   "mf": 0.197,
+   "station": "metar:FQVL",
+   "km": 1.52,
+   "hours": 853,
+   "mae": {
+    "ecmwf": 2.3,
+    "gfs": 3.1,
+    "ukmo": 3.1,
+    "mf": 3.2,
+    "windview": 2.8
+   },
+   "test": {
+    "median": 2.7,
+    "weighted": 2.5
+   }
+  },
+  "penghu": {
+   "ecmwf": 0.245,
+   "gfs": 0.167,
+   "ukmo": 0.288,
+   "mf": 0.3,
+   "station": "meteostat:46734",
+   "km": 4.76,
+   "hours": 1448,
+   "mae": {
+    "ecmwf": 5.2,
+    "gfs": 6.3,
+    "ukmo": 4.8,
+    "mf": 4.7,
+    "windview": 5.1
+   },
+   "test": {
+    "median": 5.8,
+    "weighted": 5.6
+   }
+  },
+  "hua-hin": {
+   "ecmwf": 0.44,
+   "gfs": 0.323,
+   "ukmo": 0.089,
+   "mf": 0.148,
+   "station": "meteostat:48475",
+   "km": 3.41,
+   "hours": 1178,
+   "mae": {
+    "ecmwf": 1.8,
+    "gfs": 2.1,
+    "ukmo": 4,
+    "mf": 3.1,
+    "windview": 2.4
+   },
+   "test": {
+    "median": 2.6,
+    "weighted": 2
+   }
+  },
+  "phuket-nai-yang": {
+   "ecmwf": 0.272,
+   "gfs": 0.323,
+   "ukmo": 0.231,
+   "mf": 0.174,
+   "station": "metar:VTSP",
+   "km": 2.2,
+   "hours": 1462,
+   "mae": {
+    "ecmwf": 2.4,
+    "gfs": 2.2,
+    "ukmo": 2.6,
+    "mf": 3,
+    "windview": 2.3
+   },
+   "test": {
+    "median": 2.5,
+    "weighted": 2.4
+   }
+  },
+  "fiji-nadi": {
+   "ecmwf": 0.248,
+   "gfs": 0.343,
+   "ukmo": 0.228,
+   "mf": 0.181,
+   "station": "metar:NFFN",
+   "km": 3.52,
+   "hours": 1462,
+   "mae": {
+    "ecmwf": 4.7,
+    "gfs": 4,
+    "ukmo": 4.9,
+    "mf": 5.5,
+    "windview": 4.8
+   },
+   "test": {
+    "median": 5,
+    "weighted": 4.8
+   }
+  },
+  "napier-westshore": {
+   "ecmwf": 0.346,
+   "gfs": 0.185,
+   "ukmo": 0.228,
+   "mf": 0.241,
+   "station": "meteostat:93373",
+   "km": 3.79,
+   "hours": 1106,
+   "mae": {
+    "ecmwf": 3,
+    "gfs": 4.1,
+    "ukmo": 3.7,
+    "mf": 3.6,
+    "windview": 3.2
+   },
+   "test": {
+    "median": 4.1,
+    "weighted": 3.8
+   }
+  }
+ }
+}

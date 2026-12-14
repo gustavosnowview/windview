@@ -25,6 +25,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SPOTS_FILE = path.join(ROOT, 'data/spots.json');
+const WEIGHTS_FILE = path.join(ROOT, 'data/model-weights.json');
 const OUT_FILE = path.join(ROOT, 'data/forecast.json');
 
 // WindView's production project; only the secret key (to write) has to come from the environment.
@@ -125,10 +126,27 @@ function blendCode(codes, rains, clouds) {
   return cc < 15 ? 0 : cc < 45 ? 1 : cc < 80 ? 2 : 3;
 }
 
+// Where a station within 5 km showed some models follow the wind better than others, the wind speed is a
+// weighted mean of the models instead of the median (data/model-weights.json, made by
+// scripts/verify/verify-models.mjs; see docs/verificacao-modelos.md). Every other spot keeps the median.
+const WEIGHT_KEYS = { ecmwf_ifs025: 'ecmwf', gfs_seamless: 'gfs', ukmo_seamless: 'ukmo', meteofrance_seamless: 'mf' };
+async function loadWeights() {
+  try { return JSON.parse(await readFile(WEIGHTS_FILE, 'utf8')).spots || {}; } catch { return {}; }
+}
+
+/** Weighted mean of the models that have a value this hour; the median when fewer than two do. */
+function weightedSpeed(values, weights) {
+  let a = 0, b = 0, n = 0;
+  values.forEach((v, k) => { if (v != null && weights[k] > 0) { a += weights[k] * v; b += weights[k]; n++; } });
+  return n >= 2 ? a / b : median(values);
+}
+
 /** The API answers one set of hourly arrays per model (wind_speed_10m_gfs_seamless…); merge them. */
-function blend(x) {
+function blend(x, spotWeights) {
   const h = x.hourly;
   const per = (v) => MODELS.map((m) => h[`${v}_${m}`]).filter(Boolean);
+  // Weights in the same order as the speed arrays (models missing from this answer are left out of both).
+  const wts = spotWeights && MODELS.filter((m) => h[`wind_speed_10m_${m}`]).map((m) => spotWeights[WEIGHT_KEYS[m]] ?? 0);
   const W = per('wind_speed_10m'), G = per('wind_gusts_10m'), D = MODELS.map((m) => [h[`wind_speed_10m_${m}`], h[`wind_direction_10m_${m}`]]);
   const C = MODELS.map((m) => h[`weather_code_${m}`]), R = MODELS.map((m) => h[`precipitation_${m}`]), CC = per('cloud_cover');
   const T = per('temperature_2m'), DY = per('is_day');
@@ -136,12 +154,14 @@ function blend(x) {
   const out = { w: [], g: [], wl: [], wh: [], d: [], c: [], tp: [], dy: [], p: [], pp: [] };
   for (let i = 0; i < h.time.length; i++) {
     const ws = at(W, i).filter((v) => v != null).sort((a, b) => a - b);
-    out.w.push(median(ws));
+    const w = wts ? weightedSpeed(at(W, i), wts) : median(ws);
+    out.w.push(w);
     // Spread between the models (dropping the single most extreme one each side only with 5 or more).
     const trim = ws.length >= 5 ? 1 : 0;
     out.wl.push(ws.length ? ws[trim] : null);
     out.wh.push(ws.length ? ws[ws.length - 1 - trim] : null);
-    out.g.push(median(at(G, i)));
+    const g = median(at(G, i));
+    out.g.push(wts && g != null && w != null ? Math.max(g, w) : g); // a gust never below the wind it gusts over
     let u = 0, v = 0;
     for (const [sp, dir] of D) {
       if (sp?.[i] == null || dir?.[i] == null) continue;
@@ -161,9 +181,9 @@ function blend(x) {
   return out;
 }
 
-function toForecast(x, m) {
+function toForecast(x, m, spotWeights) {
   const h = x.hourly;
-  const b = blend(x);
+  const b = blend(x, spotWeights);
   // The current local hour at the spot, from the API's own clock.
   const nowLocal = new Date(Date.now() + x.utc_offset_seconds * 1000).toISOString().slice(0, 13) + ':00';
   let start = h.time.indexOf(nowLocal);
@@ -199,9 +219,10 @@ async function updateOnce() {
   const only = (process.env.WEATHER_ONLY || '').split(',').filter(Boolean);
   const spots = JSON.parse(await readFile(SPOTS_FILE, 'utf8')).filter((s) => !only.length || only.includes(s.id));
   const previous = await loadPrevious();
+  const weights = await loadWeights();
   const forecast = {};
   let fresh = 0;
-  log(`atualizando a previsão de ${spots.length} spots em lotes de ${BATCH}`);
+  log(`atualizando a previsão de ${spots.length} spots em lotes de ${BATCH} (${spots.filter((s) => weights[s.id]).length} com pesos por modelo)`);
   const batches = Math.ceil(spots.length / BATCH);
   for (let b = 0; b < spots.length; b += BATCH) {
     if (b > 0) await sleep(GAP_MS);
@@ -226,7 +247,7 @@ async function updateOnce() {
       }
       const marineById = new Map(sea.map((s, i) => [s.id, marine[i]]));
       chunk.forEach((s, i) => {
-        if (wind[i]?.hourly) { forecast[s.id] = toForecast(wind[i], marineById.get(s.id)); fresh++; }
+        if (wind[i]?.hourly) { forecast[s.id] = toForecast(wind[i], marineById.get(s.id), weights[s.id]); fresh++; }
         else if (previous[s.id]) forecast[s.id] = previous[s.id];
       });
       log(`  lote ${n}/${batches} ok`);

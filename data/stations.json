@@ -1,0 +1,3989 @@
+{
+ "generatedAt": "2026-12-13T21:24:45.565Z",
+ "radiusKm": 5,
+ "spots": 277,
+ "spotsWithStation": 78,
+ "spotsWithUsableStation": 55,
+ "spotsBySource": {
+  "meteostat": 17,
+  "holfuy": 27,
+  "metar": 32,
+  "ndbc": 7,
+  "coops": 5,
+  "owm": 4
+ },
+ "catalogs": {
+  "metar": "https://aviationweather.gov/data/cache/stations.cache.json.gz",
+  "ndbc": "https://www.ndbc.noaa.gov/data/stations/station_table.txt",
+  "coops": "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=met",
+  "meteostat": "https://bulk.meteostat.net/v2/stations/lite.json.gz",
+  "owm": "http://api.pioupiou.fr/v1/live-with-meta/all",
+  "holfuy": "https://api.holfuy.com/stations/stations.json"
+ },
+ "spotsById": {
+  "cuesta-del-viento": {
+   "name": "Dique Cuesta del Viento",
+   "cc": "AR",
+   "lat": -30.165,
+   "lon": -69.073,
+   "water": "lake",
+   "stations": []
+  },
+  "las-grutas": {
+   "name": "Las Grutas",
+   "cc": "AR",
+   "lat": -40.81,
+   "lon": -65.08,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "87784",
+     "name": "San Antonio Oeste Aerodrome",
+     "lat": -40.7833,
+     "lon": -65.1,
+     "elev": 20,
+     "icao": "SAVO",
+     "wmo": "87784",
+     "hourly": "1939-02-01…2025-05-09",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 3.41
+    }
+   ]
+  },
+  "puerto-madryn": {
+   "name": "Puerto Madryn",
+   "cc": "AR",
+   "lat": -42.78,
+   "lon": -65.01,
+   "water": "ocean",
+   "stations": []
+  },
+  "jericoacoara": {
+   "name": "Jericoacoara",
+   "cc": "BR",
+   "lat": -2.7935,
+   "lon": -40.5122,
+   "water": "ocean",
+   "stations": []
+  },
+  "lagoa-do-paraiso": {
+   "name": "Lagoa do Paraíso (Jijoca)",
+   "cc": "BR",
+   "lat": -2.854,
+   "lon": -40.47,
+   "water": "lake",
+   "stations": []
+  },
+  "prea": {
+   "name": "Preá",
+   "cc": "BR",
+   "lat": -2.815,
+   "lon": -40.414,
+   "water": "ocean",
+   "stations": []
+  },
+  "guriu": {
+   "name": "Guriú",
+   "cc": "BR",
+   "lat": -2.834,
+   "lon": -40.5666,
+   "water": "ocean",
+   "stations": []
+  },
+  "tatajuba": {
+   "name": "Tatajuba",
+   "cc": "BR",
+   "lat": -2.85,
+   "lon": -40.695,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1517",
+     "name": "La Ventana @KWW",
+     "lat": -2.85276,
+     "lon": -40.69368,
+     "elev": 5,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.34
+    }
+   ]
+  },
+  "camocim": {
+   "name": "Camocim",
+   "cc": "BR",
+   "lat": -2.893,
+   "lon": -40.842,
+   "water": "ocean",
+   "stations": []
+  },
+  "ilha-do-guajiru": {
+   "name": "Ilha do Guajiru",
+   "cc": "BR",
+   "lat": -2.987,
+   "lon": -39.735,
+   "water": "lagoon",
+   "stations": []
+  },
+  "icarai-de-amontada": {
+   "name": "Icaraí de Amontada",
+   "cc": "BR",
+   "lat": -3.011,
+   "lon": -39.638,
+   "water": "ocean",
+   "stations": []
+  },
+  "flecheiras": {
+   "name": "Flecheiras",
+   "cc": "BR",
+   "lat": -3.2195,
+   "lon": -39.268,
+   "water": "ocean",
+   "stations": []
+  },
+  "lagoinha": {
+   "name": "Lagoinha",
+   "cc": "BR",
+   "lat": -3.33,
+   "lon": -39.115,
+   "water": "ocean",
+   "stations": []
+  },
+  "paracuru": {
+   "name": "Paracuru",
+   "cc": "BR",
+   "lat": -3.404,
+   "lon": -39.027,
+   "water": "ocean",
+   "stations": []
+  },
+  "taiba": {
+   "name": "Taíba",
+   "cc": "BR",
+   "lat": -3.486,
+   "lon": -38.922,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1079",
+     "name": "Pousada Blauset",
+     "lat": -3.47977,
+     "lon": -38.9274,
+     "elev": 7,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.92
+    }
+   ]
+  },
+  "lagoa-do-cauipe": {
+   "name": "Lagoa do Cauípe",
+   "cc": "BR",
+   "lat": -3.643,
+   "lon": -38.835,
+   "water": "lake",
+   "stations": []
+  },
+  "cumbuco": {
+   "name": "Cumbuco",
+   "cc": "BR",
+   "lat": -3.626,
+   "lon": -38.729,
+   "water": "ocean",
+   "stations": []
+  },
+  "canoa-quebrada": {
+   "name": "Canoa Quebrada",
+   "cc": "BR",
+   "lat": -4.5245,
+   "lon": -37.7025,
+   "water": "ocean",
+   "stations": []
+  },
+  "barra-grande-pi": {
+   "name": "Barra Grande",
+   "cc": "BR",
+   "lat": -2.905,
+   "lon": -41.408,
+   "water": "ocean",
+   "stations": []
+  },
+  "macapa-luis-correia": {
+   "name": "Macapá (Luís Correia)",
+   "cc": "BR",
+   "lat": -2.892,
+   "lon": -41.495,
+   "water": "ocean",
+   "stations": []
+  },
+  "atins": {
+   "name": "Atins (Lençóis Maranhenses)",
+   "cc": "BR",
+   "lat": -2.57,
+   "lon": -42.743,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "81717",
+     "name": "Preguicas / Mandacaru",
+     "lat": -2.5925,
+     "lon": -42.7072,
+     "elev": 0,
+     "icao": null,
+     "wmo": "81717",
+     "hourly": "2014-04-10…2025-02-12",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 4.7
+    }
+   ]
+  },
+  "sao-luis-calhau": {
+   "name": "São Luís – Praia do Calhau",
+   "cc": "BR",
+   "lat": -2.487,
+   "lon": -44.231,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "81715",
+     "name": "Sao Luis / Anil",
+     "lat": -2.5269,
+     "lon": -44.2131,
+     "elev": 56,
+     "icao": null,
+     "wmo": "81715",
+     "hourly": "2016-07-04…2025-05-04",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 4.86
+    }
+   ]
+  },
+  "sao-miguel-do-gostoso": {
+   "name": "São Miguel do Gostoso",
+   "cc": "BR",
+   "lat": -5.12,
+   "lon": -35.635,
+   "water": "ocean",
+   "stations": []
+  },
+  "galinhos": {
+   "name": "Galinhos",
+   "cc": "BR",
+   "lat": -5.09,
+   "lon": -36.274,
+   "water": "ocean",
+   "stations": []
+  },
+  "pititinga": {
+   "name": "Pititinga",
+   "cc": "BR",
+   "lat": -5.46,
+   "lon": -35.256,
+   "water": "ocean",
+   "stations": []
+  },
+  "rio-do-fogo": {
+   "name": "Rio do Fogo",
+   "cc": "BR",
+   "lat": -5.272,
+   "lon": -35.383,
+   "water": "ocean",
+   "stations": []
+  },
+  "guarajuba": {
+   "name": "Guarajuba",
+   "cc": "BR",
+   "lat": -12.65,
+   "lon": -38.06,
+   "water": "ocean",
+   "stations": []
+  },
+  "cumuruxatiba": {
+   "name": "Cumuruxatiba",
+   "cc": "BR",
+   "lat": -17.099,
+   "lon": -39.183,
+   "water": "ocean",
+   "stations": []
+  },
+  "vitoria-camburi": {
+   "name": "Vitória – Praia de Camburi",
+   "cc": "BR",
+   "lat": -20.27,
+   "lon": -40.285,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "SBVT",
+     "name": "Vitória/Salles Arpt",
+     "lat": -20.258,
+     "lon": -40.286,
+     "elev": 4,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.34
+    }
+   ]
+  },
+  "buzios-rasa": {
+   "name": "Búzios – Praia Rasa",
+   "cc": "BR",
+   "lat": -22.7516,
+   "lon": -41.947,
+   "water": "ocean",
+   "stations": []
+  },
+  "cabo-frio-pero": {
+   "name": "Cabo Frio – Praia do Peró",
+   "cc": "BR",
+   "lat": -22.848,
+   "lon": -41.986,
+   "water": "ocean",
+   "stations": []
+  },
+  "lagoa-de-araruama": {
+   "name": "Lagoa de Araruama",
+   "cc": "BR",
+   "lat": -22.93,
+   "lon": -42.32,
+   "water": "lagoon",
+   "stations": []
+  },
+  "rio-barra-pepe": {
+   "name": "Rio – Barra da Tijuca (Pepê)",
+   "cc": "BR",
+   "lat": -23.012,
+   "lon": -43.33,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "SBJR",
+     "name": "Jacarepagua Arpt",
+     "lat": -22.988,
+     "lon": -43.37,
+     "elev": 5,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.89
+    }
+   ]
+  },
+  "ilhabela": {
+   "name": "Ilhabela",
+   "cc": "BR",
+   "lat": -23.78,
+   "lon": -45.36,
+   "water": "ocean",
+   "stations": []
+  },
+  "represa-guarapiranga": {
+   "name": "Represa de Guarapiranga",
+   "cc": "BR",
+   "lat": -23.71,
+   "lon": -46.73,
+   "water": "lake",
+   "stations": []
+  },
+  "lagoa-da-conceicao": {
+   "name": "Lagoa da Conceição",
+   "cc": "BR",
+   "lat": -27.606,
+   "lon": -48.46,
+   "water": "lagoon",
+   "stations": []
+  },
+  "ibiraquera": {
+   "name": "Lagoa de Ibiraquera",
+   "cc": "BR",
+   "lat": -28.135,
+   "lon": -48.665,
+   "water": "lagoon",
+   "stations": []
+  },
+  "lagoa-dos-barros": {
+   "name": "Lagoa dos Barros",
+   "cc": "BR",
+   "lat": -29.9,
+   "lon": -50.38,
+   "water": "lake",
+   "stations": []
+  },
+  "tramandai": {
+   "name": "Tramandaí / Imbé",
+   "cc": "BR",
+   "lat": -29.98,
+   "lon": -50.12,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "86990",
+     "name": "Tramandai / Tramandaí",
+     "lat": -30.0097,
+     "lon": -50.1353,
+     "elev": 1,
+     "icao": null,
+     "wmo": "86990",
+     "hourly": "2016-07-04…2025-05-09",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 3.62
+    }
+   ]
+  },
+  "cassino": {
+   "name": "Cassino",
+   "cc": "BR",
+   "lat": -32.195,
+   "lon": -52.158,
+   "water": "ocean",
+   "stations": []
+  },
+  "guaiba-ipanema": {
+   "name": "Porto Alegre – Guaíba (Ipanema)",
+   "cc": "BR",
+   "lat": -30.135,
+   "lon": -51.23,
+   "water": "lake",
+   "stations": []
+  },
+  "lago-paranoa": {
+   "name": "Lago Paranoá",
+   "cc": "BR",
+   "lat": -15.793,
+   "lon": -47.827,
+   "water": "lake",
+   "stations": []
+  },
+  "matanzas": {
+   "name": "Matanzas",
+   "cc": "CL",
+   "lat": -33.96,
+   "lon": -71.875,
+   "water": "ocean",
+   "stations": []
+  },
+  "puclaro": {
+   "name": "Embalse Puclaro",
+   "cc": "CL",
+   "lat": -30.005,
+   "lon": -70.835,
+   "water": "lake",
+   "stations": []
+  },
+  "cabo-de-la-vela": {
+   "name": "Cabo de la Vela",
+   "cc": "CO",
+   "lat": 12.206,
+   "lon": -72.15,
+   "water": "ocean",
+   "stations": []
+  },
+  "salinas-del-rey": {
+   "name": "Salinas del Rey",
+   "cc": "CO",
+   "lat": 10.825,
+   "lon": -75.08,
+   "water": "ocean",
+   "stations": []
+  },
+  "puerto-velero": {
+   "name": "Puerto Velero",
+   "cc": "CO",
+   "lat": 10.9502,
+   "lon": -75.0324,
+   "water": "ocean",
+   "stations": []
+  },
+  "lago-calima": {
+   "name": "Lago Calima",
+   "cc": "CO",
+   "lat": 3.89,
+   "lon": -76.5,
+   "water": "lake",
+   "stations": []
+  },
+  "santa-marianita": {
+   "name": "Santa Marianita",
+   "cc": "EC",
+   "lat": -1.01,
+   "lon": -80.82,
+   "water": "ocean",
+   "stations": []
+  },
+  "mancora": {
+   "name": "Máncora",
+   "cc": "PE",
+   "lat": -4.108,
+   "lon": -81.056,
+   "water": "ocean",
+   "stations": []
+  },
+  "lobitos": {
+   "name": "Lobitos",
+   "cc": "PE",
+   "lat": -4.456,
+   "lon": -81.283,
+   "water": "ocean",
+   "stations": []
+  },
+  "paracas": {
+   "name": "Paracas",
+   "cc": "PE",
+   "lat": -13.835,
+   "lon": -76.258,
+   "water": "ocean",
+   "stations": []
+  },
+  "laguna-garzon": {
+   "name": "Laguna Garzón",
+   "cc": "UY",
+   "lat": -34.8015,
+   "lon": -54.5735,
+   "water": "lagoon",
+   "stations": []
+  },
+  "montevideo-malvin": {
+   "name": "Montevideo – Playa Malvín",
+   "cc": "UY",
+   "lat": -34.888,
+   "lon": -56.105,
+   "water": "ocean",
+   "stations": []
+  },
+  "el-yaque": {
+   "name": "El Yaque",
+   "cc": "VE",
+   "lat": 10.902,
+   "lon": -63.962,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "SVMG",
+     "name": "Margarita/Manno Intl",
+     "lat": 10.913,
+     "lon": -63.968,
+     "elev": 16,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.39
+    }
+   ]
+  },
+  "los-roques": {
+   "name": "Los Roques – Gran Roque",
+   "cc": "VE",
+   "lat": 11.948,
+   "lon": -66.674,
+   "water": "ocean",
+   "stations": []
+  },
+  "adicora": {
+   "name": "Adícora",
+   "cc": "VE",
+   "lat": 11.94,
+   "lon": -69.802,
+   "water": "ocean",
+   "stations": []
+  },
+  "jabberwock-beach": {
+   "name": "Jabberwock Beach",
+   "cc": "AG",
+   "lat": 17.153,
+   "lon": -61.793,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "TAPA",
+     "name": "Antigua/Bird Intl",
+     "lat": 17.135,
+     "lon": -61.797,
+     "elev": 15,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.05
+    }
+   ]
+  },
+  "aruba-fishermans-huts": {
+   "name": "Fisherman's Huts (Hadicurari)",
+   "cc": "AW",
+   "lat": 12.581,
+   "lon": -70.045,
+   "water": "ocean",
+   "stations": []
+  },
+  "aruba-boca-grandi": {
+   "name": "Boca Grandi",
+   "cc": "AW",
+   "lat": 12.438,
+   "lon": -69.883,
+   "water": "ocean",
+   "stations": []
+  },
+  "silver-sands": {
+   "name": "Silver Sands",
+   "cc": "BB",
+   "lat": 13.044,
+   "lon": -59.522,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "TBPB",
+     "name": "Bridgetown/Adams Intl",
+     "lat": 13.075,
+     "lon": -59.492,
+     "elev": 55,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.74
+    }
+   ]
+  },
+  "caye-caulker": {
+   "name": "Caye Caulker",
+   "cc": "BZ",
+   "lat": 17.747,
+   "lon": -88.025,
+   "water": "ocean",
+   "stations": []
+  },
+  "squamish-spit": {
+   "name": "Squamish Spit",
+   "cc": "CA",
+   "lat": 49.702,
+   "lon": -123.158,
+   "water": "ocean",
+   "stations": []
+  },
+  "jericho-beach": {
+   "name": "Jericho Beach",
+   "cc": "CA",
+   "lat": 49.273,
+   "lon": -123.196,
+   "water": "ocean",
+   "stations": []
+  },
+  "nitinat-lake": {
+   "name": "Nitinat Lake",
+   "cc": "CA",
+   "lat": 48.803,
+   "lon": -124.6753,
+   "water": "lagoon",
+   "stations": []
+  },
+  "iles-de-la-madeleine": {
+   "name": "Îles de la Madeleine – Havre-Aubert",
+   "cc": "CA",
+   "lat": 47.31,
+   "lon": -61.97,
+   "water": "lagoon",
+   "stations": []
+  },
+  "bonaire-lac-bay": {
+   "name": "Lac Bay (Sorobon)",
+   "cc": "BQ",
+   "lat": 12.092,
+   "lon": -68.235,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1364",
+     "name": "Dunkerbeck-Procenter",
+     "lat": 12.09204,
+     "lon": -68.23581,
+     "elev": 3,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.09
+    }
+   ]
+  },
+  "bonaire-atlantis": {
+   "name": "Atlantis Kite Beach",
+   "cc": "BQ",
+   "lat": 12.0442,
+   "lon": -68.2664,
+   "water": "ocean",
+   "stations": []
+  },
+  "bahia-salinas": {
+   "name": "Bahía Salinas (Playa Copal)",
+   "cc": "CR",
+   "lat": 11.035,
+   "lon": -85.715,
+   "water": "ocean",
+   "stations": []
+  },
+  "lake-arenal": {
+   "name": "Lake Arenal",
+   "cc": "CR",
+   "lat": 10.515,
+   "lon": -84.955,
+   "water": "lake",
+   "stations": []
+  },
+  "cayo-guillermo": {
+   "name": "Cayo Guillermo",
+   "cc": "CU",
+   "lat": 22.5823,
+   "lon": -78.6487,
+   "water": "ocean",
+   "stations": []
+  },
+  "varadero": {
+   "name": "Varadero",
+   "cc": "CU",
+   "lat": 23.1934,
+   "lon": -81.121,
+   "water": "ocean",
+   "stations": []
+  },
+  "cabarete-bay": {
+   "name": "Cabarete Bay",
+   "cc": "DO",
+   "lat": 19.759,
+   "lon": -70.41,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "841",
+     "name": "GoKite Kite Beach",
+     "lat": 19.76417,
+     "lon": -70.42356,
+     "elev": 20,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 1.53
+    }
+   ]
+  },
+  "cabarete-kite-beach": {
+   "name": "Kite Beach Cabarete",
+   "cc": "DO",
+   "lat": 19.7565,
+   "lon": -70.419,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "841",
+     "name": "GoKite Kite Beach",
+     "lat": 19.76417,
+     "lon": -70.42356,
+     "elev": 20,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.98
+    }
+   ]
+  },
+  "buen-hombre": {
+   "name": "Buen Hombre",
+   "cc": "DO",
+   "lat": 19.855,
+   "lon": -71.39,
+   "water": "ocean",
+   "stations": []
+  },
+  "pointe-faula": {
+   "name": "Pointe Faula (Le Vauclin)",
+   "cc": "MQ",
+   "lat": 14.54,
+   "lon": -60.83,
+   "water": "ocean",
+   "stations": []
+  },
+  "la-ventana": {
+   "name": "La Ventana",
+   "cc": "MX",
+   "lat": 24.05,
+   "lon": -109.987,
+   "water": "ocean",
+   "stations": []
+  },
+  "los-barriles": {
+   "name": "Los Barriles",
+   "cc": "MX",
+   "lat": 23.68,
+   "lon": -109.698,
+   "water": "ocean",
+   "stations": []
+  },
+  "holbox": {
+   "name": "Holbox",
+   "cc": "MX",
+   "lat": 21.523,
+   "lon": -87.39,
+   "water": "ocean",
+   "stations": []
+  },
+  "isla-blanca": {
+   "name": "Isla Blanca",
+   "cc": "MX",
+   "lat": 21.38,
+   "lon": -86.795,
+   "water": "lagoon",
+   "stations": []
+  },
+  "progreso": {
+   "name": "Progreso",
+   "cc": "MX",
+   "lat": 21.285,
+   "lon": -89.665,
+   "water": "ocean",
+   "stations": []
+  },
+  "ometepe": {
+   "name": "Isla de Ometepe – Santo Domingo",
+   "cc": "NI",
+   "lat": 11.533,
+   "lon": -85.577,
+   "water": "lake",
+   "stations": []
+  },
+  "punta-chame": {
+   "name": "Punta Chame",
+   "cc": "PA",
+   "lat": 8.65,
+   "lon": -79.7,
+   "water": "ocean",
+   "stations": []
+  },
+  "ocean-park": {
+   "name": "Ocean Park (San Juan)",
+   "cc": "PR",
+   "lat": 18.456,
+   "lon": -66.062,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "TJIG",
+     "name": "San Juan/Dominicci Arpt",
+     "lat": 18.457,
+     "lon": -66.094,
+     "elev": 3,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.38
+    },
+    {
+     "source": "ndbc",
+     "id": "41053",
+     "name": "San Juan, PR",
+     "lat": 18.474,
+     "lon": -66.099,
+     "kind": "Moored Buoy",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 4.39
+    }
+   ]
+  },
+  "anse-de-sables": {
+   "name": "Anse de Sables (Vieux Fort)",
+   "cc": "LC",
+   "lat": 13.73,
+   "lon": -60.947,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "TLPL",
+     "name": "St Lucia/Hewanorra Intl",
+     "lat": 13.743,
+     "lon": -60.948,
+     "elev": 13,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.45
+    }
+   ]
+  },
+  "union-island": {
+   "name": "Union Island – Clifton",
+   "cc": "VC",
+   "lat": 12.596,
+   "lon": -61.412,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "TVSU0",
+     "name": "Union Island / Clifton",
+     "lat": 12.6001,
+     "lon": -61.4119,
+     "elev": 5,
+     "icao": "TVSU",
+     "wmo": null,
+     "hourly": "2007-04-02…2012-02-25",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 0.46
+    }
+   ]
+  },
+  "turks-long-bay": {
+   "name": "Long Bay Beach (Providenciales)",
+   "cc": "TC",
+   "lat": 21.767,
+   "lon": -72.183,
+   "water": "ocean",
+   "stations": []
+  },
+  "hood-river-event-site": {
+   "name": "Hood River – Event Site",
+   "cc": "US",
+   "lat": 45.711,
+   "lon": -121.515,
+   "water": "river",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "K4S2",
+     "name": "Hood River/Jernstedt Arfld",
+     "lat": 45.67458,
+     "lon": -121.53496,
+     "elev": 183,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.34
+    }
+   ]
+  },
+  "hood-river-the-hook": {
+   "name": "Hood River – The Hook",
+   "cc": "US",
+   "lat": 45.7135,
+   "lon": -121.523,
+   "water": "river",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "K4S2",
+     "name": "Hood River/Jernstedt Arfld",
+     "lat": 45.67458,
+     "lon": -121.53496,
+     "elev": 183,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.43
+    }
+   ]
+  },
+  "crissy-field": {
+   "name": "Crissy Field",
+   "cc": "US",
+   "lat": 37.8066,
+   "lon": -122.4515,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1117",
+     "name": "SailGP Bleachers",
+     "lat": 37.80726,
+     "lon": -122.44438,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.63
+    },
+    {
+     "source": "coops",
+     "id": "9414290",
+     "name": "San Francisco",
+     "lat": 37.806305,
+     "lon": -122.46589,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 1.26
+    },
+    {
+     "source": "ndbc",
+     "id": "FPXC1",
+     "name": "Fort Point, CA",
+     "lat": 37.807,
+     "lon": -122.466,
+     "kind": "Water Quality Station",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 1.27
+    },
+    {
+     "source": "ndbc",
+     "id": "FTPC1",
+     "name": "9414290 - San Francisco, CA",
+     "lat": 37.806,
+     "lon": -122.466,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 1.28
+    },
+    {
+     "source": "coops",
+     "id": "9414296",
+     "name": "Pier 17 Visibility, San Francisco Bay",
+     "lat": 37.803055,
+     "lon": -122.39711,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 4.79
+    },
+    {
+     "source": "ndbc",
+     "id": "PXSC1",
+     "name": "9414296 - Pier 17, San Francisco Bay, CA",
+     "lat": 37.803,
+     "lon": -122.397,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 4.8
+    }
+   ]
+  },
+  "sherman-island": {
+   "name": "Sherman Island",
+   "cc": "US",
+   "lat": 38.0578,
+   "lon": -121.7876,
+   "water": "river",
+   "stations": []
+  },
+  "waddell-creek": {
+   "name": "Waddell Creek",
+   "cc": "US",
+   "lat": 37.095,
+   "lon": -122.277,
+   "water": "ocean",
+   "stations": []
+  },
+  "cabrillo-beach": {
+   "name": "Cabrillo Beach",
+   "cc": "US",
+   "lat": 33.711,
+   "lon": -118.283,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1166",
+     "name": "SGP Tech Area",
+     "lat": 33.715603,
+     "lon": -118.273476,
+     "elev": 9,
+     "kind": "Port/Sailing/Harbor",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 1.02
+    },
+    {
+     "source": "ndbc",
+     "id": "OHBC1",
+     "name": "9410660 - Los Angeles, CA",
+     "lat": 33.72,
+     "lon": -118.273,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 1.36
+    },
+    {
+     "source": "coops",
+     "id": "9410660",
+     "name": "Los Angeles",
+     "lat": 33.72,
+     "lon": -118.272,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 1.43
+    },
+    {
+     "source": "coops",
+     "id": "9410647",
+     "name": "Angels Gate",
+     "lat": 33.71583,
+     "lon": -118.24611,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 3.45
+    },
+    {
+     "source": "ndbc",
+     "id": "AGXC1",
+     "name": "9410647 - Angels Gate, CA",
+     "lat": 33.716,
+     "lon": -118.246,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 3.47
+    },
+    {
+     "source": "coops",
+     "id": "9410666",
+     "name": "Los Angeles Pier 400",
+     "lat": 33.735195,
+     "lon": -118.2413,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 4.7
+    },
+    {
+     "source": "ndbc",
+     "id": "PFDC1",
+     "name": "9410666 - Los Angeles Pier 400, CA",
+     "lat": 33.735,
+     "lon": -118.241,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 4.71
+    }
+   ]
+  },
+  "jetty-island": {
+   "name": "Jetty Island",
+   "cc": "US",
+   "lat": 48.005,
+   "lon": -122.235,
+   "water": "ocean",
+   "stations": []
+  },
+  "pistol-river": {
+   "name": "Pistol River",
+   "cc": "US",
+   "lat": 42.27,
+   "lon": -124.405,
+   "water": "ocean",
+   "stations": []
+  },
+  "floras-lake": {
+   "name": "Floras Lake",
+   "cc": "US",
+   "lat": 42.892,
+   "lon": -124.51,
+   "water": "lake",
+   "stations": []
+  },
+  "canadian-hole": {
+   "name": "Canadian Hole (Avon/Buxton)",
+   "cc": "US",
+   "lat": 35.307,
+   "lon": -75.515,
+   "water": "lagoon",
+   "stations": []
+  },
+  "rodanthe-waves": {
+   "name": "Rodanthe / Waves Soundside",
+   "cc": "US",
+   "lat": 35.548,
+   "lon": -75.473,
+   "water": "lagoon",
+   "stations": []
+  },
+  "kitty-hawk-soundside": {
+   "name": "Kitty Hawk – Jockey's Ridge Soundside",
+   "cc": "US",
+   "lat": 35.964,
+   "lon": -75.63,
+   "water": "lagoon",
+   "stations": []
+  },
+  "cape-point-hatteras": {
+   "name": "Cape Point (Hatteras)",
+   "cc": "US",
+   "lat": 35.224,
+   "lon": -75.531,
+   "water": "ocean",
+   "stations": []
+  },
+  "kalmus-beach": {
+   "name": "Kalmus Beach (Hyannis)",
+   "cc": "US",
+   "lat": 41.638,
+   "lon": -70.28,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "KHYA",
+     "name": "Hyannis/Barnstable Muni",
+     "lat": 41.6719,
+     "lon": -70.26974,
+     "elev": 11,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.86
+    }
+   ]
+  },
+  "crandon-park": {
+   "name": "Crandon Park (Key Biscayne)",
+   "cc": "US",
+   "lat": 25.707,
+   "lon": -80.154,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "ndbc",
+     "id": "VAKF1",
+     "name": "8723214 - Virginia Key, FL",
+     "lat": 25.731,
+     "lon": -80.162,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 2.79
+    },
+    {
+     "source": "coops",
+     "id": "8723214",
+     "name": "Virginia Key",
+     "lat": 25.7314,
+     "lon": -80.1618,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 2.82
+    }
+   ]
+  },
+  "sebastian-inlet": {
+   "name": "Sebastian Inlet",
+   "cc": "US",
+   "lat": 27.857,
+   "lon": -80.446,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "ndbc",
+     "id": "SIPF1",
+     "name": "Sebastian Inlet State Park North Jetty, FL",
+     "lat": 27.862,
+     "lon": -80.445,
+     "kind": "Weather Station",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 0.56
+    }
+   ]
+  },
+  "ben-t-davis": {
+   "name": "Ben T. Davis Beach (Tampa)",
+   "cc": "US",
+   "lat": 27.969,
+   "lon": -82.578,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "KTPA",
+     "name": "Tampa Intl Arpt",
+     "lat": 27.96332,
+     "lon": -82.53999,
+     "elev": 2,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.79
+    }
+   ]
+  },
+  "south-padre-island": {
+   "name": "South Padre Island – Laguna Madre",
+   "cc": "US",
+   "lat": 26.144,
+   "lon": -97.178,
+   "water": "lagoon",
+   "stations": []
+  },
+  "bird-island-basin": {
+   "name": "Bird Island Basin",
+   "cc": "US",
+   "lat": 27.471,
+   "lon": -97.308,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "ndbc",
+     "id": "IRDT2",
+     "name": "8776139 - South Bird Island, TX",
+     "lat": 27.48,
+     "lon": -97.322,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 1.71
+    },
+    {
+     "source": "coops",
+     "id": "8776139",
+     "name": "S. Bird Island",
+     "lat": 27.484362,
+     "lon": -97.31811,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 1.79
+    }
+   ]
+  },
+  "kanaha": {
+   "name": "Kanaha Beach Park",
+   "cc": "US",
+   "lat": 20.897,
+   "lon": -156.44,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "PHOG",
+     "name": "Kahului Arpt",
+     "lat": 20.8887,
+     "lon": -156.43453,
+     "elev": 14,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.08
+    },
+    {
+     "source": "ndbc",
+     "id": "KLIH1",
+     "name": "1615680 - Kahului, Kahului Harbor, HI",
+     "lat": 20.895,
+     "lon": -156.469,
+     "kind": "Water Level Observation Network",
+     "freq": "10 min a 1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "note": "nem toda estação NDBC mede vento; o script de verificação confirma",
+     "km": 3.02
+    },
+    {
+     "source": "coops",
+     "id": "1615680",
+     "name": "Kahului, Kahului Harbor",
+     "lat": 20.894945,
+     "lon": -156.469,
+     "freq": "6 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA)",
+     "usable": true,
+     "km": 3.02
+    }
+   ]
+  },
+  "hookipa": {
+   "name": "Ho'okipa",
+   "cc": "US",
+   "lat": 20.934,
+   "lon": -156.358,
+   "water": "ocean",
+   "stations": []
+  },
+  "kailua-beach": {
+   "name": "Kailua Beach",
+   "cc": "US",
+   "lat": 21.397,
+   "lon": -157.728,
+   "water": "ocean",
+   "stations": []
+  },
+  "podersdorf": {
+   "name": "Podersdorf am See",
+   "cc": "AT",
+   "lat": 47.8484,
+   "lon": 16.8185,
+   "water": "lake",
+   "stations": []
+  },
+  "neusiedl-am-see": {
+   "name": "Neusiedl am See",
+   "cc": "AT",
+   "lat": 47.939,
+   "lon": 16.818,
+   "water": "lake",
+   "stations": []
+  },
+  "viganj": {
+   "name": "Viganj",
+   "cc": "HR",
+   "lat": 42.985,
+   "lon": 17.11,
+   "water": "ocean",
+   "stations": []
+  },
+  "bol-zlatni-rat": {
+   "name": "Bol – Zlatni Rat",
+   "cc": "HR",
+   "lat": 43.256,
+   "lon": 16.634,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "LDSB",
+     "name": "Brac/Bol Arpt",
+     "lat": 43.286,
+     "lon": 16.68,
+     "elev": 525,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 5
+    }
+   ]
+  },
+  "nin": {
+   "name": "Nin – Kraljičina plaža",
+   "cc": "HR",
+   "lat": 44.235,
+   "lon": 15.17,
+   "water": "lagoon",
+   "stations": []
+  },
+  "ladys-mile": {
+   "name": "Lady's Mile",
+   "cc": "CY",
+   "lat": 34.6042,
+   "lon": 33.0061,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "LCRA",
+     "name": "Akrotiri Arpt",
+     "lat": 34.59,
+     "lon": 32.988,
+     "elev": 23,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.29
+    }
+   ]
+  },
+  "kiti-pervolia": {
+   "name": "Kiti / Pervolia",
+   "cc": "CY",
+   "lat": 34.8174,
+   "lon": 33.5483,
+   "water": "ocean",
+   "stations": []
+  },
+  "klitmoller": {
+   "name": "Klitmøller",
+   "cc": "DK",
+   "lat": 57.042,
+   "lon": 8.49,
+   "water": "ocean",
+   "stations": []
+  },
+  "hvide-sande": {
+   "name": "Hvide Sande (Ringkøbing Fjord)",
+   "cc": "DK",
+   "lat": 55.9854,
+   "lon": 8.1379,
+   "water": "lagoon",
+   "stations": []
+  },
+  "romo-lakolk": {
+   "name": "Rømø – Lakolk",
+   "cc": "DK",
+   "lat": 55.145,
+   "lon": 8.49,
+   "water": "ocean",
+   "stations": []
+  },
+  "sonderby": {
+   "name": "Sønderby",
+   "cc": "DK",
+   "lat": 55.234,
+   "lon": 9.868,
+   "water": "ocean",
+   "stations": []
+  },
+  "leucate-la-franqui": {
+   "name": "Leucate – La Franqui",
+   "cc": "FR",
+   "lat": 42.931,
+   "lon": 3.039,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "07666",
+     "name": "Leucate / Leucate-Plage",
+     "lat": 42.9183,
+     "lon": 3.0617,
+     "elev": 42,
+     "icao": null,
+     "wmo": "07666",
+     "hourly": "2001-09-19…2025-02-10",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 2.33
+    },
+    {
+     "source": "owm",
+     "id": "1538",
+     "name": "Aéromodélisme Leucatois",
+     "lat": 42.936394,
+     "lon": 3.00936,
+     "state": "on",
+     "last": "2026-12-13T21:17:47.000Z",
+     "freq": "4 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "OpenWindMap Community License (grátis, inclusive comercial; atribuição; regra de compartilhamento)",
+     "usable": true,
+     "km": 2.49
+    }
+   ]
+  },
+  "gruissan": {
+   "name": "Gruissan – Étang",
+   "cc": "FR",
+   "lat": 43.1,
+   "lon": 3.11,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1135",
+     "name": "GRUISSAN-VieilleNouv",
+     "lat": 43.08612,
+     "lon": 3.0915,
+     "elev": 6,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.15
+    },
+    {
+     "source": "owm",
+     "id": "602",
+     "name": "Akila Gruissan Etang de Mateille",
+     "lat": 43.11956,
+     "lon": 3.120063,
+     "state": "on",
+     "last": "2026-12-13T21:14:04.000Z",
+     "freq": "4 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "OpenWindMap Community License (grátis, inclusive comercial; atribuição; regra de compartilhamento)",
+     "usable": true,
+     "km": 2.32
+    }
+   ]
+  },
+  "beauduc": {
+   "name": "Beauduc",
+   "cc": "FR",
+   "lat": 43.37,
+   "lon": 4.6,
+   "water": "ocean",
+   "stations": []
+  },
+  "almanarre": {
+   "name": "L'Almanarre (Hyères)",
+   "cc": "FR",
+   "lat": 43.059,
+   "lon": 6.129,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "owm",
+     "id": "2133",
+     "name": "CAPT'ain NAUTIC - Bateau école de la Capte",
+     "lat": 43.065113,
+     "lon": 6.149736,
+     "state": "on",
+     "last": "2026-12-13T21:18:06.000Z",
+     "freq": "4 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "OpenWindMap Community License (grátis, inclusive comercial; atribuição; regra de compartilhamento)",
+     "usable": true,
+     "km": 1.82
+    },
+    {
+     "source": "metar",
+     "id": "LFTH",
+     "name": "Toulon/Hyères Arpt",
+     "lat": 43.094,
+     "lon": 6.146,
+     "elev": 3,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.13
+    }
+   ]
+  },
+  "la-torche": {
+   "name": "La Torche",
+   "cc": "FR",
+   "lat": 47.837,
+   "lon": -4.348,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "07200",
+     "name": "Penmarch",
+     "lat": 47.8,
+     "lon": -4.3667,
+     "elev": 6,
+     "icao": null,
+     "wmo": "07200",
+     "hourly": "1936-01-02…2025-01-13",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 4.34
+    }
+   ]
+  },
+  "penthievre": {
+   "name": "Penthièvre (Quiberon)",
+   "cc": "FR",
+   "lat": 47.538,
+   "lon": -3.135,
+   "water": "ocean",
+   "stations": []
+  },
+  "wissant": {
+   "name": "Wissant",
+   "cc": "FR",
+   "lat": 50.887,
+   "lon": 1.66,
+   "water": "ocean",
+   "stations": []
+  },
+  "fehmarn-gold": {
+   "name": "Fehmarn – Gold",
+   "cc": "DE",
+   "lat": 54.4255,
+   "lon": 11.126,
+   "water": "ocean",
+   "stations": []
+  },
+  "heiligenhafen": {
+   "name": "Heiligenhafen",
+   "cc": "DE",
+   "lat": 54.38,
+   "lon": 10.96,
+   "water": "ocean",
+   "stations": []
+  },
+  "st-peter-ording": {
+   "name": "St. Peter-Ording",
+   "cc": "DE",
+   "lat": 54.327,
+   "lon": 8.585,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "10028",
+     "name": "St Peter Ording  / St. Peter-ording / Bad Sankt Peter",
+     "lat": 54.3297,
+     "lon": 8.6028,
+     "elev": 5,
+     "icao": "EDXO",
+     "wmo": "10028",
+     "hourly": "1951-01-01…2026-03-10",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 1.19
+    }
+   ]
+  },
+  "sylt-westerland": {
+   "name": "Sylt – Westerland",
+   "cc": "DE",
+   "lat": 54.91,
+   "lon": 8.301,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "EDXW",
+     "name": "Westerland/Sylt Arpt",
+     "lat": 54.913,
+     "lon": 8.341,
+     "elev": 8,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.58
+    }
+   ]
+  },
+  "ruegen-dranske": {
+   "name": "Rügen – Dranske (Wieker Bodden)",
+   "cc": "DE",
+   "lat": 54.628,
+   "lon": 13.22,
+   "water": "lagoon",
+   "stations": []
+  },
+  "naxos-mikri-vigla": {
+   "name": "Mikri Vigla",
+   "cc": "GR",
+   "lat": 37.03,
+   "lon": 25.375,
+   "water": "ocean",
+   "stations": []
+  },
+  "naxos-agios-georgios": {
+   "name": "Agios Georgios (Naxos Town)",
+   "cc": "GR",
+   "lat": 37.0931,
+   "lon": 25.3734,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "16732",
+     "name": "Naxos",
+     "lat": 37.1,
+     "lon": 25.3833,
+     "elev": 9,
+     "icao": null,
+     "wmo": "16732",
+     "hourly": "1938-10-10…2024-12-11",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 1.17
+    },
+    {
+     "source": "metar",
+     "id": "LGNX",
+     "name": "Naxos Arpt",
+     "lat": 37.081,
+     "lon": 25.369,
+     "elev": 3,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.4
+    }
+   ]
+  },
+  "paros-pounda": {
+   "name": "Pounda",
+   "cc": "GR",
+   "lat": 37.03,
+   "lon": 25.096,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "LGPA",
+     "name": "Paros/Kratikos Arpt",
+     "lat": 37.022,
+     "lon": 25.114,
+     "elev": 42,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.83
+    }
+   ]
+  },
+  "prasonisi": {
+   "name": "Prasonisi",
+   "cc": "GR",
+   "lat": 35.883,
+   "lon": 27.769,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1021",
+     "name": "Wind4Fun Prasonisi",
+     "lat": 35.88712,
+     "lon": 27.77191,
+     "elev": 2,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.53
+    }
+   ]
+  },
+  "rhodes-ialysos": {
+   "name": "Ialysos",
+   "cc": "GR",
+   "lat": 36.42,
+   "lon": 28.165,
+   "water": "ocean",
+   "stations": []
+  },
+  "lemnos-keros": {
+   "name": "Keros",
+   "cc": "GR",
+   "lat": 39.908,
+   "lon": 25.3573,
+   "water": "ocean",
+   "stations": []
+  },
+  "kos-marmari": {
+   "name": "Marmari",
+   "cc": "GR",
+   "lat": 36.8862,
+   "lon": 27.1619,
+   "water": "ocean",
+   "stations": []
+  },
+  "karpathos-afiartis": {
+   "name": "Afiartis (Gun Bay)",
+   "cc": "GR",
+   "lat": 35.43,
+   "lon": 27.142,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "LGKP",
+     "name": "Karpathos Isl Arpt",
+     "lat": 35.421,
+     "lon": 27.146,
+     "elev": 20,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.06
+    }
+   ]
+  },
+  "kouremenos": {
+   "name": "Kouremenos",
+   "cc": "GR",
+   "lat": 35.224,
+   "lon": 26.268,
+   "water": "ocean",
+   "stations": []
+  },
+  "vassiliki": {
+   "name": "Vassiliki",
+   "cc": "GR",
+   "lat": 38.625,
+   "lon": 20.61,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1049",
+     "name": "Club Vass",
+     "lat": 38.63037,
+     "lon": 20.60098,
+     "elev": 0,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.99
+    }
+   ]
+  },
+  "brandon-bay": {
+   "name": "Brandon Bay (Castlegregory)",
+   "cc": "IE",
+   "lat": 52.267,
+   "lon": -10.02,
+   "water": "ocean",
+   "stations": []
+  },
+  "dollymount": {
+   "name": "Dollymount Strand",
+   "cc": "IE",
+   "lat": 53.368,
+   "lon": -6.165,
+   "water": "ocean",
+   "stations": []
+  },
+  "torbole": {
+   "name": "Torbole (Lake Garda)",
+   "cc": "IT",
+   "lat": 45.87,
+   "lon": 10.877,
+   "water": "lake",
+   "stations": []
+  },
+  "malcesine": {
+   "name": "Malcesine (Lake Garda)",
+   "cc": "IT",
+   "lat": 45.8044,
+   "lon": 10.8431,
+   "water": "lake",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1000",
+     "name": "Decollo Malcesine",
+     "lat": 45.76923,
+     "lon": 10.86437,
+     "elev": 1760,
+     "kind": "Paragliding/HG",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 4.24
+    }
+   ]
+  },
+  "campione-del-garda": {
+   "name": "Campione del Garda",
+   "cc": "IT",
+   "lat": 45.755,
+   "lon": 10.749,
+   "water": "lake",
+   "stations": []
+  },
+  "colico": {
+   "name": "Colico (Lake Como)",
+   "cc": "IT",
+   "lat": 46.135,
+   "lon": 9.373,
+   "water": "lake",
+   "stations": []
+  },
+  "porto-pollo": {
+   "name": "Porto Pollo",
+   "cc": "IT",
+   "lat": 41.1932,
+   "lon": 9.3254,
+   "water": "ocean",
+   "stations": []
+  },
+  "lo-stagnone": {
+   "name": "Lo Stagnone",
+   "cc": "IT",
+   "lat": 37.865,
+   "lon": 12.47,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "930",
+     "name": "Kite Club MarsalaRRD",
+     "lat": 37.8443,
+     "lon": 12.46476,
+     "elev": 7,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.35
+    }
+   ]
+  },
+  "gizzeria": {
+   "name": "Gizzeria (Hang Loose Beach)",
+   "cc": "IT",
+   "lat": 38.958,
+   "lon": 16.155,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1178",
+     "name": "Hang Loose Beach",
+     "lat": 38.93499,
+     "lon": 16.19163,
+     "elev": 8,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 4.07
+    }
+   ]
+  },
+  "ada-bojana": {
+   "name": "Ada Bojana",
+   "cc": "ME",
+   "lat": 41.868,
+   "lon": 19.345,
+   "water": "ocean",
+   "stations": []
+  },
+  "brouwersdam": {
+   "name": "Brouwersdam",
+   "cc": "NL",
+   "lat": 51.765,
+   "lon": 3.865,
+   "water": "ocean",
+   "stations": []
+  },
+  "scheveningen": {
+   "name": "Scheveningen",
+   "cc": "NL",
+   "lat": 52.1021,
+   "lon": 4.268,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "104",
+     "name": "HKZV",
+     "lat": 52.08667,
+     "lon": 4.24318,
+     "elev": 5,
+     "kind": "Port/Sailing/Harbor",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.41
+    }
+   ]
+  },
+  "ijmuiden": {
+   "name": "IJmuiden",
+   "cc": "NL",
+   "lat": 52.46,
+   "lon": 4.56,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "06225",
+     "name": "Ijmuiden",
+     "lat": 52.4667,
+     "lon": 4.5833,
+     "elev": 12,
+     "icao": null,
+     "wmo": "06225",
+     "hourly": "1953-11-01…2025-06-02",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 1.75
+    },
+    {
+     "source": "meteostat",
+     "id": "06209",
+     "name": "Ijmond / Wijk aan Zee",
+     "lat": 52.4636,
+     "lon": 4.5175,
+     "elev": 0,
+     "icao": null,
+     "wmo": "06209",
+     "hourly": "2001-07-04…2025-06-02",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 2.91
+    }
+   ]
+  },
+  "workum": {
+   "name": "Workum",
+   "cc": "NL",
+   "lat": 52.9808,
+   "lon": 5.4442,
+   "water": "lake",
+   "stations": []
+  },
+  "chalupy": {
+   "name": "Chałupy",
+   "cc": "PL",
+   "lat": 54.764,
+   "lon": 18.515,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1468",
+     "name": "EASY SURF Chałupy",
+     "lat": 54.76899,
+     "lon": 18.47597,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.56
+    },
+    {
+     "source": "holfuy",
+     "id": "1478",
+     "name": "SURF PEOPLE Chałupy3",
+     "lat": 54.7727,
+     "lon": 18.46641,
+     "elev": 10,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 3.26
+    }
+   ]
+  },
+  "jastarnia": {
+   "name": "Jastarnia",
+   "cc": "PL",
+   "lat": 54.699,
+   "lon": 18.674,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1250",
+     "name": "EASY SURF Jastarnia",
+     "lat": 54.69118,
+     "lon": 18.66077,
+     "elev": 5,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 1.22
+    }
+   ]
+  },
+  "viana-do-castelo": {
+   "name": "Viana do Castelo – Cabedelo",
+   "cc": "PT",
+   "lat": 41.682,
+   "lon": -8.835,
+   "water": "ocean",
+   "stations": []
+  },
+  "guincho": {
+   "name": "Guincho",
+   "cc": "PT",
+   "lat": 38.731,
+   "lon": -9.473,
+   "water": "ocean",
+   "stations": []
+  },
+  "fonte-da-telha": {
+   "name": "Fonte da Telha",
+   "cc": "PT",
+   "lat": 38.572,
+   "lon": -9.1968,
+   "water": "ocean",
+   "stations": []
+  },
+  "lagoa-de-albufeira": {
+   "name": "Lagoa de Albufeira",
+   "cc": "PT",
+   "lat": 38.51,
+   "lon": -9.17,
+   "water": "lagoon",
+   "stations": []
+  },
+  "lagoa-de-obidos": {
+   "name": "Lagoa de Óbidos",
+   "cc": "PT",
+   "lat": 39.402,
+   "lon": -9.215,
+   "water": "lagoon",
+   "stations": []
+  },
+  "alvor": {
+   "name": "Alvor",
+   "cc": "PT",
+   "lat": 37.123,
+   "lon": -8.595,
+   "water": "ocean",
+   "stations": []
+  },
+  "fuseta": {
+   "name": "Fuseta (Ria Formosa)",
+   "cc": "PT",
+   "lat": 37.05,
+   "lon": -7.744,
+   "water": "lagoon",
+   "stations": []
+  },
+  "tarifa-balneario": {
+   "name": "Tarifa – Balneario",
+   "cc": "ES",
+   "lat": 36.012,
+   "lon": -5.608,
+   "water": "ocean",
+   "stations": []
+  },
+  "tarifa-los-lances": {
+   "name": "Tarifa – Los Lances",
+   "cc": "ES",
+   "lat": 36.028,
+   "lon": -5.628,
+   "water": "ocean",
+   "stations": []
+  },
+  "tarifa-valdevaqueros": {
+   "name": "Tarifa – Valdevaqueros",
+   "cc": "ES",
+   "lat": 36.068,
+   "lon": -5.693,
+   "water": "ocean",
+   "stations": []
+  },
+  "tarifa-punta-paloma": {
+   "name": "Tarifa – Punta Paloma",
+   "cc": "ES",
+   "lat": 36.07,
+   "lon": -5.715,
+   "water": "ocean",
+   "stations": []
+  },
+  "sant-pere-pescador": {
+   "name": "Sant Pere Pescador",
+   "cc": "ES",
+   "lat": 42.19,
+   "lon": 3.11,
+   "water": "ocean",
+   "stations": []
+  },
+  "ebro-trabucador": {
+   "name": "Delta de l'Ebre – El Trabucador",
+   "cc": "ES",
+   "lat": 40.637,
+   "lon": 0.772,
+   "water": "lagoon",
+   "stations": []
+  },
+  "mar-menor": {
+   "name": "Mar Menor – Los Narejos",
+   "cc": "ES",
+   "lat": 37.763,
+   "lon": -0.825,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "LELC",
+     "name": "San Javier Arpt",
+     "lat": 37.775,
+     "lon": -0.812,
+     "elev": 3,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.76
+    }
+   ]
+  },
+  "sotavento": {
+   "name": "Sotavento",
+   "cc": "ES",
+   "lat": 28.1358,
+   "lon": -14.2448,
+   "water": "lagoon",
+   "stations": []
+  },
+  "corralejo-flag-beach": {
+   "name": "Flag Beach (Corralejo)",
+   "cc": "ES",
+   "lat": 28.727,
+   "lon": -13.858,
+   "water": "ocean",
+   "stations": []
+  },
+  "el-cotillo": {
+   "name": "El Cotillo – Lagoons",
+   "cc": "ES",
+   "lat": 28.69,
+   "lon": -14.01,
+   "water": "ocean",
+   "stations": []
+  },
+  "famara": {
+   "name": "Famara",
+   "cc": "ES",
+   "lat": 29.1193,
+   "lon": -13.5472,
+   "water": "ocean",
+   "stations": []
+  },
+  "costa-teguise": {
+   "name": "Costa Teguise",
+   "cc": "ES",
+   "lat": 28.997,
+   "lon": -13.495,
+   "water": "ocean",
+   "stations": []
+  },
+  "pozo-izquierdo": {
+   "name": "Pozo Izquierdo",
+   "cc": "ES",
+   "lat": 27.816,
+   "lon": -15.423,
+   "water": "ocean",
+   "stations": []
+  },
+  "vargas": {
+   "name": "Vargas",
+   "cc": "ES",
+   "lat": 27.89,
+   "lon": -15.388,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "GCLP",
+     "name": "Grand Canaria Arpt",
+     "lat": 27.923,
+     "lon": -15.389,
+     "elev": 16,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.67
+    }
+   ]
+  },
+  "el-medano": {
+   "name": "El Médano",
+   "cc": "ES",
+   "lat": 28.045,
+   "lon": -16.537,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "GCTS",
+     "name": "Tenerife/South Arpt",
+     "lat": 28.047,
+     "lon": -16.561,
+     "elev": 59,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.37
+    }
+   ]
+  },
+  "el-cabezo": {
+   "name": "El Cabezo",
+   "cc": "ES",
+   "lat": 28.053,
+   "lon": -16.532,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "GCTS",
+     "name": "Tenerife/South Arpt",
+     "lat": 28.047,
+     "lon": -16.561,
+     "elev": 59,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.92
+    }
+   ]
+  },
+  "apelviken": {
+   "name": "Apelviken (Varberg)",
+   "cc": "SE",
+   "lat": 57.086,
+   "lon": 12.25,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "926",
+     "name": "Varberg F:e Surfare",
+     "lat": 57.1115,
+     "lon": 12.22627,
+     "elev": 10,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 3.18
+    }
+   ]
+  },
+  "silvaplana": {
+   "name": "Silvaplana",
+   "cc": "CH",
+   "lat": 46.452,
+   "lon": 9.797,
+   "water": "lake",
+   "stations": []
+  },
+  "urnersee": {
+   "name": "Urnersee (Flüelen)",
+   "cc": "CH",
+   "lat": 46.903,
+   "lon": 8.62,
+   "water": "lake",
+   "stations": [
+    {
+     "source": "owm",
+     "id": "1709",
+     "name": "Startplatz Eggberge (Nord/Nordwest)",
+     "lat": 46.903042,
+     "lon": 8.652139,
+     "state": "on",
+     "last": "2026-12-13T21:22:14.000Z",
+     "freq": "4 min",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "OpenWindMap Community License (grátis, inclusive comercial; atribuição; regra de compartilhamento)",
+     "usable": true,
+     "km": 2.44
+    },
+    {
+     "source": "holfuy",
+     "id": "1399",
+     "name": "Isleten Bachdelta",
+     "lat": 46.91871,
+     "lon": 8.596099,
+     "elev": 436,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.52
+    }
+   ]
+  },
+  "alacati": {
+   "name": "Alaçatı",
+   "cc": "TR",
+   "lat": 38.253,
+   "lon": 26.379,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1198",
+     "name": "ASPC Sports Center",
+     "lat": 38.24884,
+     "lon": 26.38591,
+     "elev": 0,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.76
+    }
+   ]
+  },
+  "gokceada-aydincik": {
+   "name": "Gökçeada – Aydıncık",
+   "cc": "TR",
+   "lat": 40.135,
+   "lon": 25.96,
+   "water": "ocean",
+   "stations": []
+  },
+  "akyaka": {
+   "name": "Akyaka",
+   "cc": "TR",
+   "lat": 37.04,
+   "lon": 28.325,
+   "water": "ocean",
+   "stations": []
+  },
+  "rhosneigr": {
+   "name": "Rhosneigr",
+   "cc": "GB",
+   "lat": 53.231,
+   "lon": -4.517,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "EGOV",
+     "name": "Valley",
+     "lat": 53.252,
+     "lon": -4.536,
+     "elev": 11,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.66
+    }
+   ]
+  },
+  "camber-sands": {
+   "name": "Camber Sands",
+   "cc": "GB",
+   "lat": 50.934,
+   "lon": 0.795,
+   "water": "ocean",
+   "stations": []
+  },
+  "hayling-island": {
+   "name": "Hayling Island",
+   "cc": "GB",
+   "lat": 50.782,
+   "lon": -0.986,
+   "water": "ocean",
+   "stations": []
+  },
+  "poole-harbour": {
+   "name": "Poole Harbour – Sandbanks",
+   "cc": "GB",
+   "lat": 50.683,
+   "lon": -1.945,
+   "water": "lagoon",
+   "stations": []
+  },
+  "gwithian": {
+   "name": "Gwithian",
+   "cc": "GB",
+   "lat": 50.23,
+   "lon": -5.4,
+   "water": "ocean",
+   "stations": []
+  },
+  "tiree-balevullin": {
+   "name": "Tiree – Balevullin",
+   "cc": "GB",
+   "lat": 56.525,
+   "lon": -6.935,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "EGPU",
+     "name": "Tiree Island Arpt",
+     "lat": 56.499,
+     "lon": -6.872,
+     "elev": 12,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.83
+    }
+   ]
+  },
+  "sal-santa-maria": {
+   "name": "Santa Maria",
+   "cc": "CV",
+   "lat": 16.5914,
+   "lon": -22.9147,
+   "water": "ocean",
+   "stations": []
+  },
+  "sal-kite-beach": {
+   "name": "Kite Beach (Sal)",
+   "cc": "CV",
+   "lat": 16.6254,
+   "lon": -22.8998,
+   "water": "ocean",
+   "stations": []
+  },
+  "sal-ponta-preta": {
+   "name": "Ponta Preta",
+   "cc": "CV",
+   "lat": 16.59,
+   "lon": -22.93,
+   "water": "ocean",
+   "stations": []
+  },
+  "boa-vista-sal-rei": {
+   "name": "Sal Rei",
+   "cc": "CV",
+   "lat": 16.1623,
+   "lon": -22.9112,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "GVBA",
+     "name": "Rabil Arpt",
+     "lat": 16.137,
+     "lon": -22.889,
+     "elev": 23,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.68
+    }
+   ]
+  },
+  "el-gouna": {
+   "name": "El Gouna",
+   "cc": "EG",
+   "lat": 27.435,
+   "lon": 33.67,
+   "water": "ocean",
+   "stations": []
+  },
+  "hurghada": {
+   "name": "Hurghada",
+   "cc": "EG",
+   "lat": 27.3131,
+   "lon": 33.7202,
+   "water": "ocean",
+   "stations": []
+  },
+  "soma-bay": {
+   "name": "Soma Bay",
+   "cc": "EG",
+   "lat": 26.855,
+   "lon": 33.985,
+   "water": "ocean",
+   "stations": []
+  },
+  "safaga": {
+   "name": "Safaga",
+   "cc": "EG",
+   "lat": 26.77,
+   "lon": 33.945,
+   "water": "ocean",
+   "stations": []
+  },
+  "ras-sudr": {
+   "name": "Ras Sudr",
+   "cc": "EG",
+   "lat": 29.4525,
+   "lon": 32.7515,
+   "water": "ocean",
+   "stations": []
+  },
+  "dahab-lagoon": {
+   "name": "Dahab Lagoon",
+   "cc": "EG",
+   "lat": 28.468,
+   "lon": 34.512,
+   "water": "lagoon",
+   "stations": []
+  },
+  "diani": {
+   "name": "Diani Beach",
+   "cc": "KE",
+   "lat": -4.345,
+   "lon": 39.577,
+   "water": "ocean",
+   "stations": []
+  },
+  "watamu": {
+   "name": "Watamu",
+   "cc": "KE",
+   "lat": -3.355,
+   "lon": 40.02,
+   "water": "ocean",
+   "stations": []
+  },
+  "diego-emerald-sea": {
+   "name": "Emerald Sea (Mer d'Émeraude)",
+   "cc": "MG",
+   "lat": -12.205,
+   "lon": 49.37,
+   "water": "ocean",
+   "stations": []
+  },
+  "sakalava-bay": {
+   "name": "Sakalava Bay",
+   "cc": "MG",
+   "lat": -12.278,
+   "lon": 49.393,
+   "water": "ocean",
+   "stations": []
+  },
+  "le-morne": {
+   "name": "Le Morne",
+   "cc": "MU",
+   "lat": -20.455,
+   "lon": 57.313,
+   "water": "ocean",
+   "stations": []
+  },
+  "anse-la-raie": {
+   "name": "Anse La Raie",
+   "cc": "MU",
+   "lat": -19.9903,
+   "lon": 57.6328,
+   "water": "ocean",
+   "stations": []
+  },
+  "pointe-desny": {
+   "name": "Pointe d'Esny",
+   "cc": "MU",
+   "lat": -20.425,
+   "lon": 57.727,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "FIMP",
+     "name": "Mauritius Intl",
+     "lat": -20.434,
+     "lon": 57.684,
+     "elev": 57,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 4.59
+    }
+   ]
+  },
+  "rodrigues-anse-mourouk": {
+   "name": "Anse Mourouk",
+   "cc": "MU",
+   "lat": -19.7401,
+   "lon": 63.4665,
+   "water": "lagoon",
+   "stations": []
+  },
+  "dakhla-lagoon": {
+   "name": "Dakhla Lagoon",
+   "cc": "MA",
+   "lat": 23.865,
+   "lon": -15.788,
+   "water": "lagoon",
+   "stations": []
+  },
+  "dakhla-speed-spot": {
+   "name": "Dakhla – Speed Spot",
+   "cc": "MA",
+   "lat": 23.901,
+   "lon": -15.75,
+   "water": "lagoon",
+   "stations": []
+  },
+  "essaouira": {
+   "name": "Essaouira",
+   "cc": "MA",
+   "lat": 31.505,
+   "lon": -9.766,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "60220",
+     "name": "Essaouira",
+     "lat": 31.5167,
+     "lon": -9.7833,
+     "elev": 15,
+     "icao": "GMMI",
+     "wmo": "60220",
+     "hourly": "2015-08-07…2026-03-10",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 2.09
+    }
+   ]
+  },
+  "sidi-kaouki": {
+   "name": "Sidi Kaouki",
+   "cc": "MA",
+   "lat": 31.355,
+   "lon": -9.798,
+   "water": "ocean",
+   "stations": []
+  },
+  "moulay-bouzerktoune": {
+   "name": "Moulay Bouzerktoune",
+   "cc": "MA",
+   "lat": 31.643,
+   "lon": -9.672,
+   "water": "ocean",
+   "stations": []
+  },
+  "vilankulo": {
+   "name": "Vilankulo",
+   "cc": "MZ",
+   "lat": -22.005,
+   "lon": 35.32,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "FQVL",
+     "name": "Vilankulo Arpt",
+     "lat": -22.017,
+     "lon": 35.313,
+     "elev": 15,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 1.52
+    }
+   ]
+  },
+  "bilene": {
+   "name": "Bilene Lagoon",
+   "cc": "MZ",
+   "lat": -25.28,
+   "lon": 33.24,
+   "water": "lagoon",
+   "stations": []
+  },
+  "walvis-bay": {
+   "name": "Walvis Bay Lagoon",
+   "cc": "NA",
+   "lat": -22.98,
+   "lon": 14.48,
+   "water": "lagoon",
+   "stations": []
+  },
+  "somone": {
+   "name": "Somone Lagoon",
+   "cc": "SN",
+   "lat": 14.49,
+   "lon": -17.08,
+   "water": "lagoon",
+   "stations": []
+  },
+  "blouberg-kite-beach": {
+   "name": "Kite Beach (Bloubergstrand)",
+   "cc": "ZA",
+   "lat": -33.808,
+   "lon": 18.462,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "102",
+     "name": "KOTA",
+     "lat": -33.82258,
+     "lon": 18.47657,
+     "elev": 5,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.11
+    },
+    {
+     "source": "holfuy",
+     "id": "1070",
+     "name": "1070",
+     "lat": -33.82443,
+     "lon": 18.47796,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 2.35
+    }
+   ]
+  },
+  "blouberg-sunset-beach": {
+   "name": "Sunset Beach",
+   "cc": "ZA",
+   "lat": -33.855,
+   "lon": 18.49,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1070",
+     "name": "1070",
+     "lat": -33.82443,
+     "lon": 18.47796,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 3.58
+    },
+    {
+     "source": "holfuy",
+     "id": "102",
+     "name": "KOTA",
+     "lat": -33.82258,
+     "lon": 18.47657,
+     "elev": 5,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 3.81
+    }
+   ]
+  },
+  "big-bay": {
+   "name": "Big Bay",
+   "cc": "ZA",
+   "lat": -33.794,
+   "lon": 18.457,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "102",
+     "name": "KOTA",
+     "lat": -33.82258,
+     "lon": 18.47657,
+     "elev": 5,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 3.66
+    },
+    {
+     "source": "holfuy",
+     "id": "1070",
+     "name": "1070",
+     "lat": -33.82443,
+     "lon": 18.47796,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 3.9
+    }
+   ]
+  },
+  "langebaan": {
+   "name": "Langebaan Lagoon (Shark Bay)",
+   "cc": "ZA",
+   "lat": -33.1,
+   "lon": 18.031,
+   "water": "lagoon",
+   "stations": []
+  },
+  "witsand": {
+   "name": "Witsand",
+   "cc": "ZA",
+   "lat": -34.395,
+   "lon": 20.845,
+   "water": "ocean",
+   "stations": []
+  },
+  "paje": {
+   "name": "Paje",
+   "cc": "TZ",
+   "lat": -6.265,
+   "lon": 39.542,
+   "water": "ocean",
+   "stations": []
+  },
+  "djerba-sidi-mahrez": {
+   "name": "Djerba – Sidi Mahrez / La Seguia",
+   "cc": "TN",
+   "lat": 33.8733,
+   "lon": 10.91,
+   "water": "ocean",
+   "stations": []
+  },
+  "pingtan": {
+   "name": "Pingtan – Longfengtou",
+   "cc": "CN",
+   "lat": 25.51,
+   "lon": 119.81,
+   "water": "ocean",
+   "stations": []
+  },
+  "rameswaram": {
+   "name": "Rameswaram",
+   "cc": "IN",
+   "lat": 9.255,
+   "lon": 79.35,
+   "water": "ocean",
+   "stations": []
+  },
+  "sanur": {
+   "name": "Sanur",
+   "cc": "ID",
+   "lat": -8.685,
+   "lon": 115.265,
+   "water": "ocean",
+   "stations": []
+  },
+  "sdot-yam": {
+   "name": "Sdot Yam",
+   "cc": "IL",
+   "lat": 32.49,
+   "lon": 34.89,
+   "water": "ocean",
+   "stations": []
+  },
+  "bat-galim": {
+   "name": "Bat Galim (Haifa)",
+   "cc": "IL",
+   "lat": 32.835,
+   "lon": 34.98,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1113",
+     "name": "BAT GALIM",
+     "lat": 32.8298,
+     "lon": 34.96339,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 1.66
+    }
+   ]
+  },
+  "eilat": {
+   "name": "Eilat – North Beach",
+   "cc": "IL",
+   "lat": 29.54,
+   "lon": 34.955,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "40199",
+     "name": "Eilat",
+     "lat": 29.55,
+     "lon": 34.95,
+     "elev": 12,
+     "icao": "LLET",
+     "wmo": "40199",
+     "hourly": "1951-01-01…2026-03-10",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 1.21
+    }
+   ]
+  },
+  "kugenuma": {
+   "name": "Kugenuma (Shonan)",
+   "cc": "JP",
+   "lat": 35.314,
+   "lon": 139.47,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "1290",
+     "name": "1290",
+     "lat": 35.32304,
+     "lon": 139.47758,
+     "elev": 8,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 1.22
+    }
+   ]
+  },
+  "hamamatsu": {
+   "name": "Hamamatsu – Nakatajima",
+   "cc": "JP",
+   "lat": 34.665,
+   "lon": 137.77,
+   "water": "ocean",
+   "stations": []
+  },
+  "aqaba": {
+   "name": "Aqaba – South Beach",
+   "cc": "JO",
+   "lat": 29.41,
+   "lon": 34.975,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "910",
+     "name": "910-H&S Watersports",
+     "lat": 29.41351,
+     "lon": 34.97656,
+     "elev": 0,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.42
+    }
+   ]
+  },
+  "masirah": {
+   "name": "Masirah Island",
+   "cc": "OM",
+   "lat": 20.46,
+   "lon": 58.82,
+   "water": "ocean",
+   "stations": []
+  },
+  "ras-al-hadd": {
+   "name": "Ras al Hadd",
+   "cc": "OM",
+   "lat": 22.53,
+   "lon": 59.8,
+   "water": "ocean",
+   "stations": []
+  },
+  "al-sawadi": {
+   "name": "Al Sawadi",
+   "cc": "OM",
+   "lat": 23.78,
+   "lon": 57.79,
+   "water": "ocean",
+   "stations": []
+  },
+  "boracay-bulabog": {
+   "name": "Bulabog Beach (Boracay)",
+   "cc": "PH",
+   "lat": 11.96,
+   "lon": 121.937,
+   "water": "ocean",
+   "stations": []
+  },
+  "pagudpud": {
+   "name": "Pagudpud – Saud Beach",
+   "cc": "PH",
+   "lat": 18.616,
+   "lon": 120.835,
+   "water": "ocean",
+   "stations": []
+  },
+  "fuwairit": {
+   "name": "Fuwairit",
+   "cc": "QA",
+   "lat": 26.03,
+   "lon": 51.37,
+   "water": "ocean",
+   "stations": []
+  },
+  "kalpitiya": {
+   "name": "Kalpitiya Lagoon",
+   "cc": "LK",
+   "lat": 8.2378,
+   "lon": 79.7458,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "621",
+     "name": "Kitesurfinglanka",
+     "lat": 8.24218,
+     "lon": 79.73854,
+     "elev": 3,
+     "kind": "Wind/Kitesurf",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 0.94
+    }
+   ]
+  },
+  "penghu": {
+   "name": "Penghu",
+   "cc": "TW",
+   "lat": 23.585,
+   "lon": 119.57,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "46734",
+     "name": "Makung Ab",
+     "lat": 23.5833,
+     "lon": 119.6167,
+     "elev": 31,
+     "icao": "RCQC",
+     "wmo": "46734",
+     "hourly": "1949-05-31…2026-03-10",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 4.76
+    }
+   ]
+  },
+  "hua-hin": {
+   "name": "Hua Hin",
+   "cc": "TH",
+   "lat": 12.555,
+   "lon": 99.962,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "48475",
+     "name": "Hua Hin",
+     "lat": 12.5833,
+     "lon": 99.95,
+     "elev": 5,
+     "icao": "VTPH",
+     "wmo": "48475",
+     "hourly": "1949-01-02…2026-03-10",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 3.41
+    }
+   ]
+  },
+  "pranburi": {
+   "name": "Pak Nam Pran (Pranburi)",
+   "cc": "TH",
+   "lat": 12.38,
+   "lon": 99.995,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "KQFN0",
+     "name": "Taphao / Ban Khlong Kao",
+     "lat": 12.42,
+     "lon": 100,
+     "elev": 59,
+     "icao": "KQFN",
+     "wmo": null,
+     "hourly": "2020-03-11…2020-03-13",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 4.48
+    }
+   ]
+  },
+  "phuket-chalong": {
+   "name": "Chalong Bay",
+   "cc": "TH",
+   "lat": 7.7985,
+   "lon": 98.3363,
+   "water": "ocean",
+   "stations": []
+  },
+  "phuket-nai-yang": {
+   "name": "Nai Yang",
+   "cc": "TH",
+   "lat": 8.09,
+   "lon": 98.295,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "VTSP",
+     "name": "Phuket Intl",
+     "lat": 8.105,
+     "lon": 98.308,
+     "elev": 12,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.2
+    }
+   ]
+  },
+  "dubai-kite-beach": {
+   "name": "Kite Beach Dubai",
+   "cc": "AE",
+   "lat": 25.162,
+   "lon": 55.203,
+   "water": "ocean",
+   "stations": []
+  },
+  "mui-ne": {
+   "name": "Mui Ne",
+   "cc": "VN",
+   "lat": 10.948,
+   "lon": 108.255,
+   "water": "ocean",
+   "stations": []
+  },
+  "phan-rang-my-hoa": {
+   "name": "Phan Rang – My Hoa Lagoon",
+   "cc": "VN",
+   "lat": 11.67,
+   "lon": 109.15,
+   "water": "lagoon",
+   "stations": []
+  },
+  "vung-tau": {
+   "name": "Vũng Tàu – Back Beach",
+   "cc": "VN",
+   "lat": 10.35,
+   "lon": 107.09,
+   "water": "ocean",
+   "stations": []
+  },
+  "perth-pinnaroo": {
+   "name": "Pinnaroo Point (Perth)",
+   "cc": "AU",
+   "lat": -31.803,
+   "lon": 115.73,
+   "water": "ocean",
+   "stations": []
+  },
+  "perth-leighton": {
+   "name": "Leighton Beach (Perth)",
+   "cc": "AU",
+   "lat": -32.027,
+   "lon": 115.751,
+   "water": "ocean",
+   "stations": []
+  },
+  "woodman-point": {
+   "name": "Woodman Point",
+   "cc": "AU",
+   "lat": -32.135,
+   "lon": 115.758,
+   "water": "ocean",
+   "stations": []
+  },
+  "safety-bay": {
+   "name": "Safety Bay",
+   "cc": "AU",
+   "lat": -32.306,
+   "lon": 115.723,
+   "water": "ocean",
+   "stations": []
+  },
+  "lancelin": {
+   "name": "Lancelin",
+   "cc": "AU",
+   "lat": -31.02,
+   "lon": 115.327,
+   "water": "ocean",
+   "stations": []
+  },
+  "geraldton-coronation": {
+   "name": "Coronation Beach (Geraldton)",
+   "cc": "AU",
+   "lat": -28.555,
+   "lon": 114.57,
+   "water": "ocean",
+   "stations": []
+  },
+  "gnaraloo": {
+   "name": "Gnaraloo",
+   "cc": "AU",
+   "lat": -23.825,
+   "lon": 113.53,
+   "water": "ocean",
+   "stations": []
+  },
+  "coral-bay": {
+   "name": "Coral Bay",
+   "cc": "AU",
+   "lat": -23.145,
+   "lon": 113.775,
+   "water": "ocean",
+   "stations": []
+  },
+  "exmouth": {
+   "name": "Exmouth",
+   "cc": "AU",
+   "lat": -21.93,
+   "lon": 114.13,
+   "water": "ocean",
+   "stations": []
+  },
+  "esperance": {
+   "name": "Esperance – Twilight Beach",
+   "cc": "AU",
+   "lat": -33.878,
+   "lon": 121.827,
+   "water": "ocean",
+   "stations": []
+  },
+  "st-kilda": {
+   "name": "St Kilda",
+   "cc": "AU",
+   "lat": -37.868,
+   "lon": 144.974,
+   "water": "ocean",
+   "stations": []
+  },
+  "altona": {
+   "name": "Altona",
+   "cc": "AU",
+   "lat": -37.872,
+   "lon": 144.83,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "94865",
+     "name": "Point Cook",
+     "lat": -37.9,
+     "lon": 144.8,
+     "elev": 18,
+     "icao": "YMLV",
+     "wmo": "95941",
+     "hourly": "1941-08-24…2025-05-11",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 4.08
+    }
+   ]
+  },
+  "port-douglas": {
+   "name": "Port Douglas – Four Mile Beach",
+   "cc": "AU",
+   "lat": -16.495,
+   "lon": 145.465,
+   "water": "ocean",
+   "stations": []
+  },
+  "gold-coast-broadwater": {
+   "name": "Gold Coast – Broadwater (The Spit)",
+   "cc": "AU",
+   "lat": -27.952,
+   "lon": 153.418,
+   "water": "lagoon",
+   "stations": []
+  },
+  "botany-bay-kurnell": {
+   "name": "Botany Bay – Kurnell",
+   "cc": "AU",
+   "lat": -34.003,
+   "lon": 151.2,
+   "water": "ocean",
+   "stations": []
+  },
+  "lake-illawarra": {
+   "name": "Lake Illawarra",
+   "cc": "AU",
+   "lat": -34.52,
+   "lon": 150.85,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "holfuy",
+     "id": "366",
+     "name": "Lake Illawarra",
+     "lat": -34.50623,
+     "lon": 150.86183,
+     "elev": 5,
+     "kind": "Personal Weather station",
+     "freq": "1 min (ao vivo)",
+     "api": "com chave",
+     "history": "com chave",
+     "gusts": true,
+     "terms": "dados só com chave dada pela Holfuy ou pelo dono da estação",
+     "usable": false,
+     "km": 1.88
+    }
+   ]
+  },
+  "adelaide-semaphore": {
+   "name": "Semaphore (Adelaide)",
+   "cc": "AU",
+   "lat": -34.838,
+   "lon": 138.478,
+   "water": "ocean",
+   "stations": []
+  },
+  "fiji-nadi": {
+   "name": "Nadi – Wailoaloa Beach",
+   "cc": "FJ",
+   "lat": -17.772,
+   "lon": 177.415,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "NFFN",
+     "name": "Nadi Intl",
+     "lat": -17.755,
+     "lon": 177.443,
+     "elev": 14,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.52
+    }
+   ]
+  },
+  "rangiroa": {
+   "name": "Rangiroa – Avatoru",
+   "cc": "PF",
+   "lat": -14.96,
+   "lon": -147.69,
+   "water": "lagoon",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "NTTG",
+     "name": "Rangiroa/Tuamoto Isl",
+     "lat": -14.95,
+     "lon": -147.66,
+     "elev": 3,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 3.41
+    }
+   ]
+  },
+  "anse-vata": {
+   "name": "Anse Vata (Nouméa)",
+   "cc": "NC",
+   "lat": -22.302,
+   "lon": 166.446,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "metar",
+     "id": "NWWN",
+     "name": "Noumea Nlle-Cal",
+     "lat": -22.276,
+     "lon": 166.453,
+     "elev": 55,
+     "freq": "30–60 min (+ SPECI)",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "domínio público (NOAA/AWC; histórico pelo Iowa Environmental Mesonet)",
+     "usable": true,
+     "km": 2.98
+    }
+   ]
+  },
+  "point-chevalier": {
+   "name": "Point Chevalier",
+   "cc": "NZ",
+   "lat": -36.864,
+   "lon": 174.708,
+   "water": "ocean",
+   "stations": []
+  },
+  "orewa": {
+   "name": "Orewa",
+   "cc": "NZ",
+   "lat": -36.585,
+   "lon": 174.7,
+   "water": "ocean",
+   "stations": []
+  },
+  "napier-westshore": {
+   "name": "Napier – Westshore",
+   "cc": "NZ",
+   "lat": -39.475,
+   "lon": 176.88,
+   "water": "ocean",
+   "stations": [
+    {
+     "source": "meteostat",
+     "id": "93373",
+     "name": "Napier Aerodrome Aws",
+     "lat": -39.45,
+     "lon": 176.85,
+     "elev": 3,
+     "icao": null,
+     "wmo": "93373",
+     "hourly": "1992-03-01…2025-02-21",
+     "freq": "1 h",
+     "api": true,
+     "history": true,
+     "gusts": true,
+     "terms": "CC BY-NC 4.0 (não comercial, com atribuição)",
+     "usable": true,
+     "note": "algumas horas são preenchidas por modelo (dwd_mosmix); só horas medidas entram na verificação",
+     "km": 3.79
+    }
+   ]
+  },
+  "christchurch-new-brighton": {
+   "name": "Christchurch – Waimairi/New Brighton",
+   "cc": "NZ",
+   "lat": -43.5,
+   "lon": 172.73,
+   "water": "ocean",
+   "stations": []
+  },
+  "oakura": {
+   "name": "Oakura (Taranaki)",
+   "cc": "NZ",
+   "lat": -39.115,
+   "lon": 173.955,
+   "water": "ocean",
+   "stations": []
+  }
+ }
+}
