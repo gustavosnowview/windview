@@ -7,6 +7,8 @@ import { href, LANG_COOKIE, LOCALE_NAMES, LOCALES, parsePublic, type Locale } fr
 import { useFavorites } from './favorites';
 import { useDict, useLang } from './I18n';
 import { AccountButton } from './account/Hooks';
+import { InstagramIcon } from './Share';
+import { INSTAGRAM } from '@/lib/contact';
 
 export default function SiteHeader({ counts }: { counts: Record<string, number> }) {
   const lang = useLang();
@@ -28,6 +30,9 @@ export default function SiteHeader({ counts }: { counts: Record<string, number> 
             <b>Wind<span>View</span></b>
           </Link>
           <SearchBox />
+          <a className="hdr-insta" href={`https://www.instagram.com/${INSTAGRAM}/`} target="_blank" rel="noopener" aria-label={t.footer.follow} title={`@${INSTAGRAM}`}>
+            <InstagramIcon size={18} />
+          </a>
           <LanguagePicker />
           <AccountButton />
         </div>

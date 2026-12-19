@@ -154,6 +154,8 @@ section.block { padding-block: 28px 8px; display: grid; gap: 16px }
 .pill svg { flex: none }
 .q-epic { color: var(--epic) } .q-good { color: var(--good) } .q-fair { color: var(--fair) } .q-poor { color: var(--poor) } .q-storm { color: var(--storm) }
 .lang { position: relative }
+.hdr-insta { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink) }
+.hdr-insta:hover { color: #E4405F; border-color: #E4405F }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 .lang select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; cursor: pointer }
 .season { font-size: 12px }
